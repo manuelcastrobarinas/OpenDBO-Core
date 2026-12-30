@@ -17,6 +17,8 @@ x-dbo-server: &dbo-server
   image: ${DBO_IMAGE:-opendbo-server}:${DBO_IMAGE_TAG:-dev}
   pull_policy: never
   init: true
+  # Keep stdin open so WaitCommandInput blocks instead of spinning on EOF (R33).
+  stdin_open: true
   restart: ${DBO_RESTART_POLICY:-no}
   stop_signal: SIGTERM
   stop_grace_period: ${DBO_STOP_GRACE:-1m}

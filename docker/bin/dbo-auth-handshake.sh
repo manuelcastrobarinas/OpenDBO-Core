@@ -3,10 +3,11 @@
 #
 #   dbo-auth-handshake [port]
 #
-# Packet layout (NtlPacket.h STHeaderBase 16 B + sSYS_SECURE_KEY):
-#   bytes 0-1   wPacketLen (low 15 bits) must be 50
+# Packet layout (NtlPacket.h STHeaderBase 16 B + sSYS_SECURE_KEY 34 B = 50 B on the wire):
+#   bytes 0-1   wPacketLen is the BODY length (low 15 bits) and must be 34
 #   bytes 16-17 opcode WORD little-endian, SYS_SECURE_KEY = 18
 #   bytes 18-49 X25519 public key (32 B)
+# Live Auth 2026-12-30 15:35 sent 50 B with body_len 34 and opcode 18.
 #
 # A TCP connect alone is not enough: after the accept-pool leak the port stayed
 # in LISTEN and never sent this greeting. This probe consumes one AcceptEx slot;
@@ -44,8 +45,8 @@ fi
 b0="$(echo "$bytes" | awk '{print $1}')"
 b1="$(echo "$bytes" | awk '{print $2}')"
 len=$(( 16#$b0 + (16#$b1 & 0x7f) * 256 ))
-if [ "$len" -ne 50 ]; then
-  echo "auth handshake: packet length ${len}, expected 50" >&2
+if [ "$len" -ne 34 ]; then
+  echo "auth handshake: body length ${len}, expected 34 (50 B on the wire)" >&2
   exit 1
 fi
 
