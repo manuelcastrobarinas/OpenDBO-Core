@@ -7,6 +7,12 @@
 #include "NtlLog.h"
 #include <functional>
 
+namespace
+{
+	thread_local const Database* t_tlsDb = NULL;
+	thread_local bool t_tlsQueryFailed = false;
+}
+
 std::list<Database*> Database::s_listDatabase;
 volatile bool Database::s_IsQuit = false;
 std::thread* Database::s_pThread = nullptr;
@@ -47,6 +53,17 @@ Database::~Database()
 void Database::_Initialize()
 {
 	s_listDatabase.push_back(this);
+}
+
+void Database::NoteQueryStatus(bool bFailed)
+{
+	t_tlsDb = this;
+	t_tlsQueryFailed = bFailed;
+}
+
+bool Database::LastQueryFailed()
+{
+	return t_tlsDb == this && t_tlsQueryFailed;
 }
 
 
@@ -122,7 +139,9 @@ QueryResult * Database::FQuery(const char * QueryString, DatabaseConnection * co
 
 	std::scoped_lock lock(m_mutex);
 
-	if (_SendQuery(con, QueryString, false))
+	const bool bOk = _SendQuery(con, QueryString, false);
+	NoteQueryStatus(!bOk);
+	if (bOk)
 		qResult = _StoreQueryResult(con);
 
 	return qResult;
@@ -132,7 +151,8 @@ void Database::FWaitExecute(const char * QueryString, DatabaseConnection * con)
 {
 	// Send the query
 	std::scoped_lock lock(m_mutex);
-	_SendQuery(con, QueryString, false);
+	const bool bOk = _SendQuery(con, QueryString, false);
+	NoteQueryStatus(!bOk);
 }
 
 bool Database::Execute(const char* QueryString, ...)
@@ -185,7 +205,10 @@ QueryResult* Database::TransactionQuery(const char* QueryString, ...)
 	// Send the query
 	DatabaseConnection * con = GetFreeConnection();
 	QueryResult * qResult = NULL;
-	if (_SendQuery(con, sql, false))
+	std::scoped_lock lock(m_mutex);
+	const bool bOk = _SendQuery(con, sql, false);
+	NoteQueryStatus(!bOk);
+	if (bOk)
 		qResult = _StoreQueryResult(con);
 
 	return qResult;
@@ -199,7 +222,10 @@ bool Database::TransactionExecute(const char* QueryString, ...)
 	vsnprintf_s(sql, 4096, QueryString, vlist);
 	va_end(vlist);
 	DatabaseConnection* con = GetFreeConnection();
-	return _SendQuery(con, sql, false);
+	std::scoped_lock lock(m_mutex);
+	const bool bOk = _SendQuery(con, sql, false);
+	NoteQueryStatus(!bOk);
+	return bOk;
 }
 
 bool Database::WaitExecuteNA(const char* QueryString)
@@ -208,7 +234,9 @@ bool Database::WaitExecuteNA(const char* QueryString)
 
 	std::scoped_lock lock(m_mutex);
 
-	return _SendQuery(con, QueryString, false);
+	const bool bOk = _SendQuery(con, QueryString, false);
+	NoteQueryStatus(!bOk);
+	return bOk;
 }
 
 void Database::QueueAsyncQuery(AsyncQuery * query)
@@ -282,6 +310,8 @@ void Database::QueryThreadRun()
 	if (v.size() == 0)
 		return;
 	
+	// Hold m_mutex for the whole transaction: START, each UPDATE and COMMIT share the same MYSQL*.
+	std::scoped_lock connLock(m_mutex);
 	scoped_sql_transaction_proc sstp(this);
 	DatabaseConnection * con = GetFreeConnection(false);
 	for (size_t i = 0; i < v.size(); ++i)
@@ -290,7 +320,8 @@ void Database::QueryThreadRun()
 		{
 			if (0 != _strnicmp(p, "select", 6))
 			{
-				_SendQuery(con, p, false);
+				const bool bOk = _SendQuery(con, p, false);
+				NoteQueryStatus(!bOk);
 			}
 			else
 			{

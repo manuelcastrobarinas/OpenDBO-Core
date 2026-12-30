@@ -23,16 +23,19 @@ MySQLDatabase::MySQLDatabase() : Database()
 
 void MySQLDatabase::BeginTransaction(DatabaseConnection* conn)
 {
+	std::scoped_lock lock(m_mutex);
 	_SendQuery(conn, "START TRANSACTION", false);
 }
 
 void MySQLDatabase::EndTransaction(DatabaseConnection* conn)
 {
+	std::scoped_lock lock(m_mutex);
 	_SendQuery(conn, "COMMIT", false);
 }
 
 void MySQLDatabase::RollbackTransaction(DatabaseConnection* conn)
 {
+	std::scoped_lock lock(m_mutex);
 	_SendQuery(conn, "ROLLBACK", false);
 }
 
@@ -105,6 +108,7 @@ std::string MySQLDatabase::EscapeString(std::string Escape)
 {
 	char a2[10240] = { 0 };
 
+	std::scoped_lock lock(m_mutex);
 	DatabaseConnection * con = GetFreeConnection();
 	const char * ret;
 	if (mysql_real_escape_string(static_cast<MySQLDatabaseConnection*>(con)->MySql, a2, Escape.c_str(), (unsigned long)Escape.length()) == 0)
@@ -120,6 +124,7 @@ void MySQLDatabase::EscapeLongString(const char * str, UINT32 len, std::stringst
 {
 	char a2[10240] = { 0 };
 
+	std::scoped_lock lock(m_mutex);
 	DatabaseConnection * con = GetFreeConnection();
 	const char * ret;
 	if (mysql_real_escape_string(static_cast<MySQLDatabaseConnection*>(con)->MySql, a2, str, (unsigned long)len) == 0)
@@ -135,6 +140,7 @@ std::string MySQLDatabase::EscapeString(const char * esc, DatabaseConnection * c
 {
 	char a2[10240] = { 0 };
 	const char * ret;
+	std::scoped_lock lock(m_mutex);
 	if (mysql_real_escape_string(static_cast<MySQLDatabaseConnection*>(con)->MySql, a2, (char*)esc, (unsigned long)strlen(esc)) == 0)
 		ret = esc;
 	else
@@ -175,7 +181,9 @@ bool MySQLDatabase::_HandleError(MySQLDatabaseConnection * con, UINT32 ErrorNumb
 	case 2006:  // Mysql server has gone away
 	case 2008:  // Client ran out of memory
 	case 2013:  // Lost connection to sql server during query
+	case 2014:  // CR_COMMANDS_OUT_OF_SYNC
 	case 2055:  // Lost connection to sql server - system error
+	case 1156:  // ER_NET_PACKETS_OUT_OF_ORDER ("Got packets out of order")
 	{
 					// Let's instruct a reconnect to the db when we encounter these errors.
 					return _Reconnect(con);
@@ -246,7 +254,7 @@ bool MySQLDatabase::_Reconnect(MySQLDatabaseConnection * conn)
 	if (conn->MySql != NULL)
 		mysql_close(conn->MySql);
 
-	conn->MySql = temp;
+	conn->MySql = temp2;
 
 	ERR_LOG(LOG_SYSTEM, "reconnect database succeed! ip:%s", mHostname.c_str());
 	return true;

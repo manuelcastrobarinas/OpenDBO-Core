@@ -75,7 +75,11 @@ public:
 	void PerformQueryBuffer(QueryBuffer * b);
 
 	static Database * CreateDatabaseInterface(UINT32 uType);
-	std::mutex & GetMutex() { return m_mutex; }
+	std::recursive_mutex & GetMutex() { return m_mutex; }
+
+	// true if THIS thread's last Query/FQuery/WaitExecute on this Database failed in SQL.
+	// A NULL QueryResult with LastQueryFailed()==false means "no rows", not a DB error.
+	bool LastQueryFailed();
 
 	virtual bool SupportsReplaceInto() = 0;
 	virtual bool SupportsTableLocking() = 0;
@@ -92,6 +96,7 @@ protected:
 	// actual query function
 	virtual bool _SendQuery(DatabaseConnection *con, const char* Sql, bool Self) = 0;
 	virtual QueryResult * _StoreQueryResult(DatabaseConnection * con) = 0;
+	void NoteQueryStatus(bool bFailed);
 
 	////////////////////////////////
 	DatabaseConnection* ConnectionSync;
@@ -128,7 +133,7 @@ protected:
 	void QueryThreadRun();
 	std::mutex m_mutexBP;
 	std::mutex m_mutexAP;
-	std::mutex m_mutex;
+	std::recursive_mutex m_mutex;
 	std::queue<AsyncQuery*> m_queueQueryBeforeProc;
 	std::queue<AsyncQuery*> m_queueQueryAfterProc;
 
