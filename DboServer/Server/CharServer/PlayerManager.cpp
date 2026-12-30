@@ -283,6 +283,14 @@ CPlayer* CPlayerManager::GetSecondaryByCharId(ACCOUNTID AccountID, CHARACTERID s
 }
 
 
+CPlayer* CPlayerManager::FindSessionByWheelCharId(ACCOUNTID AccountID, CHARACTERID charId)
+{
+	if (charId == 0 || charId == INVALID_CHARACTERID)
+		return GetPrincipal(AccountID);
+	return GetSecondaryByCharId(AccountID, charId);
+}
+
+
 bool CPlayerManager::IsRegistered(CPlayer* pPlayer)
 {
 	if (pPlayer == NULL)

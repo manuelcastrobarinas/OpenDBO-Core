@@ -84,6 +84,7 @@ public:
 	CPlayer*					GetPlayer(ACCOUNTID accid);
 	CPlayer*					GetPrincipal(ACCOUNTID accid);
 	CPlayer*					GetSecondaryByCharId(ACCOUNTID accid, CHARACTERID secondaryCharId);
+	CPlayer*					FindSessionByWheelCharId(ACCOUNTID accid, CHARACTERID charId);
 	bool						IsRegistered(CPlayer* pPlayer);
 	int							GetSessionCount(ACCOUNTID accid);
 	bool						IsAccountFrozen(ACCOUNTID accid);

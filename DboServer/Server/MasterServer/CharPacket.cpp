@@ -75,6 +75,7 @@ void CCharServerPassiveSession::Cm_CharExit(CNtlPacket * pPacket, CMasterServer 
 	res->accountId = req->accountId;
 	res->byMoveType = req->byMoveType;
 	res->wResultCode = CHARACTER_SUCCESS;
+	res->charId = req->charId;
 	packet.SetPacketLen( sizeof(sMC_CHARACTER_EXIT_RES) );
 	app->Send(GetHandle(), &packet);
 }
@@ -85,8 +86,17 @@ void CCharServerPassiveSession::Cm_UserMove(CNtlPacket * pPacket, CMasterServer 
 {
 	sCM_MOVE_REQ * req = (sCM_MOVE_REQ*)pPacket->GetPacketData();
 	WORD resultcode = CHARACTER_SUCCESS;
-	
-	if (g_pSrvMgr->GenerateAuthKey(req->abyAuthKey, req->accountId) == false) 
+
+	// charId 0 = principal (auth key de cuenta). Otro valor = secundaria: clave propia, sin pisar m_mapAuthKeys.
+	if (req->charId != 0 && req->charId != INVALID_CHARACTERID)
+	{
+		if (g_pSrvMgr->GenerateSecondaryAuthKey(req->accountId, req->charId, req->abyAuthKey) == false)
+		{
+			resultcode = CHARACTER_AUTHKEY_CREATE_FAIL;
+			ERR_LOG(LOG_USER, "Account %u secondary %u failed to generate auth key", req->accountId, req->charId);
+		}
+	}
+	else if (g_pSrvMgr->GenerateAuthKey(req->abyAuthKey, req->accountId) == false)
 	{
 		resultcode = CHARACTER_AUTHKEY_CREATE_FAIL;
 		ERR_LOG(LOG_USER,"Account %d failed to generate auth key", req->accountId);
@@ -98,6 +108,7 @@ void CCharServerPassiveSession::Cm_UserMove(CNtlPacket * pPacket, CMasterServer 
 	res->accountId = req->accountId;
 	memcpy(res->abyAuthKey, req->abyAuthKey, sizeof(res->abyAuthKey));
 	res->wResultCode = resultcode;
+	res->charId = req->charId;
 	packet.SetPacketLen( sizeof(sMC_MOVE_RES) );
 	app->Send(GetHandle(), &packet);
 }

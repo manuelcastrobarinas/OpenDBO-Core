@@ -56,6 +56,9 @@ public:
 	CHARACTERID					GetSecondaryCharId() { return m_secondaryCharId; }
 	void						SetSecondaryCharId(CHARACTERID id) { m_secondaryCharId = id; }
 
+	// Contrato: 0 = principal; si no, secondaryCharId. Sirve para CM_MOVE_REQ / CM_CHARACTER_EXIT_REQ.
+	CHARACTERID					GetWheelCharId() { return m_bIsSecondary ? m_secondaryCharId : 0; }
+
 	CHARACTERID					GetPrincipalCharId() { return m_principalCharId; }
 	void						SetPrincipalCharId(CHARACTERID id) { m_principalCharId = id; }
 

@@ -394,12 +394,12 @@ void CClientSession::SendCharExitReq(CNtlPacket * pPacket)
 	if (req->byMoveType == 2)
 		GetPlayer()->SetMovingToGame(true);
 
-	g_PlrMgr->PushPendingExit(GetPlayer());
-
 	CNtlPacket packet(sizeof(sCM_CHARACTER_EXIT_REQ));
 	sCM_CHARACTER_EXIT_REQ * res = (sCM_CHARACTER_EXIT_REQ *)packet.GetPacketData();
 	res->wOpCode = CM_CHARACTER_EXIT_REQ;
 	res->accountId = GetPlayer()->GetAccountID();
+	res->byMoveType = req->byMoveType;
+	res->charId = GetPlayer()->GetWheelCharId();
 	packet.SetPacketLen( sizeof(sCM_CHARACTER_EXIT_REQ) );
 	app->SendTo(app->m_pMasterServerSession, &packet);
 
@@ -773,12 +773,12 @@ void CClientSession::SendCharSelectReq(CNtlPacket * pPacket)
 					{
 						GetPlayer()->SetCharSelect(req->charId);
 						GetPlayer()->SetMovingToGame(true);
-						g_PlrMgr->PushPendingMove(GetPlayer());
 
 						CNtlPacket packet(sizeof(sCM_MOVE_REQ));
 						sCM_MOVE_REQ * res = (sCM_MOVE_REQ *)packet.GetPacketData();
 						res->wOpCode = CM_MOVE_REQ;
 						res->accountId = GetPlayer()->GetAccountID();
+						res->charId = GetPlayer()->GetWheelCharId();
 						packet.SetPacketLen(sizeof(sCM_MOVE_REQ));
 						app->SendTo(app->m_pMasterServerSession, &packet);
 

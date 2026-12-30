@@ -149,12 +149,14 @@ void CAuthServerPassiveSession::Am_CharWheelValidateRes(CNtlPacket * pPacket, CM
 	{
 		CNtlPacket packet(sizeof(sMG_CHAR_WHEEL_VALIDATE_RES));
 		sMG_CHAR_WHEEL_VALIDATE_RES * res = (sMG_CHAR_WHEEL_VALIDATE_RES *)packet.GetPacketData();
+		memset(res, 0, sizeof(sMG_CHAR_WHEEL_VALIDATE_RES));
 		res->wOpCode = MG_CHAR_WHEEL_VALIDATE_RES;
 		res->wResultCode = req->wResultCode;
 		res->accountId = req->accountId;
 		res->principalCharId = req->principalCharId;
 		res->secondaryCharId = req->secondaryCharId;
 		res->gameHandle = req->gameHandle;
+		memcpy(res->abyServerProof, req->abyServerProof, sizeof(res->abyServerProof));
 		packet.SetPacketLen(sizeof(sMG_CHAR_WHEEL_VALIDATE_RES));
 		g_pSrvMgr->SendToServer(NTL_SERVER_TYPE_GAME, pending.serverChannelId, pending.serverFarmId, pending.serverChannelId, &packet);
 	}

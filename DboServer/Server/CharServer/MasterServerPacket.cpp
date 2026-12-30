@@ -202,8 +202,10 @@ void CMasterServerSession::RecvCharExit(CNtlPacket * pPacket)
 {
 	sMC_CHARACTER_EXIT_RES * req = (sMC_CHARACTER_EXIT_RES*)pPacket->GetPacketData();
 
-	CPlayer* player = g_PlrMgr->PopPendingExit(req->accountId);
-	if(player && player->GetSessionHandle() != INVALID_HSESSION)
+	CPlayer* player = g_PlrMgr->FindSessionByWheelCharId(req->accountId, req->charId);
+	if (player == NULL)
+		ERR_LOG(LOG_USER, "MC_CHARACTER_EXIT_RES sin sesion. Account %u charId %u", req->accountId, req->charId);
+	else if(player && player->GetSessionHandle() != INVALID_HSESSION)
 	{
 		CNtlPacket packet(sizeof(sCU_CHARACTER_EXIT_RES));
 		sCU_CHARACTER_EXIT_RES * res = (sCU_CHARACTER_EXIT_RES *)packet.GetPacketData();
@@ -225,8 +227,10 @@ void CMasterServerSession::RecvUserMove(CNtlPacket * pPacket)
 	sMC_MOVE_RES * req = (sMC_MOVE_RES*)pPacket->GetPacketData();
 
 	WORD resultcode = req->wResultCode;
-	CPlayer* player = g_PlrMgr->PopPendingMove(req->accountId);
-	if(player && player->GetSessionHandle() != INVALID_HSESSION)
+	CPlayer* player = g_PlrMgr->FindSessionByWheelCharId(req->accountId, req->charId);
+	if (player == NULL)
+		ERR_LOG(LOG_USER, "MC_MOVE_RES sin sesion. Account %u charId %u", req->accountId, req->charId);
+	else if(player && player->GetSessionHandle() != INVALID_HSESSION)
 	{
 		if(req->wResultCode == CHARACTER_SUCCESS)
 		{
