@@ -31,6 +31,7 @@
 #include "NtlCharTitle.h"
 #include "NtlDragonBall.h"
 #include "NewUnknownStructs.h"
+#include "NtlCharWheel.h"
 
 
 
@@ -731,6 +732,9 @@ enum eOPCODE_GU
 	GU_SHARED_WEATHER_NFY, // appended: existing opcode numbers are unchanged
 	GU_CHIP_FUSION_INFO_NFY, // appended: existing opcode numbers are unchanged
 	GU_CHIP_FUSION_RES,
+
+	GU_CHAR_WHEEL_TOKEN_RES,				// rueda: token issued to the principal
+	GU_CHAR_WHEEL_ENTER_SECONDARY_RES,		// rueda: result of secondary enter
 
 	GU_OPCODE_END_DUMMY,
 	GU_OPCODE_END = GU_OPCODE_END_DUMMY - 1,
@@ -3927,6 +3931,23 @@ BEGIN_PROTOCOL(GU_CHIP_FUSION_RES)
 	TBLIDX				resultTblidx;		// new chip on success
 	BYTE				byDestroyed;		// chip units consumed
 	DWORD				dwCost;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GU_CHAR_WHEEL_TOKEN_RES)
+	WORD			wResultCode;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GU_CHAR_WHEEL_ENTER_SECONDARY_RES)
+	WORD			wResultCode;
+	char			achCommunityServerIP[NTL_MAX_LENGTH_OF_IP + 1];
+	WORD			wCommunityServerPort;
+	DBOTIME			timeDBOEnter;
+	BYTE			abyServerProof[NTL_MAX_SIZE_AUTH_KEY];
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
 END_PROTOCOL()
 
 //------------------------------------------------------------------

@@ -2,6 +2,7 @@
 
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
+#include "NtlCharWheel.h"
 
 
 enum eOPCODE_MC
@@ -38,6 +39,11 @@ enum eOPCODE_MC
 	MC_PING_REQ, // by itzrnb 08/05/2009
 
 	MC_SERVERS_INFO_ADD,
+
+	MC_CHAR_WHEEL_SECONDARY_LOGIN_RES,
+	MC_CHAR_WHEEL_KICK_SECONDARIES_NFY,
+	MC_CHAR_WHEEL_FREEZE_NFY,
+	MC_CHAR_WHEEL_UNFREEZE_NFY,
 
 	MC_OPCODE_DUMMY,
 	MC_OPCODE_END = MC_OPCODE_DUMMY - 1
@@ -165,6 +171,30 @@ END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MC_SERVERS_INFO_ADD)
 sDBO_SERVER_INFO		serverInfo;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MC_CHAR_WHEEL_SECONDARY_LOGIN_RES)
+	WORD				wResultCode;
+	ACCOUNTID			accountId;
+	CHARACTERID			principalCharId;
+	CHARACTERID			secondaryCharId;
+	BYTE				abyAuthKey[NTL_MAX_SIZE_AUTH_KEY];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MC_CHAR_WHEEL_KICK_SECONDARIES_NFY)
+	ACCOUNTID			accountId;
+	CHARACTERID			principalCharId;
+	BYTE				byReason;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MC_CHAR_WHEEL_FREEZE_NFY)
+	ACCOUNTID			accountId;
+	CHARACTERID			principalCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MC_CHAR_WHEEL_UNFREEZE_NFY)
+	ACCOUNTID			accountId;
+	CHARACTERID			principalCharId;
 END_PROTOCOL()
 //------------------------------------------------------------------
 #pragma pack()

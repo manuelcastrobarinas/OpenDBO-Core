@@ -2,6 +2,7 @@
 
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
+#include "NtlCharWheel.h"
 
 enum eOPCODE_CM
 {
@@ -21,6 +22,9 @@ enum eOPCODE_CM
 	CM_PING_RES, // by itzrnb 08/05/2009
 
 	CM_PLAYER_ADD_QUEUE,
+
+	CM_CHAR_WHEEL_SECONDARY_LOGIN_REQ,
+	CM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY,
 
 	CM_OPCODE_DUMMY,
 	CM_OPCODE_END = CM_OPCODE_DUMMY - 1
@@ -94,6 +98,20 @@ BEGIN_PROTOCOL(CM_PLAYER_ADD_QUEUE)
 	SERVERFARMID		serverFarmID;
 	SERVERCHANNELID		serverChannelID;
 	ACCOUNTID			accountId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(CM_CHAR_WHEEL_SECONDARY_LOGIN_REQ)
+	ACCOUNTID			accountId;
+	BYTE				abyAuthProof[NTL_MAX_SIZE_AUTH_KEY];
+	SERVERFARMID		serverId;
+	BYTE				abyChannel[NTL_SIZE_CHANNEL_BINDING];
+	CHARACTERID			secondaryCharId;
+	BYTE				abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(CM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY)
+	ACCOUNTID			accountId;
+	CHARACTERID			secondaryCharId;
 END_PROTOCOL()
 //------------------------------------------------------------------
 #pragma pack()

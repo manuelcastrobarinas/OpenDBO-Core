@@ -42,6 +42,11 @@ enum eRESULTCODE
 	AUTH_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// 시스템 문제로 작업을 처리할 수 없습니다.
 	AUTH_IP_BLOCK,					// 블록된 IP 입니다. (로비에 나오는 메시지. 확인 버튼)
 
+	AUTH_CHAR_WHEEL_TOKEN_INVALID,			// rueda: token missing, unknown, revoked or already used
+	AUTH_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already issued or online
+	AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE,		// rueda: principal session is not alive
+	AUTH_CHAR_WHEEL_CHARID_INVALID,			// rueda: secondary charId is 0, equal to principal, or not bound
+
 	AUTH_RESULT_LAST,			// always last
 	//-----------------------------------------------------------------
 
@@ -89,6 +94,8 @@ enum eRESULTCODE
 	CHARACTER_COUNT_OVER_AND_DELETE_NFY,
 	CHARACTER_DELETE_CHAR_TMP_FAIL,
 
+	CHARACTER_CHAR_WHEEL_TOKEN_INVALID,			// rueda: secondary login rejected
+	CHARACTER_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: account already has 3 sessions
 
 	CHAR_RESULT_LAST,							// always last
 
@@ -1315,6 +1322,11 @@ enum eRESULTCODE
 	GAME_SKY_DUNGEON_CAN_NOT_EXIST_PARTY,
 	GAME_SKY_DUNGEON_WORLD_CAN_NOT_CREATE_DYNAMIC_WOLRD,
 	GAME_SKY_DUNGEON_PLAYER_LIMIT_COUNT_IS_OVER,
+
+	GAME_CHAR_WHEEL_TOKEN_INVALID,			// rueda: secondary enter without a valid token
+	GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE,		// rueda: principal is not in this channel
+	GAME_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already in game
+	GAME_CHAR_WHEEL_NOT_SECONDARY,			// rueda: enter secondary used by a principal session
 
 	GAME_RESULT_LAST, // must be last result
 
