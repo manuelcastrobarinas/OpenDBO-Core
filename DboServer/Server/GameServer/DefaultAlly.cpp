@@ -16,7 +16,7 @@ CDefaultAlly::CDefaultAlly()
 	m_byTemplate = 0;
 	m_templateId = INVALID_CHARACTERID;
 	m_pcTblidx = INVALID_TBLIDX;
-	memset(&m_npcProxy, 0, sizeof(m_npcProxy));
+	memset(static_cast<void*>(&m_npcProxy), 0, sizeof(m_npcProxy));
 	memset(m_awchName, 0, sizeof(m_awchName));
 }
 
@@ -35,7 +35,7 @@ TBLIDX CDefaultAlly::ResolvePcTblidx(BYTE byTemplate, BYTE byOwnerLevel)
 
 void CDefaultAlly::FillProxyFromPc(sPC_TBLDAT* pPc, BYTE byLevel)
 {
-	memset(&m_npcProxy, 0, sizeof(m_npcProxy));
+	memset(static_cast<void*>(&m_npcProxy), 0, sizeof(m_npcProxy));
 	m_npcProxy.tblidx = pPc->tblidx;
 	m_npcProxy.bValidity_Able = true;
 	m_npcProxy.byLevel = byLevel;
@@ -134,9 +134,9 @@ bool CDefaultAlly::CreateDataAndSpawnAlly(CPlayer* pOwner, BYTE bySlot, BYTE byT
 	m_templateId = (byTemplate == NTL_CHAR_WHEEL_DEFAULT_HEALER) ? NTL_CHAR_WHEEL_DEFAULT_HEALER_ID : NTL_CHAR_WHEEL_DEFAULT_TANK_ID;
 	m_pcTblidx = pcTblidx;
 	if (byTemplate == NTL_CHAR_WHEEL_DEFAULT_HEALER)
-		wcscpy_s(m_awchName, L"Curandero");
+		NTL_SAFE_WCSCPY(m_awchName, NTL_W("Curandero"));
 	else
-		wcscpy_s(m_awchName, L"Tanque");
+		NTL_SAFE_WCSCPY(m_awchName, NTL_W("Tanque"));
 
 	FillProxyFromPc(pPc, pOwner->GetLevel());
 
