@@ -71,6 +71,8 @@ public:
 	void								ProcessDelayDeleteMap();
 
 	size_t								GetPlayerCount() { return m_map_pkChrByPID.size(); }
+	size_t								GetCharCount() { return m_map_CharByUID.size(); }
+	size_t								CountTickSleeping() const;
 	const std::unordered_map<CHARACTERID, CPlayer*>&	GetPlayerMap() { return m_map_pkChrByPID; }
 
 	void								SendPacketToAll(CNtlPacket * pPacket);

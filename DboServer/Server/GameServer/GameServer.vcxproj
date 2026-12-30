@@ -350,6 +350,7 @@
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameProcessor.cpp" />
+    <ClCompile Include="TickStats.cpp" />
     <ClCompile Include="gm.cpp" />
     <ClCompile Include="HelpMeListManager.cpp" />
     <ClCompile Include="HitBySkillContainer.cpp" />
@@ -1021,6 +1022,7 @@
     <ClInclude Include="GameData.h" />
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameProcessor.h" />
+    <ClInclude Include="TickStats.h" />
     <ClInclude Include="HelpMeListManager.h" />
     <ClInclude Include="HitBySkillContainer.h" />
     <ClInclude Include="MeHaterManager.h" />
