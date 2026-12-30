@@ -953,12 +953,22 @@ int CNtlConnection::CompleteAccept(DWORD dwTransferedBytes)
 	if( NTL_SUCCESS != rc )
 	{
 		ERR_LOG(LOG_NETWORK, "Session[%X] Associate Error[%d:%s]", this, rc, NtlGetErrorMessage(rc) );
+		// Destroy() uses m_bConnected to choose the counter. OnAccepted has not run,
+		// so leave the flag false and let OnDisconnected(false) restore AcceptEx.
+		m_bConnected = false;
 		return rc;
 	}
 
 	if (m_pNetworkRef->IsBlockedIp(m_remoteAddr.GetAddr()))
 	{
 		ERR_LOG(LOG_NETWORK, "Session[%X] Connection from Blocked IP(%s).", this, m_remoteAddr.GetDottedAddr());
+		// Same bookkeeping as a normal accept: move the slot from accepting to
+		// accepted and drop the session from the accepting list. The worker then
+		// Close()s this socket; Destroy() calls OnDisconnected(true) and the
+		// accepted count falls again. Without OnAccepted the pool Current[5]
+		// leaked one AcceptEx per reject and stopped posting after five rejects.
+		if (m_pAcceptorRef)
+			m_pAcceptorRef->OnAccepted(this);
 		return NTL_ERR_NET_CONNECTION_FROM_BLOCKED_IP;
 	}
 

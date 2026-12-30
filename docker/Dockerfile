@@ -102,6 +102,7 @@ COPY --from=build /out/run/ /opt/dbo/bin/
 COPY --chmod=0755 docker/bin/dbo-entrypoint.sh    /opt/dbo/bin/dbo-entrypoint
 COPY --chmod=0755 docker/bin/dbo-render-config.sh /opt/dbo/bin/dbo-render-config
 COPY --chmod=0755 docker/bin/dbo-healthcheck.sh   /opt/dbo/bin/dbo-healthcheck
+COPY --chmod=0755 docker/bin/dbo-auth-handshake.sh /opt/dbo/bin/dbo-auth-handshake
 COPY docker/config/templates/ /opt/dbo/templates/
 
 ENV PATH=/opt/dbo/bin:$PATH \

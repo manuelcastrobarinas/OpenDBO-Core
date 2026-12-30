@@ -19,6 +19,8 @@
 #include "NtlSessionList.h"
 
 #include <map>
+#include <string>
+#include <vector>
 
 
 //---------------------------------------------------------------------------------------
@@ -110,6 +112,8 @@ public:
 
 	bool							IsBlockedIp(unsigned int nBlockedIp);
 
+	bool							IsExemptBlockedIp(unsigned int nIp);
+
 	void							UpdateBlockedIp(DWORD dwTickDiff);
 
 
@@ -156,6 +160,16 @@ private:
 	std::map<unsigned int, DWORD>	m_mapBlockedIp;	//uint = IP, DWORD = duration
 
 	CNtlMutex						m_blockedIpMutex;
+
+	struct sExemptCidr
+	{
+		unsigned int nNetworkHost;
+		unsigned int nMaskHost;
+	};
+	std::vector<sExemptCidr>		m_exemptBlockedIp;
+	bool							m_bExemptBlockedIpLoaded;
+
+	void							LoadBlockedIpExemptList();
 
 
 };
