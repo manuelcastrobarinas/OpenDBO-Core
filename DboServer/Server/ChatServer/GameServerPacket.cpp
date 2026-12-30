@@ -418,7 +418,9 @@ void	CServerPassiveSession::RecPcCreateGuild(CNtlPacket * pPacket)
 	else
 	{
 		smart_ptr<QueryResult> namecheck = GetCharDB.Query("SELECT id FROM guilds WHERE guild_name= \"%s\" ", GetCharDB.EscapeWideString(req->wszGuildName).c_str());
-		if (namecheck)
+		if (GetCharDB.LastQueryFailed())
+			wResultcode = GAME_FAIL;
+		else if (namecheck)
 			wResultcode = 2107; // GAME_GUILD_SAME_GUILD_NAME_EXIST
 		else if (CParty* pParty = g_pPartyManager->GetParty(pPlayer->GetPartyID()))
 		{
@@ -791,25 +793,31 @@ void CServerPassiveSession::RecGuildChangeNameReq(CNtlPacket * pPacket)
 			resultcode = GAME_GUILD_NO_GUILD_FOUND;
 		else if (!player->GetGuild()->IsGuildMaster(player->GetCharID()))
 			resultcode = COMMUNITY_GUILD_YOU_ARE_NOT_GUILD_MASTER;
-		else if(smart_ptr<QueryResult> namecheck = GetCharDB.Query("SELECT id FROM guilds WHERE guild_name=\"%s\" ", GetCharDB.EscapeWideString(req->wszGuildName).c_str()))
-			resultcode = GAME_GUILD_SAME_GUILD_NAME_EXIST;
 		else
 		{
-			CNtlPacket qPacket(sizeof(sTQ_GUILD_CHANGE_NAME_REQ));
-			sTQ_GUILD_CHANGE_NAME_REQ * qRes = (sTQ_GUILD_CHANGE_NAME_REQ *)qPacket.GetPacketData();
-			qRes->wOpCode = TQ_GUILD_CHANGE_NAME_REQ;
-			qRes->charId = req->charId;
-			qRes->byServerChannelIndex = player->GetChannel();
-			qRes->byServerIndex = 0;
-			qRes->guildId = player->GetGuildID();
-			qRes->byPlace = req->byPlace;
-			qRes->byPos = req->byPos;
-			qRes->itemId = req->itemId;
-			NTL_SAFE_WCSCPY(qRes->wszGuildName, req->wszGuildName);
-			qPacket.SetPacketLen(sizeof(sTQ_GUILD_CHANGE_NAME_REQ));
-			app->SendTo(app->GetQueryServerSession(), &qPacket);
+			smart_ptr<QueryResult> namecheck = GetCharDB.Query("SELECT id FROM guilds WHERE guild_name=\"%s\" ", GetCharDB.EscapeWideString(req->wszGuildName).c_str());
+			if (GetCharDB.LastQueryFailed())
+				resultcode = GAME_FAIL;
+			else if (namecheck)
+				resultcode = GAME_GUILD_SAME_GUILD_NAME_EXIST;
+			else
+			{
+				CNtlPacket qPacket(sizeof(sTQ_GUILD_CHANGE_NAME_REQ));
+				sTQ_GUILD_CHANGE_NAME_REQ * qRes = (sTQ_GUILD_CHANGE_NAME_REQ *)qPacket.GetPacketData();
+				qRes->wOpCode = TQ_GUILD_CHANGE_NAME_REQ;
+				qRes->charId = req->charId;
+				qRes->byServerChannelIndex = player->GetChannel();
+				qRes->byServerIndex = 0;
+				qRes->guildId = player->GetGuildID();
+				qRes->byPlace = req->byPlace;
+				qRes->byPos = req->byPos;
+				qRes->itemId = req->itemId;
+				NTL_SAFE_WCSCPY(qRes->wszGuildName, req->wszGuildName);
+				qPacket.SetPacketLen(sizeof(sTQ_GUILD_CHANGE_NAME_REQ));
+				app->SendTo(app->GetQueryServerSession(), &qPacket);
 
-			return;
+				return;
+			}
 		}
 	}
 	else resultcode = GAME_FAIL;

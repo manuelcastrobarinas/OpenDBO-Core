@@ -6,6 +6,7 @@
 #include "NtlPacketCQ.h"
 #include "Utils.h"
 #include "NtlAdmin.h"
+#include "NtlResultCode.h"
 
 CPlayer::CPlayer(ACCOUNTID accountId, CClientSession * pSession)
 {
@@ -57,6 +58,22 @@ void CPlayer::LoadFromDBProc(QueryResultVector & results, ACCOUNTID accountID)
 	{
 		if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
 		{
+			return;
+		}
+
+		if (results[0].failed)
+		{
+			ERR_LOG(LOG_USER, "Account: %u character list query failed", accountID);
+			CNtlPacket packet(sizeof(sCU_CHARACTER_LOAD_RES));
+			sCU_CHARACTER_LOAD_RES * pres = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
+			pres->wOpCode = CU_CHARACTER_LOAD_RES;
+			pres->wResultCode = CHARACTER_DB_QUERY_FAIL;
+			pres->byPremiumSlotCount = 0;
+			pres->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
+			pres->serverFarmId = GetServerFarmID();
+			packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
+			g_pApp->Send(GetSessionHandle(), &packet);
+			DisableLoadCharInfo(true);
 			return;
 		}
 
@@ -269,7 +286,20 @@ void CPlayer::LoadFromDBProcEnd(QueryResultVector & results, ACCOUNTID accountID
 	}
 
 	QueryResult *res = results[0].result;
-	if (res)
+	if (results[0].failed || !res)
+	{
+		ERR_LOG(LOG_USER, "Account: %u account load query failed", accountID);
+		CNtlPacket packet(sizeof(sCU_CHARACTER_LOAD_RES));
+		sCU_CHARACTER_LOAD_RES * pres = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
+		pres->wOpCode = CU_CHARACTER_LOAD_RES;
+		pres->wResultCode = CHARACTER_DB_QUERY_FAIL;
+		pres->byPremiumSlotCount = 0;
+		pres->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
+		pres->serverFarmId = GetServerFarmID();
+		packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
+		g_pApp->Send(GetSessionHandle(), &packet);
+	}
+	else
 	{
 		Field *f = res->Fetch();
 

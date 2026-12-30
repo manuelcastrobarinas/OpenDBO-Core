@@ -4,6 +4,7 @@
 #include "NtlPacketCU.h"
 #include "PlayerManager.h"
 #include "Player.h"
+#include "NtlResultCode.h"
 
 
 
@@ -46,6 +47,20 @@ void CQueryServerSession::RecvCharacterLoadRes(CNtlPacket * pPacket)
 	CPlayer* pPlayer = g_PlrMgr->GetPlayer(req->accountId);
 	if (pPlayer && pPlayer->GetSession())
 	{
+		if (req->wResultCode != 0 && req->wResultCode != CHARACTER_SUCCESS)
+		{
+			CNtlPacket packet(sizeof(sCU_CHARACTER_LOAD_RES));
+			sCU_CHARACTER_LOAD_RES * res = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
+			res->wOpCode = CU_CHARACTER_LOAD_RES;
+			res->wResultCode = req->wResultCode;
+			res->byPremiumSlotCount = 0;
+			res->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
+			res->serverFarmId = pPlayer->GetServerFarmID();
+			packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
+			g_pApp->Send(pPlayer->GetSessionHandle(), &packet);
+			return;
+		}
+
 		pPlayer->GetSession()->LoadServerChannelInfo();
 
 		if (pPlayer->IsCharLoadRequestPossible())
