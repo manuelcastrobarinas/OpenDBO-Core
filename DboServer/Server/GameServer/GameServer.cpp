@@ -253,11 +253,14 @@ void CGameServer::Run()
 {
 	DWORD dwNow, dwLastLoop = 0;
 
+	// The counter frequency is fixed while the system runs: read it once, not on every pass.
+	LARGE_INTEGER m_freq;
+	QueryPerformanceFrequency(&m_freq);
+
 	while (true)
 	{
-		LARGE_INTEGER m_freq, rStart, rEnd, rLoadReport, rMemoryUsage;
+		LARGE_INTEGER rStart, rEnd, rLoadReport, rMemoryUsage;
 
-		QueryPerformanceFrequency(&m_freq);
 		QueryPerformanceCounter(&rStart);
 
 		dwNow = GetTickCount();
@@ -281,7 +284,7 @@ void CGameServer::Run()
 
 		if (fDur > 200.f)
 		{
-			NTL_PRINT(PRINT_APP, "dwLastLoop %u - m_dwCurTickCount %u = %u > 200.", m_dwCurTickCount, dwLastLoop, dwLastLoop - m_dwCurTickCount);
+			NTL_PRINT(PRINT_APP, "dwLastLoop %u - m_dwCurTickCount %u = %u > 200.", dwLastLoop, m_dwCurTickCount, dwLastLoop - m_dwCurTickCount);
 			ERR_LOG(LOG_SYSTEM, "MainLoop: Total %f, LoadReport %f, MemoryUsage %f, GameProcess %f",
 				fDur,
 				((float)(rLoadReport.QuadPart - rStart.QuadPart)) * 1000.f / ((float)m_freq.QuadPart),

@@ -47,6 +47,8 @@ private:
 	unsigned int				m_nProcessed;
 	unsigned int				m_nSlow;
 
+	LARGE_INTEGER				m_qpcFreq;		// counter frequency, read once in Init()
+
 };
 
 

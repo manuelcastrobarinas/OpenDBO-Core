@@ -22,6 +22,7 @@ void CPacketEvent::Init()
 	m_nQueueMax = 0;
 	m_nProcessed = 0;
 	m_nSlow = 0;
+	QueryPerformanceFrequency(&m_qpcFreq);
 }
 
 unsigned int CPacketEvent::GetAndResetQueueMax()
@@ -97,7 +98,7 @@ void CPacketEvent::ProcessEvent()
 	LARGE_INTEGER freq, start, end;
 	int nPackets = m_processQueue.GetCount();
 
-	QueryPerformanceFrequency(&freq);
+	freq = m_qpcFreq;
 	QueryPerformanceCounter(&start);
 
 	for (CPacketEventObj* pEvent = (CPacketEventObj*)m_processQueue.GetFirst();

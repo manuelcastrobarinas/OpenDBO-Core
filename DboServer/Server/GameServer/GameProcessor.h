@@ -58,6 +58,8 @@ private:
 	DWORD					m_dwLogTick;
 
 	UINT64					m_nSumEventTick;
+
+	LARGE_INTEGER			m_qpcFreq;		// counter frequency, read once in Create()
 };
 
 #define GetCGameProcessor()			CGameProcessor::GetInstance()

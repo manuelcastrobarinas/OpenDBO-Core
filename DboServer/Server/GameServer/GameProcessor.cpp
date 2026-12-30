@@ -43,6 +43,9 @@ void CGameProcessor::Init()
 	m_dwLastTimeGameMainUpdated = m_dwTickOld;
 	m_fMultiple = 0.0f;
 	m_dwLogTick = 0;
+	m_dwTickDiff = 0;
+	m_nSumEventTick = 0;
+	m_qpcFreq.QuadPart = 1;
 }
 
 
@@ -52,6 +55,7 @@ bool CGameProcessor::Create(DWORD dwTimeTick, CGameMain* pGameMain)
 	m_pEventHolder = new EventableObjectHolder(-1);
 	m_pGameMainRef = pGameMain;
 	m_pPacketEvent = new CPacketEvent;
+	QueryPerformanceFrequency(&m_qpcFreq);
 
 	return true;
 }
@@ -87,7 +91,7 @@ void CGameProcessor::Run(DWORD dwTickCount)
 
 		m_dwLastTimeGameMainUpdated = m_dwTickCount;
 
-		QueryPerformanceFrequency(&m_freq);
+		m_freq = m_qpcFreq;
 		QueryPerformanceCounter(&rStart);
 
 		QueryPerformanceCounter(&rEvent);

@@ -276,6 +276,10 @@ EventableObjectHolder::~EventableObjectHolder()
 
 void EventableObjectHolder::Update(DWORD time_difference)
 {
+	// Nothing scheduled: nothing to walk.
+	if (m_events.empty())
+		return;
+
 
 	/* Insert any pending objects in the insert pool. */
 	//InsertableQueue::iterator iqi;
