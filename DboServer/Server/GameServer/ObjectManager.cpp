@@ -381,6 +381,10 @@ CSummonPet * CObjectManager::GetSummonPet(HOBJECT hHandle)
 
 CPlayer* CObjectManager::FindByAccount(ACCOUNTID uiAccId)
 {
+	CPlayer* pPrincipal = FindPrincipalByAccount(uiAccId);
+	if (pPrincipal)
+		return pPrincipal;
+
 	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
 	{
 		CPlayer* found = it->second;
@@ -392,6 +396,73 @@ CPlayer* CObjectManager::FindByAccount(ACCOUNTID uiAccId)
 	}
 
 	return NULL;
+}
+
+CPlayer* CObjectManager::FindPrincipalByAccount(ACCOUNTID uiAccId)
+{
+	CPlayer* pFrozen = NULL;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId && !found->IsCharWheelSecondary())
+		{
+			if (found->GetClientSession())
+				return found;
+			pFrozen = found;
+		}
+	}
+	return pFrozen;
+}
+
+int CObjectManager::CountByAccount(ACCOUNTID uiAccId)
+{
+	int nCount = 0;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId)
+			++nCount;
+	}
+	return nCount;
+}
+
+int CObjectManager::CountSecondariesByAccount(ACCOUNTID uiAccId)
+{
+	int nCount = 0;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId && found->IsCharWheelSecondary())
+			++nCount;
+	}
+	return nCount;
+}
+
+int CObjectManager::CollectSecondariesByAccount(ACCOUNTID uiAccId, CPlayer** ppOut, int nMax)
+{
+	int nCount = 0;
+	if (ppOut == NULL || nMax <= 0)
+		return 0;
+
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end() && nCount < nMax; it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId && found->IsCharWheelSecondary())
+			ppOut[nCount++] = found;
+	}
+	return nCount;
+}
+
+size_t CObjectManager::GetPrincipalCount()
+{
+	size_t nCount = 0;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && !found->IsCharWheelSecondary())
+			++nCount;
+	}
+	return nCount;
 }
 
 CPlayer* CObjectManager::FindByChar(CHARACTERID uiCharId)

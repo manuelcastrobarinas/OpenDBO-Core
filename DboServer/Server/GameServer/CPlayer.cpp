@@ -508,6 +508,9 @@ void CPlayer::Initialize()
 	memset(m_abyDwcConditionFlag, 0, sizeof(m_abyDwcConditionFlag));
 
 	m_bIsLoggedOut = false;
+	m_bCharWheelSecondary = false;
+	m_bCharWheelFrozen = false;
+	m_charWheelPrincipalId = INVALID_CHARACTERID;
 
 	this->pQuest = new CQuest;
 	this->pQuest->Create(this);
@@ -682,6 +685,9 @@ void CPlayer::TickProcess(DWORD dwTickDiff, float fMultiple)
 		g_pObjectManager->DestroyCharacter(this);
 		return;
 	}
+
+	if (m_bCharWheelFrozen) // rueda: network cut of the principal, stay still and protected
+		return;
 
 	if (GetClientSession() && GetClientSession()->GetUserState() != NTL_USER_STATE_IN_GAME) //check if player is fully connected
 		return;
@@ -4291,6 +4297,11 @@ void CPlayer::CancelTeleportProposal(BYTE byTeleportIndex)
 //--------------------------------------------------------------------------------------//
 bool CPlayer::IsAttackable(CCharacterObject* pTarget)
 {
+	if (m_bCharWheelFrozen)
+		return false;
+	if (pTarget && pTarget->IsPC() && ((CPlayer*)pTarget)->IsCharWheelFrozen())
+		return false;
+
 	if (CCharacterObject::IsAttackable(pTarget))
 	{
 		if (pTarget->IsPC())

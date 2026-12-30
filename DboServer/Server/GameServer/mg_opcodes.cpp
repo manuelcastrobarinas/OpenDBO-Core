@@ -30,6 +30,11 @@ void CMG_Opcodes::BuildOpcodeList()
 	StoreOpcode(MG_MOVE_RES, "MG_MOVE_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvUserMove);
 	StoreOpcode(MG_PLAYER_SWITCH_CHANNEL_RES, "MG_PLAYER_SWITCH_CHANNEL_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvPlayerSwitchChannel);
 	StoreOpcode(MG_CHAR_SERVER_TELEPORT_RES, "MG_CHAR_SERVER_TELEPORT_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharServerTeleportRes);
+	StoreOpcode(MG_CHAR_WHEEL_TOKEN_RES, "MG_CHAR_WHEEL_TOKEN_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelTokenRes);
+	StoreOpcode(MG_CHAR_WHEEL_VALIDATE_RES, "MG_CHAR_WHEEL_VALIDATE_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelValidateRes);
+	StoreOpcode(MG_CHAR_WHEEL_KICK_SECONDARIES_NFY, "MG_CHAR_WHEEL_KICK_SECONDARIES_NFY", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelKickSecondariesNfy);
+	StoreOpcode(MG_CHAR_WHEEL_FREEZE_NFY, "MG_CHAR_WHEEL_FREEZE_NFY", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelFreezeNfy);
+	StoreOpcode(MG_CHAR_WHEEL_UNFREEZE_NFY, "MG_CHAR_WHEEL_UNFREEZE_NFY", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelUnfreezeNfy);
 }
 
 

@@ -3,6 +3,9 @@
 #include "NtlPacketGU.h"
 #include "NtlPacketUG.h"
 #include "NtlPacketGM.h"
+#include "NtlCharWheel.h"
+#include "CharWheelGame.h"
+#include "ObjectManager.h"
 #include "NtlPacketGT.h"
 #include "NtlPacketGQ.h"
 #include "NtlResultCode.h"
@@ -102,13 +105,35 @@ void CClientSession::RecvGameEnterReq(CNtlPacket *pPacket)
 		ERR_LOG(LOG_USER,"req->charId %d accountId %d invalid \n", req->charId, req->accountId);
 		resultcode = GAME_INPUT_PARAMETER_WRONG;
 	}
+	else if (g_pCharWheelGame->TryReattachFrozenPrincipal(this, req->accountId, req->charId))
+	{
+		CNtlPacket packet(sizeof(sGU_GAME_ENTER_RES));
+		sGU_GAME_ENTER_RES * res = (sGU_GAME_ENTER_RES *)packet.GetPacketData();
+		res->wOpCode = GU_GAME_ENTER_RES;
+		res->wResultCode = GAME_SUCCESS;
+		strcpy_s(res->achCommunityServerIP, NTL_MAX_LENGTH_OF_IP + 1, app->GetConfigChatServerIP().c_str());
+		res->wCommunityServerPort = app->GetConfigChatServerPort();
+		res->timeDBOEnter = time(NULL);
+		memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+		packet.SetPacketLen(sizeof(sGU_GAME_ENTER_RES));
+		app->Send(GetHandle(), &packet);
+		return;
+	}
 	else
 	{
-		CCharacter* pPlayer = g_pObjectManager->FindByAccount(req->accountId);
+		CPlayer* pPlayer = g_pObjectManager->FindByAccount(req->accountId);
 		if( pPlayer )
 		{
 			ERR_LOG(LOG_USER,"req->charId %u accountId %u ALREADY EXIST \n", req->charId, req->accountId);
 			resultcode = GAME_USER_EXIST;
+		}
+		else if (g_pObjectManager->GetPrincipalCount() >= (size_t)app->m_config.nMaxConnection)
+		{
+			resultcode = GAME_SERVER_LOCKED;
+		}
+		else if (g_pObjectManager->GetPrincipalCount() >= MAX_PC)
+		{
+			resultcode = GAME_SERVER_LOCKED;
 		}
 	}
 
@@ -119,10 +144,13 @@ void CClientSession::RecvGameEnterReq(CNtlPacket *pPacket)
 		{
 			player->SetCharID(req->charId);
 			player->SetAccountID(req->accountId);
+			player->SetCharWheelSecondary(false);
+			player->SetCharWheelPrincipalId(req->charId);
 			player->SetClientSession(this);
 			player->SetClientSessionID(this->GetHandle());
 
 			this->SetPlayer(player);
+			g_pCharWheelGame->SetPendingLogin(req->accountId, player->GetID());
 
 			if (req->bTutorialMode)
 			{
@@ -158,6 +186,95 @@ void CClientSession::RecvGameEnterReq(CNtlPacket *pPacket)
 
 		this->Disconnect(false);
 	}
+}
+
+
+void CClientSession::RecvCharWheelTokenReq(CNtlPacket *pPacket)
+{
+	if (!cPlayer || !cPlayer->IsInitialized())
+		return;
+
+	sUG_CHAR_WHEEL_TOKEN_REQ* req = (sUG_CHAR_WHEEL_TOKEN_REQ*)pPacket->GetPacketData();
+
+	if (cPlayer->IsCharWheelSecondary())
+	{
+		g_pCharWheelGame->SendTokenRes(cPlayer, GAME_CHAR_WHEEL_NOT_SECONDARY, req->secondaryCharId, NULL);
+		return;
+	}
+	if (cPlayer->IsCharWheelFrozen())
+	{
+		g_pCharWheelGame->SendTokenRes(cPlayer, GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE, req->secondaryCharId, NULL);
+		return;
+	}
+	if (req->secondaryCharId == 0 || req->secondaryCharId == cPlayer->GetCharID())
+	{
+		g_pCharWheelGame->SendTokenRes(cPlayer, GAME_CHAR_WHEEL_TOKEN_INVALID, req->secondaryCharId, NULL);
+		return;
+	}
+
+	g_pCharWheelGame->NotifyMasterTokenReq(cPlayer, req->secondaryCharId);
+}
+
+
+void CClientSession::RecvCharWheelEnterSecondaryReq(CNtlPacket *pPacket)
+{
+	sUG_CHAR_WHEEL_ENTER_SECONDARY_REQ* req = (sUG_CHAR_WHEEL_ENTER_SECONDARY_REQ*)pPacket->GetPacketData();
+
+	WORD resultcode = GAME_SUCCESS;
+	CPlayer* pPrincipal = NULL;
+
+	if (req->accountId == 0 || req->charId == 0 || req->principalCharId == 0)
+		resultcode = GAME_INPUT_PARAMETER_WRONG;
+	else if (CharWheelTokenIsZero(req->abyWheelToken))
+		resultcode = GAME_CHAR_WHEEL_TOKEN_INVALID;
+	else if (req->charId == req->principalCharId)
+		resultcode = GAME_CHAR_WHEEL_TOKEN_INVALID;
+	else if (g_pObjectManager->FindByChar(req->charId))
+		resultcode = GAME_USER_EXIST;
+	else
+	{
+		pPrincipal = g_pObjectManager->FindByChar(req->principalCharId);
+		if (pPrincipal == NULL || pPrincipal->GetAccountID() != req->accountId || pPrincipal->IsCharWheelSecondary())
+			resultcode = GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+		else if (pPrincipal->IsCharWheelFrozen() || g_pCharWheelGame->IsAccountFrozen(req->accountId))
+			resultcode = GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+		else if (g_pObjectManager->CountSecondariesByAccount(req->accountId) >= NTL_CHAR_WHEEL_MAX_SECONDARY)
+			resultcode = GAME_CHAR_WHEEL_SECONDARY_LIMIT;
+		else if (g_pObjectManager->CountByAccount(req->accountId) >= NTL_CHAR_WHEEL_MAX_SESSIONS)
+			resultcode = GAME_CHAR_WHEEL_SECONDARY_LIMIT;
+		else if (g_pObjectManager->GetPlayerCount() >= (size_t)(MAX_PC * NTL_CHAR_WHEEL_MAX_SESSIONS))
+			resultcode = GAME_SERVER_LOCKED;
+	}
+
+	if (resultcode != GAME_SUCCESS)
+	{
+		g_pCharWheelGame->SendEnterSecondaryRes(this, NULL, resultcode, NULL);
+		this->Disconnect(false);
+		return;
+	}
+
+	CPlayer* player = (CPlayer*)g_pObjectManager->CreateCharacter(OBJTYPE_PC, req->charId);
+	if (player == NULL)
+	{
+		ERR_LOG(LOG_USER, "Creating secondary player failed. Disconnecting..");
+		this->Disconnect(false);
+		return;
+	}
+
+	player->SetCharID(req->charId);
+	player->SetAccountID(req->accountId);
+	player->SetCharWheelSecondary(true);
+	player->SetCharWheelPrincipalId(req->principalCharId);
+	player->SetClientSession(this);
+	player->SetClientSessionID(this->GetHandle());
+	this->SetPlayer(player);
+
+	if (req->bTutorialMode)
+		player->SetTutorial(true);
+
+	g_pCharWheelGame->RememberSecondaryEnter(player->GetID(), req->accountId, req->principalCharId, req->charId, req->abyAuthProof);
+	// No SetPendingLogin: MG_LOGIN_RES es solo del principal. La secundaria cierra con MG_CHAR_WHEEL_VALIDATE_RES.
+	g_pCharWheelGame->NotifyMasterValidateReq(player, req->abyWheelToken);
 }
 
 
@@ -1975,6 +2092,7 @@ void CClientSession::RecvCharServerChangeReq(CNtlPacket * pPacket)
 //--------------------------------------------------------------------------------------//
 void CClientSession::RecvGameExitReq(CNtlPacket * pPacket)
 {
+	SetCharWheelCleanLeave(true);
 	CNtlPacket packet2(sizeof(sGU_GAME_EXIT_RES));
 	sGU_GAME_EXIT_RES * res2 = (sGU_GAME_EXIT_RES *)packet2.GetPacketData();
 	res2->wOpCode = GU_GAME_EXIT_RES;
@@ -1991,6 +2109,15 @@ void CClientSession::RecvCharExitReq(CNtlPacket * pPacket)
 		return;
 
 	CGameServer* app = (CGameServer*)g_pApp;
+	SetCharWheelCleanLeave(true);
+	if (cPlayer->IsCharWheelSecondary())
+	{
+		// GM_MOVE_REQ solo lleva accountId y moveria al principal. La secundaria se cierra aqui.
+		this->Disconnect(false);
+		return;
+	}
+
+	g_pCharWheelGame->OnPrincipalLeavingLobby(cPlayer);
 
 //	WORD wResultcode = GAME_SUCCESS;
 

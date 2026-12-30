@@ -55,7 +55,12 @@ public:
 
 	//player
 	CPlayer*							FindByAccount(ACCOUNTID uiAccId);
+	CPlayer*							FindPrincipalByAccount(ACCOUNTID uiAccId);
 	CPlayer*							FindByChar(CHARACTERID uiCharId);
+	int									CountByAccount(ACCOUNTID uiAccId);
+	int									CountSecondariesByAccount(ACCOUNTID uiAccId);
+	int									CollectSecondariesByAccount(ACCOUNTID uiAccId, CPlayer** ppOut, int nMax);
+	size_t								GetPrincipalCount();
 	CPlayer*							FindByName(WCHAR* wszCharName);
 	CPlayer*							FindByName(const WCHAR* wszCharName);
 

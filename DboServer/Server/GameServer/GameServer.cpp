@@ -39,6 +39,8 @@
 #include "scsManager.h"
 #include "HoneyBeeEvent.h"
 #include "FairyEvent.h"
+#include "CharWheelGame.h"
+#include "NtlCharWheel.h"
 
 
 
@@ -60,7 +62,7 @@ int CGameServer::OnInitApp()
 	m_tmCurrentTime = time(NULL);
 	NtlRandInit(m_tmCurrentTime);
 
-	m_nMaxSessionCount = m_config.nMaxConnection + 3;
+	m_nMaxSessionCount = m_config.nMaxConnection * NTL_CHAR_WHEEL_MAX_SESSIONS + 3;
 	
 	m_dwCurTickCount = 0;
 
@@ -109,6 +111,10 @@ int CGameServer::OnInitApp()
 	NTL_PRINT(PRINT_APP, "Init Guild System");
 	CGuildManager* guild = new CGuildManager;
 	UNREFERENCED_PARAMETER(guild);
+
+	NTL_PRINT(PRINT_APP, "Init Char Wheel Game");
+	CCharWheelGame* pCharWheelGame = new CCharWheelGame;
+	UNREFERENCED_PARAMETER(pCharWheelGame);
 
 	NTL_PRINT(PRINT_APP,"Init Party Manager ");
 	CPartyManager* party_manager = new CPartyManager;
@@ -204,7 +210,8 @@ int CGameServer::OnAppStart()
 
 	int rc = NTL_SUCCESS;
 
-	rc = m_clientAcceptor.Create(m_config.strClientAcceptAddr.c_str(), m_config.wClientAcceptPort, 1, m_config.wClientAcceptPort, SESSION_CLIENT, m_config.nMaxConnection, m_config.nMaxConnection, m_config.nMaxConnection, m_config.nMaxConnection);
+	const int nSocketCap = m_config.nMaxConnection * NTL_CHAR_WHEEL_MAX_SESSIONS; // 330 principals * 3 sessions; logical cap stays 330
+	rc = m_clientAcceptor.Create(m_config.strClientAcceptAddr.c_str(), m_config.wClientAcceptPort, 1, m_config.wClientAcceptPort, SESSION_CLIENT, nSocketCap, nSocketCap, nSocketCap, nSocketCap);
 	if (NTL_SUCCESS != rc)
 		return rc;
 	rc = m_network.Associate(&m_clientAcceptor, true);

@@ -630,6 +630,9 @@
     <ClCompile Include="ChipFusion.cpp">
       <Filter>character NEW\Player\Session</Filter>
     </ClCompile>
+    <ClCompile Include="CharWheelGame.cpp">
+      <Filter>character NEW\Player</Filter>
+    </ClCompile>
     <ClCompile Include="DungeonManager.cpp">
       <Filter>Dungeon</Filter>
     </ClCompile>
@@ -2691,6 +2694,9 @@
       <Filter>character NEW\Player\private shop</Filter>
     </ClInclude>
     <ClInclude Include="CPlayer.h">
+      <Filter>character NEW\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="CharWheelGame.h">
       <Filter>character NEW\Player</Filter>
     </ClInclude>
     <ClInclude Include="Npc.h">
