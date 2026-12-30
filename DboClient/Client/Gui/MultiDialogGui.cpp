@@ -472,6 +472,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			{
 				m_pCommandList->RegistCommand(CCommandList::UPGRADE_COMMAND);
 				m_pCommandList->RegistCommand(CCommandList::SMITH_DISASSEMBLE_COMMAND);
+				m_pCommandList->RegistCommand(CCommandList::SMITH_MATERIAL_DISASSEMBLE_COMMAND);
 				m_pCommandList->RegistCommand(CCommandList::SMITH_CHANGE_BATTLE_ATTRIBUTE_COMMAND);
 			//	m_pCommandList->RegistCommand(CCommandList::SMITH_TRANSFER_ITEM_GRADE);
 			}
@@ -1550,6 +1551,13 @@ VOID CCommandList::RegistCommand( RwInt32 nID, RwUInt8 ucJob /* = 0xFF  */)
 		}
 		break;
 
+		case SMITH_MATERIAL_DISASSEMBLE_COMMAND:
+		{
+			surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfWeapon_Merchant");
+			wstrText = GetDisplayStringManager()->GetString("DST_DISASSEMBLE_TITLE");
+		}
+		break;
+
 		default:
 			return;
 	}
@@ -2320,6 +2328,12 @@ VOID CCommandNode::OnClickCommand( gui::CComponent* pComponent )
 				{
 					GetDialogManager()->CloseDialog(DIALOG_MULTIDIALOG, FALSE);
 					CDboEventGenerator::NPCDialogOpen(hSerialID, DIALOG_SMITHY);
+				}
+				break;
+				case CCommandList::SMITH_MATERIAL_DISASSEMBLE_COMMAND:
+				{
+					GetDialogManager()->CloseDialog(DIALOG_MULTIDIALOG, FALSE);
+					CDboEventGenerator::NPCDialogOpen(hSerialID, DIALOG_MATERIAL_DISASSEMBLE);
 				}
 				break;
 				case CCommandList::DWC_COMMAND:

@@ -90,7 +90,7 @@ RwBool CNPCShop::Create()
 	{
 		case SHOP_TYPE_NORMAL:
 		{
-			if(!CNtlPLGui::Create("", "gui\\NPCShop.srf", "gui\\NPCShop.frm"))
+			if(!CNtlPLGui::Create("gui\\NPCShop.rsr", "gui\\NPCShop.srf", "gui\\NPCShop.frm"))
 				NTL_RETURN(FALSE);
 
 			sprintf_s(acSurfaceName, 64, "NPCShop.srf");
@@ -134,7 +134,7 @@ RwBool CNPCShop::Create()
 	m_BackLineSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineTop" ) );
 	m_BackLineSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineCenter" ) );
 	m_BackLineSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineBottom" ) );
-	m_BackLineSurface.SetSize(303, 351);
+	m_BackLineSurface.SetSize(1004, 351);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 
 	// Tab button
@@ -149,11 +149,11 @@ RwBool CNPCShop::Create()
 
 	// Zeni background
 	m_MoneyBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "MoneyBackPanel" ) );
-	m_MoneyBackPanel.SetPositionfromParent(194, 439);
+	m_MoneyBackPanel.SetPositionfromParent(895, 439);
 
 	// Page background
 	m_PageBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "PageBackPanel" ) );
-	m_PageBackPanel.SetPositionfromParent(203, 406);
+	m_PageBackPanel.SetPositionfromParent(904, 406);
 
 	// Exit Button
 	m_pExitButton = (gui::CButton*)GetComponent( "ExitButton" );
@@ -182,7 +182,7 @@ RwBool CNPCShop::Create()
 		m_ItemPanel[i].slot.SetPosition_fromParent(dICON_START_X, iIconY);
 
 		// Item Name
-		rect.SetRectWH( dITEM_NAME_START_X, iItemNamePosY, 200, 16);
+		rect.SetRectWH( dITEM_NAME_START_X, iItemNamePosY, 388, 16);
 		m_ItemPanel[i].pItemName = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER);
 		m_ItemPanel[i].pItemName->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_ItemPanel[i].pItemName->Clear();
@@ -208,7 +208,7 @@ RwBool CNPCShop::Create()
 
 
 		// Points required
-		rect.SetRectWH( dPRICE_START_X, iPricePosY, 68, 16);
+		rect.SetRectWH( dPRICE_START_X + 701, iPricePosY, 68, 16);
 		m_ItemPanel[i].pPoint = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 		m_ItemPanel[i].pPoint->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_ItemPanel[i].pPoint->SetTextColor( RGB(202, 202, 202) );
@@ -221,20 +221,20 @@ RwBool CNPCShop::Create()
 	}		
 
 	// Bulk purchase explanation
-	rect.SetRect(16, 379, 298, 399);
+	rect.SetRect(16, 379, 999, 399);
 	m_pLargeBuyExplan = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 	m_pLargeBuyExplan->CreateFontStd( "detail", 90, DEFAULT_FONT_ATTR);
 	m_pLargeBuyExplan->SetText(GetDisplayStringManager()->GetString( "DST_NPCSHOP_LARGE_BUY_EXPLAIN" ));
 	m_pLargeBuyExplan->Enable(false);
 
 	// My salary title
-	rect.SetRect(90, 441, 188, 458);
+	rect.SetRect(791, 441, 889, 458);
 	m_pPocketMoneytitle = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER);
 	m_pPocketMoneytitle->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);	
 	m_pPocketMoneytitle->Enable(false);
 
 	//My revenues
-	rect.SetRect(185, 441, 280, 458);
+	rect.SetRect(886, 441, 981, 458);
 	m_pPocketMoney = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT );
 	m_pPocketMoney->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pPocketMoney->SetTextColor( RGB(202, 202, 202) );
@@ -257,7 +257,7 @@ RwBool CNPCShop::Create()
 	m_slotIdentifyButton = m_pIdentifyButton->SigClicked().Connect(this, &CNPCShop::ClickedIdentifyButton);	
 
 	// Show current page
-	rect.SetRect(217, 409, 263, 425);
+	rect.SetRect(918, 409, 964, 425);
 	m_pCurrentPage = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER );
 	m_pCurrentPage->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pCurrentPage->SetTextColor( RGB(255, 192, 0) );

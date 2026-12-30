@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "DboLocalization.h"
 #include "DboLogic.h"
 
 #include <algorithm>
@@ -3456,7 +3457,21 @@ void Logic_CallbackHtmlLinkTag( gui::CComponent* pComponent, RwUInt8 byType, RwU
 	if( byType == gui::eHTML_LINK_FILE )
 	{
 		gui::CHtmlBox* pHtmlBox = reinterpret_cast<gui::CHtmlBox*>( pComponent );
-		pHtmlBox->SetHtmlFromFile( strFilename.c_str() );
+		// Localizacion: usa el script traducido si existe para el idioma activo.
+		// Conversion de std::wstring a std::string (MultiByte) para la ruta del script.
+		std::string strFilenameA;
+		int nLocLen = ::WideCharToMultiByte(GetACP(), 0, strFilename.c_str(), -1, NULL, 0, NULL, NULL);
+		if (nLocLen > 1)
+		{
+			strFilenameA.resize((size_t)(nLocLen - 1));
+			::WideCharToMultiByte(GetACP(), 0, strFilename.c_str(), -1, &strFilenameA[0], nLocLen, NULL, NULL);
+		}
+		std::string strLocFile = DboLoc_ResolveScriptPath(strFilenameA.c_str());
+		std::wstring wstrLocFile;
+		if (strLocFile != strFilenameA && DboLoc_ReadTextFile(strLocFile.c_str(), wstrLocFile))
+			pHtmlBox->SetHtmlFromMemory(wstrLocFile.c_str(), (INT)wstrLocFile.size());
+		else
+			pHtmlBox->SetHtmlFromFile( strFilename.c_str() );
 	}
 	// Interface ( Table )
 	else if( byType == gui::eHTML_LINK_INTERFACE )

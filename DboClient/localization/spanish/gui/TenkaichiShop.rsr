@@ -1,0 +1,29 @@
+resource "rsrTenkaichi"
+{
+	handle	= 0;
+	file	= "tenkaichi_shop1.PNG";
+}
+
+resource "rsrTenkaichi2"
+{
+	handle	= 0;
+	file	= "tenkaichi_shop2.PNG";
+}
+
+resource "rsrTenkaichi3"
+{
+	handle	= 0;
+	file    = "wnd_shop_plus1.png";
+}
+
+resource "rsrTenkaichiDlgWide"
+{
+	handle	= 0;
+	file	= "tenkaichi_dlg.png";
+}
+
+resource "rsrTenkaichiPanelWide"
+{
+	handle	= 0;
+	file	= "tenkaichi_panel.png";
+}
