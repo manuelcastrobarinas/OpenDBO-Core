@@ -153,12 +153,14 @@ BEGIN_PROTOCOL(MC_MOVE_RES)
 WORD				wResultCode;
 ACCOUNTID			accountId;
 BYTE				abyAuthKey[NTL_MAX_SIZE_AUTH_KEY];	// ¿Œ¡ı≈∞
+CHARACTERID			charId;	// rueda: eco de CM_MOVE_REQ; 0 = principal
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MC_CHARACTER_EXIT_RES)
 WORD				wResultCode;
 ACCOUNTID			accountId;
 BYTE				byMoveType;
+CHARACTERID			charId;	// rueda: eco de CM_CHARACTER_EXIT_REQ; 0 = principal
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MC_KICKOUT_REQ)

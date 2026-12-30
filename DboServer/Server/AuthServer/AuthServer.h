@@ -9,6 +9,7 @@
 
 #include "DatabaseEnv.h"
 #include "NtlLoginProof.h"
+#include "CharWheelTokenStore.h"
 
 #include <unordered_map>
 #include <mutex>
@@ -192,12 +193,33 @@ public:
 private:
 
 	std::unordered_map<ACCOUNTID, CClientSession*> m_map_Players;
+	struct sWHEEL_AUTH_BIND
+	{
+		CHARACTERID		aCharId[NTL_CHAR_WHEEL_MAX_SECONDARY];
+		CClientSession*	aSession[NTL_CHAR_WHEEL_MAX_SECONDARY];
+		sWHEEL_AUTH_BIND()
+		{
+			for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+			{
+				aCharId[i] = INVALID_CHARACTERID;
+				aSession[i] = NULL;
+			}
+		}
+	};
+	std::unordered_map<ACCOUNTID, sWHEEL_AUTH_BIND> m_map_WheelPlayers;
+	CCharWheelTokenStore	m_wheelStore;
 
 public:
 
 	bool			AddPlayer(ACCOUNTID AccID, CClientSession* session);
 	void			DelPlayer(ACCOUNTID AccID);
 	CClientSession*	FindPlayer(ACCOUNTID AccID);
+
+	bool			AddWheelPlayer(ACCOUNTID AccID, CHARACTERID secondaryCharId, CClientSession* session);
+	void			DelWheelPlayer(ACCOUNTID AccID, CClientSession* session);
+	CClientSession*	FindWheelPlayer(ACCOUNTID AccID, CHARACTERID secondaryCharId);
+
+	CCharWheelTokenStore&	GetWheelStore() { return m_wheelStore; }
 
 
 public:

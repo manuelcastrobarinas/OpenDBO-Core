@@ -27,6 +27,9 @@
     <ClCompile Include="PacketAuthServer.cpp">
       <Filter>AuthPacket</Filter>
     </ClCompile>
+    <ClCompile Include="CharWheelTokenStore.cpp">
+      <Filter>Server</Filter>
+    </ClCompile>
     <ClCompile Include="ClientSession.cpp">
       <Filter>Session\ClientSession</Filter>
     </ClCompile>
@@ -53,6 +56,9 @@
     </ClInclude>
     <ClInclude Include="PacketAuthServer.h">
       <Filter>AuthPacket</Filter>
+    </ClInclude>
+    <ClInclude Include="CharWheelTokenStore.h">
+      <Filter>Server</Filter>
     </ClInclude>
     <ClInclude Include="AuthServer.h" />
     <ClInclude Include="MasterServerSession.h">

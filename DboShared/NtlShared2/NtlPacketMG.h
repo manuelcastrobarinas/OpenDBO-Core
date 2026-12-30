@@ -237,6 +237,7 @@ BEGIN_PROTOCOL(MG_CHAR_WHEEL_VALIDATE_RES)
 	CHARACTERID		principalCharId;
 	CHARACTERID		secondaryCharId;
 	HOBJECT			gameHandle;
+	BYTE			abyServerProof[NTL_MAX_SIZE_AUTH_KEY];	// mismo proof del AU_LOGIN_RES de la secundaria
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MG_CHAR_WHEEL_KICK_SECONDARIES_NFY)

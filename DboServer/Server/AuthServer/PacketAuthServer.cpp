@@ -268,6 +268,114 @@ void CClientSession::RecvLoginProofReq(CNtlPacket * pPacket, CAuthServer * app)
 }
 
 //--------------------------------------------------------------------------------------//
+//		Secondary wheel login: same proof as the principal, plus a one-use 64-byte token
+//--------------------------------------------------------------------------------------//
+WORD CClientSession::EnterWheelAccount(Field* fields, const WCHAR* awchUserId, const char* username, sDBO_SERVER_INFO* pCharServer, CAuthServer * app, CHARACTERID secondaryCharId, const BYTE* pToken)
+{
+	WORD resultcode = AUTH_SUCCESS;
+	bool isGm = (fields[3].GetBYTE() > ADMIN_LEVEL_EARLY_ACCESS);
+	std::string accstatus = fields[2].GetString();
+
+	if (app->GetDisableConnection() == TRUE)
+	{
+		if (app->GetFounderConnection() == TRUE)
+		{
+			if (fields[5].GetINT() == 0 && isGm == false)
+				resultcode = AUTH_SERVER_LOCKED;
+		}
+		else
+		{
+			if (isGm == false)
+				resultcode = AUTH_SERVER_LOCKED;
+		}
+	}
+
+	if (accstatus == "block")
+		resultcode = AUTH_USER_BLOCK;
+	else if (pCharServer->dwLoad >= pCharServer->dwMaxLoad && !isGm)
+		resultcode = CHARACTER_USER_SHOULD_WAIT_FOR_CONNECT;
+
+	if (resultcode != AUTH_SUCCESS)
+		return resultcode;
+
+	this->AccountID = fields[0].GetUInt32();
+
+	CHARACTERID principalCharId = INVALID_CHARACTERID;
+	resultcode = app->GetWheelStore().ConsumeForLogin(this->AccountID, secondaryCharId, pToken, principalCharId);
+	if (resultcode != AUTH_SUCCESS)
+		return resultcode;
+
+	this->m_bWheelSecondary = true;
+	this->m_wheelSecondaryCharId = secondaryCharId;
+	this->m_wheelPrincipalCharId = principalCharId;
+	memcpy(this->m_abyWheelToken, pToken, NTL_CHAR_WHEEL_TOKEN_SIZE);
+	app->GetWheelStore().StoreSecondaryServerProof(this->AccountID, secondaryCharId, this->m_challenge.abyServerProof, sizeof(this->m_challenge.abyServerProof));
+
+	if (app->AddWheelPlayer(this->AccountID, secondaryCharId, this) == false)
+		return AUTH_CHAR_WHEEL_SECONDARY_LIMIT;
+
+	app->ClearLoginFailures(username);
+
+	ERR_LOG(LOG_USER, "%s Wheel secondary Auth Success. char %u principal %u. Sending packet to master server \n", username, secondaryCharId, principalCharId);
+
+	CNtlPacket packet(sizeof(sAM_CHAR_WHEEL_SECONDARY_CHECK_REQ));
+	sAM_CHAR_WHEEL_SECONDARY_CHECK_REQ * res = (sAM_CHAR_WHEEL_SECONDARY_CHECK_REQ *)packet.GetPacketData();
+	res->wOpCode = AM_CHAR_WHEEL_SECONDARY_CHECK_REQ;
+	res->accountId = this->AccountID;
+	wcscpy_s(res->awchUserId, NTL_MAX_SIZE_USERID + 1, awchUserId);
+	res->bIsGM = isGm;
+	res->dwAllowedFunctionForDeveloper = DBO_ALLOWED_FUNC_FOR_DEV_FLAG_HUMAN + DBO_ALLOWED_FUNC_FOR_DEV_FLAG_NAMEK + DBO_ALLOWED_FUNC_FOR_DEV_FLAG_MAJIN;
+	res->lastServerFarmId = fields[4].GetBYTE();
+	res->principalCharId = principalCharId;
+	res->secondaryCharId = secondaryCharId;
+	memcpy(res->abyWheelToken, pToken, NTL_CHAR_WHEEL_TOKEN_SIZE);
+	packet.SetPacketLen(sizeof(sAM_CHAR_WHEEL_SECONDARY_CHECK_REQ));
+	app->SendTo(app->m_pMasterServerSession, &packet);
+
+	return AUTH_SUCCESS;
+}
+
+void CClientSession::RecvCharWheelLoginProofReq(CNtlPacket * pPacket, CAuthServer * app)
+{
+	sUA_CHAR_WHEEL_LOGIN_PROOF_REQ * req = (sUA_CHAR_WHEEL_LOGIN_PROOF_REQ *)pPacket->GetPacketData();
+
+	if (!m_challenge.bOpen)
+		return;
+	m_challenge.bOpen = false;
+
+	const std::string username = ToNarrow(m_challenge.awchUserId);
+
+	sDBO_SERVER_INFO* pCharServer = NULL;
+	WORD resultcode = CheckLogin(username.c_str(), m_challenge.wLVersion, m_challenge.wRVersion, app, pCharServer);
+
+	if (resultcode == AUTH_SUCCESS)
+	{
+		NtlLoginProof::sMESSAGE message = {};
+		message.pUserId = m_challenge.awchUserId;
+		message.userIdSize = sizeof(m_challenge.awchUserId);
+		message.pServerNonce = m_challenge.abyNonce;
+		message.pClientNonce = req->abyNonce;
+		message.pChannel = GetSecureChannel().GetBinding();
+
+		if (!NtlLoginProof::CheckProof(m_challenge.record, message, req->abyProof))
+			resultcode = AUTH_WRONG_PASSWORD;
+		else
+		{
+			NtlLoginProof::MakeServerProof(m_challenge.record, message, m_challenge.abyServerProof);
+
+			smart_ptr<QueryResult> result = GetAccDB.Query(s_szAccountQuery, GetAccDB.EscapeString(username).c_str());
+			if (result)
+				resultcode = EnterWheelAccount(result->Fetch(), m_challenge.awchUserId, username.c_str(), pCharServer, app, req->secondaryCharId, req->abyWheelToken);
+			else
+				resultcode = AUTH_USER_NOT_FOUND;
+		}
+	}
+
+	if (resultcode != AUTH_SUCCESS)
+		SendLoginFail(username.c_str(), resultcode, app);
+}
+
+//--------------------------------------------------------------------------------------//
 //		Disconnect from Auth Server
 //--------------------------------------------------------------------------------------//
 void CClientSession::SendLoginDcReq(CNtlPacket * pPacket, CAuthServer * app) 

@@ -69,6 +69,7 @@ END_PROTOCOL()
 BEGIN_PROTOCOL(CM_MOVE_REQ)
 ACCOUNTID			accountId;
 BYTE				abyAuthKey[NTL_MAX_SIZE_AUTH_KEY];	// ¿Œ¡ı≈∞
+CHARACTERID			charId;	// rueda: 0 = principal; si no, secondaryCharId
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(CM_LOGOUT_REQ)
@@ -78,6 +79,7 @@ END_PROTOCOL()
 BEGIN_PROTOCOL(CM_CHARACTER_EXIT_REQ)
 	ACCOUNTID	accountId;
 	BYTE		byMoveType; // 0 = leave game 2 = enter game server
+	CHARACTERID	charId;	// rueda: 0 = principal; si no, secondaryCharId
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(CM_KICKOUT_RES)

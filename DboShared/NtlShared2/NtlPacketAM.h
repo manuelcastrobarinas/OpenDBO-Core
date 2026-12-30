@@ -127,6 +127,7 @@ BEGIN_PROTOCOL(AM_CHAR_WHEEL_VALIDATE_RES)
 	CHARACTERID		secondaryCharId;
 	HOBJECT			gameHandle;
 	BYTE			byFromGame;		// 1 = answer a Game validate, 0 = answer a Char validate
+	BYTE			abyServerProof[NTL_MAX_SIZE_AUTH_KEY];	// proof de la secundaria; ceros si no hay login
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(AM_CHAR_WHEEL_REVOKE_NFY)

@@ -52,6 +52,12 @@ int CMasterServerSession::OnDispatch(CNtlPacket * pPacket)
 		case MA_SERVERS_INFO_ADD:			RecvServersInfoAdd(pPacket, app);	break;
 		case MA_ON_PLAYER_CHECK_RES:		RecvPlayerOnlineCheck(pPacket,app);	break;
 		case MA_SERVER_INFO_CHANGED_NFY:	RecvServerInfoChangedNfy(pPacket, app);	break;
+		case MA_CHAR_WHEEL_TOKEN_ISSUE_REQ:		RecvCharWheelTokenIssueReq(pPacket, app);	break;
+		case MA_CHAR_WHEEL_SECONDARY_CHECK_RES:	RecvCharWheelSecondaryCheckRes(pPacket, app);	break;
+		case MA_CHAR_WHEEL_VALIDATE_REQ:		RecvCharWheelValidateReq(pPacket, app);	break;
+		case MA_CHAR_WHEEL_REVOKE_NFY:			RecvCharWheelRevokeNfy(pPacket, app);	break;
+		case MA_CHAR_WHEEL_FREEZE_NFY:			RecvCharWheelFreezeNfy(pPacket, app);	break;
+		case MA_CHAR_WHEEL_UNFREEZE_NFY:		RecvCharWheelUnfreezeNfy(pPacket, app);	break;
 
 		default:	NTL_PRINT(PRINT_APP, "CMasterServerSession::OnDispatch: received unknown packet %d", pHeader->wOpCode);	break;
 	}

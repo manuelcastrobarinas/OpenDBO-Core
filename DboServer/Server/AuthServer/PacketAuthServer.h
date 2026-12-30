@@ -5,5 +5,6 @@
 #include "NtlPacketAM.h"
 #include "NtlPacketMA.h"
 #include "NtlResultCode.h"
+#include "NtlCharWheel.h"
 
 
