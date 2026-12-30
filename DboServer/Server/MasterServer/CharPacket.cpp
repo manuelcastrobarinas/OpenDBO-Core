@@ -101,3 +101,46 @@ void CCharServerPassiveSession::Cm_UserMove(CNtlPacket * pPacket, CMasterServer 
 	packet.SetPacketLen( sizeof(sMC_MOVE_RES) );
 	app->Send(GetHandle(), &packet);
 }
+
+//--------------------------------------------------------------------------------------//
+//		RUEDA: login de secundaria en Char; no cuenta en dwLoad
+//--------------------------------------------------------------------------------------//
+void CCharServerPassiveSession::Cm_CharWheelSecondaryLogin(CNtlPacket * pPacket, CMasterServer * app)
+{
+	sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ * req = (sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ*)pPacket->GetPacketData();
+
+	WORD resultcode = CHARACTER_SUCCESS;
+	BYTE abyNextAuthKey[NTL_MAX_SIZE_AUTH_KEY] = { 0, };
+	BYTE abyServerProof[NTL_MAX_SIZE_AUTH_KEY] = { 0, };
+
+	if (!g_pSrvMgr->IsPrincipalOnline(req->accountId))
+		resultcode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+	else if (CharWheelTokenIsZero(req->abyWheelToken))
+		resultcode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+	else if (g_pSrvMgr->CheckSecondaryAuthKey(req->abyAuthProof, req->accountId, req->secondaryCharId, req->abyChannel, abyServerProof) == false)
+		resultcode = CHARACTER_AUTHKEY_FAIL;
+	else if (!g_pSrvMgr->AddSecondaryCharServer(req->accountId, req->secondaryCharId, serverIndex))
+		resultcode = CHARACTER_CHAR_WHEEL_SECONDARY_LIMIT;
+	else if (!g_pSrvMgr->GenerateSecondaryAuthKey(req->accountId, req->secondaryCharId, abyNextAuthKey))
+		resultcode = CHARACTER_AUTHKEY_CREATE_FAIL;
+
+	CNtlPacket packet(sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
+	sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES * res = (sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES *)packet.GetPacketData();
+	memset(res, 0, sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
+	res->wOpCode = MC_CHAR_WHEEL_SECONDARY_LOGIN_RES;
+	res->wResultCode = resultcode;
+	res->accountId = req->accountId;
+	res->secondaryCharId = req->secondaryCharId;
+	res->principalCharId = g_pSrvMgr->GetPrincipalCharId(req->accountId);
+	memcpy(res->abyAuthKey, abyNextAuthKey, sizeof(res->abyAuthKey));
+	packet.SetPacketLen(sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
+	app->Send(GetHandle(), &packet);
+}
+
+void CCharServerPassiveSession::Cm_CharWheelSecondaryLogout(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY * req = (sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY*)pPacket->GetPacketData();
+	g_pSrvMgr->RemoveSecondaryCharServer(req->accountId, req->secondaryCharId, serverIndex);
+}

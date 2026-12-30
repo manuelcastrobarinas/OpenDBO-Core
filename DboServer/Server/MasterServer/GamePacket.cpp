@@ -209,3 +209,123 @@ void CGameServerPassiveSession::RecvDragonballScrambleSeasonStateNfy(CNtlPacket 
 
 	g_pSrvMgr->UpdateScrambleChannel(NTL_SERVER_TYPE_GAME, req->serverFarmID, req->serverChannelID, bFlag);
 }
+
+//--------------------------------------------------------------------------------------//
+//		RUEDA: Game pide token; Master reenvia a Auth
+//--------------------------------------------------------------------------------------//
+void CGameServerPassiveSession::Gm_CharWheelTokenReq(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_TOKEN_REQ * req = (sGM_CHAR_WHEEL_TOKEN_REQ*)pPacket->GetPacketData();
+
+	if (!g_pSrvMgr->IsPrincipalOnline(req->accountId))
+	{
+		CNtlPacket packet(sizeof(sMG_CHAR_WHEEL_TOKEN_RES));
+		sMG_CHAR_WHEEL_TOKEN_RES * res = (sMG_CHAR_WHEEL_TOKEN_RES *)packet.GetPacketData();
+		memset(res, 0, sizeof(sMG_CHAR_WHEEL_TOKEN_RES));
+		res->wOpCode = MG_CHAR_WHEEL_TOKEN_RES;
+		res->wResultCode = AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+		res->accountId = req->accountId;
+		res->principalCharId = req->principalCharId;
+		res->secondaryCharId = req->secondaryCharId;
+		res->gameHandle = req->gameHandle;
+		packet.SetPacketLen(sizeof(sMG_CHAR_WHEEL_TOKEN_RES));
+		app->SendTo(this, &packet);
+		return;
+	}
+
+	g_pSrvMgr->SetPrincipalCharId(req->accountId, req->principalCharId);
+
+	sMASTER_WHEEL_PENDING pending;
+	pending.accountId = req->accountId;
+	pending.principalCharId = req->principalCharId;
+	pending.secondaryCharId = req->secondaryCharId;
+	pending.gameHandle = req->gameHandle;
+	pending.serverFarmId = serverFarmID;
+	pending.serverChannelId = serverChannelID;
+	pending.byFromGame = 1;
+	g_pSrvMgr->RememberPendingToken(pending);
+
+	CNtlPacket packet(sizeof(sMA_CHAR_WHEEL_TOKEN_ISSUE_REQ));
+	sMA_CHAR_WHEEL_TOKEN_ISSUE_REQ * fwd = (sMA_CHAR_WHEEL_TOKEN_ISSUE_REQ *)packet.GetPacketData();
+	fwd->wOpCode = MA_CHAR_WHEEL_TOKEN_ISSUE_REQ;
+	fwd->accountId = req->accountId;
+	fwd->principalCharId = req->principalCharId;
+	fwd->secondaryCharId = req->secondaryCharId;
+	fwd->gameHandle = req->gameHandle;
+	packet.SetPacketLen(sizeof(sMA_CHAR_WHEEL_TOKEN_ISSUE_REQ));
+	g_pSrvMgr->BroadcastServer(NTL_SERVER_TYPE_AUTH, &packet);
+}
+
+void CGameServerPassiveSession::Gm_CharWheelValidateReq(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_VALIDATE_REQ * req = (sGM_CHAR_WHEEL_VALIDATE_REQ*)pPacket->GetPacketData();
+
+	sMASTER_WHEEL_PENDING pending;
+	pending.accountId = req->accountId;
+	pending.principalCharId = req->principalCharId;
+	pending.secondaryCharId = req->secondaryCharId;
+	pending.gameHandle = req->gameHandle;
+	pending.serverFarmId = serverFarmID;
+	pending.serverChannelId = serverChannelID;
+	pending.byFromGame = 1;
+	g_pSrvMgr->RememberPendingValidate(pending);
+
+	CNtlPacket packet(sizeof(sMA_CHAR_WHEEL_VALIDATE_REQ));
+	sMA_CHAR_WHEEL_VALIDATE_REQ * fwd = (sMA_CHAR_WHEEL_VALIDATE_REQ *)packet.GetPacketData();
+	fwd->wOpCode = MA_CHAR_WHEEL_VALIDATE_REQ;
+	fwd->accountId = req->accountId;
+	fwd->principalCharId = req->principalCharId;
+	fwd->secondaryCharId = req->secondaryCharId;
+	fwd->gameHandle = req->gameHandle;
+	memcpy(fwd->abyWheelToken, req->abyWheelToken, NTL_CHAR_WHEEL_TOKEN_SIZE);
+	fwd->byFromGame = 1;
+	packet.SetPacketLen(sizeof(sMA_CHAR_WHEEL_VALIDATE_REQ));
+	g_pSrvMgr->BroadcastServer(NTL_SERVER_TYPE_AUTH, &packet);
+}
+
+void CGameServerPassiveSession::Gm_CharWheelRevokeNfy(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_REVOKE_NFY * req = (sGM_CHAR_WHEEL_REVOKE_NFY*)pPacket->GetPacketData();
+	g_pSrvMgr->RevokeWheelAccount(req->accountId, req->principalCharId, req->byReason);
+}
+
+void CGameServerPassiveSession::Gm_CharWheelFreezeNfy(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_FREEZE_NFY * req = (sGM_CHAR_WHEEL_FREEZE_NFY*)pPacket->GetPacketData();
+	g_pSrvMgr->FreezeWheelAccount(req->accountId, req->principalCharId);
+}
+
+void CGameServerPassiveSession::Gm_CharWheelUnfreezeNfy(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_UNFREEZE_NFY * req = (sGM_CHAR_WHEEL_UNFREEZE_NFY*)pPacket->GetPacketData();
+	g_pSrvMgr->UnfreezeWheelAccount(req->accountId, req->principalCharId);
+}
+
+void CGameServerPassiveSession::Gm_CharWheelSecondaryEnterNfy(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_SECONDARY_ENTER_NFY * req = (sGM_CHAR_WHEEL_SECONDARY_ENTER_NFY*)pPacket->GetPacketData();
+
+	// secundaria: no incrementa dwLoad (corte 95% = 313) ni el conteo de principales
+	if (!g_pSrvMgr->AddSecondaryGameServer(req->accountId, req->principalCharId, req->secondaryCharId, serverFarmID, serverChannelID))
+		ERR_LOG(LOG_USER, "Wheel secondary enter rejected. Account %u secondary %u", req->accountId, req->secondaryCharId);
+}
+
+void CGameServerPassiveSession::Gm_CharWheelSecondaryLeaveNfy(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sGM_CHAR_WHEEL_SECONDARY_LEAVE_NFY * req = (sGM_CHAR_WHEEL_SECONDARY_LEAVE_NFY*)pPacket->GetPacketData();
+	g_pSrvMgr->RemoveSecondaryGameServer(req->accountId, req->secondaryCharId);
+}
