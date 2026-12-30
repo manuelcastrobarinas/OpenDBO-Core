@@ -105,6 +105,14 @@ services:
       DBO_NAVI_BACKEND: ${DBO_NAVI_BACKEND:-detour}
       DBO_NAVI_ENABLE: ${DBO_NAVI_ENABLE:-false}
       DBO_NAVI_SELFTEST: ${DBO_NAVI_SELFTEST:-0}
+      # Interruptores del bucle del GameServer (docker/config/templates/GameServer.ini.tmpl, [FEATURES] y [Navigator] Preload).
+      # Los valores por defecto son los de la fase 1; el valor de reversion de cada uno esta en env.example.
+      DBO_NAVI_PRELOAD: ${DBO_NAVI_PRELOAD:-1}
+      DBO_GS_TICK_SLEEP_SLICES: ${DBO_GS_TICK_SLEEP_SLICES:-16}
+      DBO_GS_TICK_STATS: ${DBO_GS_TICK_STATS:-0}
+      DBO_GS_GM_PACKET_TRACE: ${DBO_GS_GM_PACKET_TRACE:-0}
+      DBO_GS_LOOP_EVENT_WAIT: ${DBO_GS_LOOP_EVENT_WAIT:-1}
+      DBO_GS_QUERY_DOWN_POLICY: ${DBO_GS_QUERY_DOWN_POLICY:-2}
     volumes:
       - dbo-run:/srv/dbo
       - ${DBO_CONFIG_EXTRA_DIR:-./config.d.example}:/etc/dbo/config.d:ro

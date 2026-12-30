@@ -70,6 +70,10 @@ DetourDataPath = ${DBO_NAVI_DETOUR_DATA_PATH:-resource/server_data/path_navi_det
 EnableNavigator = ${DBO_NAVI_ENABLE:-false}
 ; N random queries per Detour world after loading, logged (0 = off)
 SelfTest = ${DBO_NAVI_SELFTEST:-0}
+; Fase 1 (Q2). Precarga de la malla Detour al arrancar, para que ninguna consulta la lea del disco dentro del tick.
+; 0 = carga perezosa (como antes); 1 = mundos normales; 2 = todos los mundos con datos Detour.
+; Solo actua con EnableNavigator = true y datos horneados; si no, se anota y no hace nada. Revertir: DBO_NAVI_PRELOAD=0
+Preload = ${DBO_NAVI_PRELOAD:-1}
 
 [GAMECONFIG]
 MaxLevel = ${DBO_GS_MAX_LEVEL:-70}
@@ -83,7 +87,19 @@ QuestExpRate = ${DBO_GS_QUEST_EXP_RATE:-0}
 QuestMoneyRate = ${DBO_GS_QUEST_MONEY_RATE:-0}
 
 [FEATURES]
-; Idle mob tick slicing. 0 = off (default). No activar en la linea base.
-TickSleepSlices = ${DBO_GS_TICK_SLEEP_SLICES:-0}
-; Estadisticas de tick cada 10 s. 0 = off (default). Fase 0: dejar 0 hasta autorizar el despliegue.
+; Interruptores de la fase 1 de optimizacion del bucle (rama optim/fase1). Cada uno se revierte con su variable en docker/.env
+; y volviendo a generar la configuracion (dbo-config) antes de reiniciar el canal. Sin la clave, el binario se comporta como antes.
+; Q1. Mobs inactivos sin jugadores cerca: 1 tick de cada N. 0 = apagado (linea base). Revertir: DBO_GS_TICK_SLEEP_SLICES=0
+TickSleepSlices = ${DBO_GS_TICK_SLEEP_SLICES:-16}
+; Estadisticas de tick cada 10 s en el log de archivo (fase 0). 0 = apagado.
 TickStats = ${DBO_GS_TICK_STATS:-0}
+; Q3. Traza por consola de cada paquete recibido de una cuenta GM. 1 = imprime (como antes); 0 = callado. Revertir: DBO_GS_GM_PACKET_TRACE=1
+GmPacketTrace = ${DBO_GS_GM_PACKET_TRACE:-0}
+; Q4. Espera del bucle principal. 0 = Wait(1) fijo (como antes); 1 = despierta al llegar un paquete y duerme hasta el siguiente tick,
+; con tope de 1 ms mientras haya eventos con temporizador; 2 = igual, pero duerme hasta el evento con temporizador mas cercano.
+; Revertir: DBO_GS_LOOP_EVENT_WAIT=0
+LoopEventWait = ${DBO_GS_LOOP_EVENT_WAIT:-1}
+; R2a. Caida del QueryServer. 0 = como antes (la sesion queda nula y los guardados se descartan en silencio);
+; 1 = error visible, recuento de paquetes descartados y rechazo de entradas nuevas; 2 = ademas cierra el canal en Master y desconecta
+; a los jugadores, porque el conector de Query no reconecta y nada de lo que hagan se guardaria. Revertir: DBO_GS_QUERY_DOWN_POLICY=0
+QueryDownPolicy = ${DBO_GS_QUERY_DOWN_POLICY:-2}
