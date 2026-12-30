@@ -515,7 +515,11 @@ void CClientSession::SendCharRenameReq(CNtlPacket * pPacket)
 			{
 				//check name if available
 				smart_ptr<QueryResult> namecheck = GetCharDB.Query("SELECT id FROM characters WHERE char_name='%s' AND name_change=1 LIMIT 1", GetCharDB.EscapeString(charname).c_str());
-				if (!namecheck)
+				if (GetCharDB.LastQueryFailed())
+				{
+					res->wResultCode = CHARACTER_DB_QUERY_FAIL;
+				}
+				else if (!namecheck)
 				{
 					GetCharDB.Execute("UPDATE characters SET char_name='%s', name_change=0 WHERE id=%u LIMIT 1", GetCharDB.EscapeString(charname).c_str(), req->charId);
 

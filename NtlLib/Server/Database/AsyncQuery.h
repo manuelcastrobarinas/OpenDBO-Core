@@ -11,6 +11,8 @@ struct AsyncQueryResult
 {
 	QueryResult * result;
 	char * query;
+	// true if FQuery failed in SQL. NULL result with failed==false means "no rows".
+	bool failed;
 };
 
 

@@ -28,6 +28,7 @@
 #include "Repository/AuditLogRepository.h"
 #include "Repository/FriendRepository.h"
 #include "Repository/AuctionHouseRepository.h"
+#include "NtlLog.h"
 
 
 void CGameServerSession::OnAccountCheck(QueryResultVector & results, CHARACTERID charId, ACCOUNTID accountId)
@@ -64,7 +65,11 @@ void CGameServerSession::OnLoadPcCheck(QueryResultVector & results, CHARACTERID 
 	CAccountCache* pAccountCache = g_pPlayerCache->GetAccount(accountId);
 
 	QueryResult* result = results[0].result;
-	if (result)
+	if (results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "OnLoadPcCheck query failed charId=%u accountId=%u", charId, accountId);
+	}
+	else if (result)
 	{
 		Field* f = result->Fetch();
 		if (f[0].GetUInt32() == accountId)
@@ -2220,7 +2225,9 @@ void CGameServerSession::RecvMailReturnReq(CNtlPacket* pPacket, CQueryServer* ap
 						const char* chFromName = fGetFromName->GetString();
 
 						smart_ptr<QueryResult> result = g_pCharacterRepository->GetCharIdByNameUtf8(chFromName);
-						if (result)
+						if (GetCharDB.LastQueryFailed())
+							res->wResultCode = QUERY_FAIL;
+						else if (result)
 						{
 							Field* f = result->Fetch();
 							g_pMailRepository->UpdateReturnToSender(f[0].GetUInt32(), chFromName, pCache->GetCharName(), req->mailID);
@@ -2330,7 +2337,11 @@ void CGameServerSession::RecvMailItemReceiveReq(CNtlPacket* pPacket, CQueryServe
 									const char* chFromName = fGetFromName->GetString();
 
 									smart_ptr<QueryResult> receiver = g_pCharacterRepository->GetCharIdByNameUtf8(chFromName);
-									if (receiver)
+									if (GetCharDB.LastQueryFailed())
+									{
+										res->wResultCode = QUERY_FAIL;
+									}
+									else if (receiver)
 									{
 										Field* r = receiver->Fetch();
 										res->fromCharId = r[0].GetUInt32();
@@ -4045,7 +4056,11 @@ void CGameServerSession::RecvCashitemSendGiftReq(CNtlPacket* pPacket, CQueryServ
 		if (pSenderCache->GetCash() >= req->dwPrice)
 		{
 			smart_ptr<QueryResult> acc_check = g_pCharacterRepository->GetAccountIdByCharName(req->wchDestName); //Chck if account exist
-			if (acc_check)
+			if (GetCharDB.LastQueryFailed())
+			{
+				wResultcode = QUERY_FAIL;
+			}
+			else if (acc_check)
 			{
 				Field* f_acc_check = acc_check->Fetch();
 				if (f_acc_check[0].GetUInt32() != req->SenderAccountId)
@@ -4706,7 +4721,10 @@ void CGameServerSession::RecvCharacterRenameReq(CNtlPacket * pPacket, CQueryServ
 	CPlayerCache* pCache = g_pPlayerCache->GetCharacter(req->charId);
 	if (pCache)
 	{
-		if (smart_ptr<QueryResult> namecheck = g_pCharacterRepository->GetByNameTrailingSpace(req->wszCharName))
+		smart_ptr<QueryResult> namecheck = g_pCharacterRepository->GetByNameTrailingSpace(req->wszCharName);
+		if (GetCharDB.LastQueryFailed())
+			res->wResultCode = QUERY_FAIL;
+		else if (namecheck)
 			res->wResultCode = GAME_SAMENAME_EXIST;
 		else
 		{
@@ -5389,7 +5407,12 @@ void CGameServerSession::RecvEventRewardAddReq(CNtlPacket * pPacket, CQueryServe
 		if (accountId == INVALID_ACCOUNTID)
 		{
 			smart_ptr<QueryResult> result = g_pCharacterRepository->GetAccountIdByCharNameUtf8(ws2s(req->awchCharName));
-			if (result)
+			if (GetCharDB.LastQueryFailed())
+			{
+				res->wResultCode = QUERY_FAIL;
+				accountId = INVALID_ACCOUNTID;
+			}
+			else if (result)
 				accountId = result->Fetch()[0].GetUInt32();
 		}
 
