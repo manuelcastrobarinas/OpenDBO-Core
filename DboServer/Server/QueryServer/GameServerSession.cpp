@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "GameServerSession.h"
 #include "QueryServer.h"
+#include "QueryDispatchLock.h"
 #include "NtlPacketGQ.h"
 #include "NtlPacketQG.h"
 #include "BudokaiManager.h"
@@ -18,6 +19,7 @@ int CGameServerSession::OnAccept()
 
 void CGameServerSession::OnClose()
 {
+	CQueryDispatchGuard guard;
 	NTL_PRINT(PRINT_APP, "GAME SERVER DISCONNECTED \n");
 
 	if (channelId != INVALID_SERVERCHANNELID)
@@ -44,6 +46,7 @@ void CGameServerSession::OnClose()
 
 int CGameServerSession::OnDispatch(CNtlPacket * pPacket)
 {
+	CQueryDispatchGuard guard;
 	CQueryServer * app = (CQueryServer*)g_pApp;
 
 

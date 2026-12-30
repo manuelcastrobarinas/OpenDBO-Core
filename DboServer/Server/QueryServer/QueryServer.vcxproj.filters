@@ -121,6 +121,7 @@
     <ClInclude Include="SessionFactory.h">
       <Filter>Session</Filter>
     </ClInclude>
+    <ClInclude Include="QueryDispatchLock.h" />
     <ClInclude Include="QueryServer.h" />
     <ClInclude Include="stdafx.h">
       <Filter>stdafx</Filter>
