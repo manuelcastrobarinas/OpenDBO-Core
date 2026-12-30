@@ -1008,4 +1008,6 @@ void PacketHandler_GUEventRewardSelectRes(void* pPacket);
 void PacketHandler_GUChipFusionInfoNfy(void* pPacket);
 void PacketHandler_GUChipFusionRes(void* pPacket);
 
+void PacketHandler_GUCharWheelTokenRes(void* pPacket);
+
 #endif

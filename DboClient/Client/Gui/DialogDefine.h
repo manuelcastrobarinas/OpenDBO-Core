@@ -170,8 +170,9 @@ enum eDialogType
 	DIALOG_DWC_SCENARIO_MAIN,				///< objectives of the dwc the avatar plays (tw 0x95)
 	DIALOG_DWC_PROLOG,						///< prologue of the dwc the avatar plays (tw 0x96)
 	DIALOG_EVENTREWARD_SUB,					///< details of the event reward picked in the list (tw 0x8E)
+	DIALOG_CHAR_WHEEL,						///< character wheel phase 1 (principal + up to 2 secondaries)
 
-	DIALOG_NORMAL_LAST = DIALOG_EVENTREWARD_SUB,
+	DIALOG_NORMAL_LAST = DIALOG_CHAR_WHEEL,
 
 
 	//NPC-related dialog (Basically, it is not affected by ESC key)

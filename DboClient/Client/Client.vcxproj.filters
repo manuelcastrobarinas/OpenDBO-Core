@@ -980,6 +980,9 @@
     <ClCompile Include="Main\DboApplication.cpp">
       <Filter>Main</Filter>
     </ClCompile>
+    <ClCompile Include="Main\CharWheelSession.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
     <ClCompile Include="Main\DboGlobal.cpp">
       <Filter>Main</Filter>
     </ClCompile>
@@ -1243,6 +1246,9 @@
     </ClCompile>
     <ClCompile Include="Gui\ChipFusionGui.cpp">
       <Filter>Gui\Component\Game\EventReward</Filter>
+    </ClCompile>
+    <ClCompile Include="Gui\CharWheelGui.cpp">
+      <Filter>Gui\Component\Game</Filter>
     </ClCompile>
     <ClCompile Include="Gui\EventRewardSubGui.cpp">
       <Filter>Gui\Component\Game\EventReward</Filter>
@@ -2038,6 +2044,9 @@
     <ClInclude Include="Main\DboDef.h">
       <Filter>Main</Filter>
     </ClInclude>
+    <ClInclude Include="Main\CharWheelSession.h">
+      <Filter>Main</Filter>
+    </ClInclude>
     <ClInclude Include="Main\DboGlobal.h">
       <Filter>Main</Filter>
     </ClInclude>
@@ -2277,6 +2286,9 @@
     </ClInclude>
     <ClInclude Include="Gui\ChipFusionGui.h">
       <Filter>Gui\Component\Game\EventReward</Filter>
+    </ClInclude>
+    <ClInclude Include="Gui\CharWheelGui.h">
+      <Filter>Gui\Component\Game</Filter>
     </ClInclude>
     <ClInclude Include="Gui\EventRewardSubGui.h">
       <Filter>Gui\Component\Game\EventReward</Filter>

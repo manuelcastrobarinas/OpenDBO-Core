@@ -20,6 +20,7 @@
 #include "DboVirtualServer.h"
 #include "DumpCommand.h"
 #include "PacketProc.h"
+#include "CharWheelSession.h"
 
 CDboGlobal* CDboGlobal::m_pInstance = 0;
 
@@ -165,6 +166,8 @@ RwBool CDboGlobal::Create(HWND hWnd)
 		NTL_RETURN(FALSE);
 	}
 
+	CCharWheelSession::GetInstance()->Create();
+
 	if(!LoadConfigOptions("ConfigOptions.xml"))
 	{
 		DBO_FAIL("Fail load ConfigOptions.xml");
@@ -212,6 +215,8 @@ void CDboGlobal::Destroy(void)
 	NTL_FUNCTION("CDboGlobal::Create");
 
 	NTL_DELETE(m_pDBOUIConfig);
+
+	CCharWheelSession::GetInstance()->Destroy();
 	
 	if(m_pNetwork)
 	{

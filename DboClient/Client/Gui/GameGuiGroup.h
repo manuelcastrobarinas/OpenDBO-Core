@@ -136,6 +136,7 @@ class CDwcBackGroundGui;
 class CEventRewardMainGui;
 class CChipFusionGui;
 class CEventRewardSubGui;
+class CCharWheelGui;
 class CHoiPoiMixRecipeGui;
 class CHoiPoiMixCraftGui;
 
@@ -284,6 +285,7 @@ private:
 	CEventRewardMainGui*		m_pEventRewardMainGui;
 	CChipFusionGui*				m_pChipFusionGui;
 	CEventRewardSubGui*			m_pEventRewardSubGui;
+	CCharWheelGui*				m_pCharWheelGui;
 
 	// Mascot
 	CMascotGui* m_pMascotGui;

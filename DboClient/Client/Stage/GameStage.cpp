@@ -78,6 +78,8 @@
 #include "GameStageState.h"
 #include "PetitionManager.h"
 #include "MsgBoxManager.h"
+#include "CharWheelSession.h"
+#include "CharWheelGui.h"
 #include "LobbyManager.h"
 
 // discord
@@ -182,6 +184,8 @@ void CGameStage::Destroy(void)
 	CNtlPostEffectCamera::SetPostEffectFilters(POST_EFFECT_FILTER_NONE);
 
 	NTL_FUNCTION("CGameStage::Destroy" );
+
+	CCharWheelSession::GetInstance()->CloseAllSecondaries();
 
 	NtlDynamicShadowsSetInGame(false);
 
@@ -873,6 +877,10 @@ void CGameStage::EventProcUpdateTick(RwReal fElapsed)
 		UpdateGameIdle(fElapsed);
 	}
 
+	CCharWheelSession::GetInstance()->Update(fElapsed);
+	if (CCharWheelGui::GetInstance() && GetDialogManager()->IsOpenDialog(DIALOG_CHAR_WHEEL))
+		CCharWheelGui::GetInstance()->Refresh();
+
     // 占쏙옙황占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙占십몌옙 占쏙옙占쏙옙占싼댐옙.
     UpdateSoundListener();
 	
@@ -1211,6 +1219,14 @@ int CGameStage::KeyboardDownHandler(uintptr_t uiKeyData)
 		pData->uiRepCount == 1 &&
 		GetDboGlobal()->GetGameData()->bChatMode == FALSE )
 		CDboEventGenerator::ChatGuiMode(TRUE);
+
+	if (pData->uiChar == VK_MENU && pData->uiRepCount == 1 && !Logic_IsCinematic())
+	{
+		if (GetDialogManager()->IsOpenDialog(DIALOG_CHAR_WHEEL))
+			GetDialogManager()->CloseDialog(DIALOG_CHAR_WHEEL);
+		else
+			GetDialogManager()->OpenDialog(DIALOG_CHAR_WHEEL);
+	}
 
 	NTL_RETURN(1);
 }

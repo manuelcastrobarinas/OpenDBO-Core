@@ -48,6 +48,7 @@
 #include "DboEvent.h"
 #include "DboEventGenerator.h"
 #include "LobbyManager.h"
+#include "CharWheelSession.h"
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -87,6 +88,14 @@ void PacketHandler_LSLoginRes(void *pPacket)
 			pConData->AddCharacterServer(pLoginRes->aServerInfo[i].szCharacterServerIP, 
 				pLoginRes->aServerInfo[i].wCharacterServerPortForClient,
 				pLoginRes->aServerInfo[i].dwLoad);
+		}
+
+		if (pLoginRes->byServerInfoCount > 0)
+		{
+			CCharWheelSession::GetInstance()->RememberCharServer(
+				pLoginRes->aServerInfo[0].szCharacterServerIP,
+				pLoginRes->aServerInfo[0].wCharacterServerPortForClient,
+				pLoginRes->lastServerFarmId);
 		}
 
 
@@ -772,6 +781,11 @@ void PacketHandler_GSTutorial_WaitCancelRes(void *pPacket)
 		GetAlarmManager()->AlarmMessage(Logic_GetResultCodeString(pResult->wResultCode, "GU_TUTORIAL_WAIT_CANCEL_RES"), TRUE );
 }
 
+void PacketHandler_GUCharWheelTokenRes(void *pPacket)
+{
+	CCharWheelSession::GetInstance()->OnPrincipalTokenRes(pPacket);
+}
+
 void PacketHandler_GSGameEnterRes(void *pPacket)
 {
 	GetMsgBoxManager()->DeleteNetConnectBox();
@@ -839,6 +853,11 @@ void PacketHandler_GSGameEnterRes(void *pPacket)
 
 			// Last server logged in with current account
 			pConnectData->byLastServerFarmID = pLobby->GetServerHandle();
+
+			CCharWheelSession::GetInstance()->BindPrincipalWorld(
+				pLOBBY_CHARACTER->tSummary.charId,
+				GetCharStageState()->GetSelectedChannelIndex());
+			CCharWheelSession::GetInstance()->OnPrincipalGameReenter();
 		}
 	}
 
