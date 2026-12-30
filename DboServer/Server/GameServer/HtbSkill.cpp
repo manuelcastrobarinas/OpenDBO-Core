@@ -71,7 +71,7 @@ void CHtbSkill::OnLearnHtbSkill()
 	rQry->skillIndex = GetSkillIndex();
 	rQry->skillId = GetHtbID();
 	pQry.SetPacketLen(sizeof(sGQ_HTB_SKILL_ADD_REQ));
-	g_pApp->SendTo(app->GetQueryServerSession(), &pQry);
+	app->SendTo(app->GetQueryServerSession(), &pQry);
 }
 
 

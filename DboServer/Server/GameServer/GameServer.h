@@ -6,6 +6,7 @@
 
 #include "GameSessionFactory.h"
 #include "NtlSharedWeather.h"
+#include <atomic>
 
 
 class CChatServerSession;
@@ -89,6 +90,25 @@ public:
 	// Phase 1 loop switches ([FEATURES], all optional: a missing key keeps the behaviour from before phase 1).
 	bool			IsGmPacketTraceEnabled() const	{ return m_bGmPacketTrace; }
 	int				GetLoopEventWait() const		{ return m_nLoopEventWait; }
+	int				GetQueryDownPolicy() const		{ return m_nQueryDownPolicy; }
+
+	// QueryServer link ([FEATURES] QueryDownPolicy). The Query connector never reconnects (OnAppStart), so a lost
+	// link lasts until this process is restarted.
+	bool			IsQueryDown() const				{ return m_bQueryDown.load(); }
+	bool			IsQueryDownRejecting() const	{ return m_nQueryDownPolicy >= 1 && m_bQueryDown.load(); }
+	void			OnQueryServerConnected();
+	void			OnQueryServerLost(const char * pszReason);
+	void			NoteQueryRefusedEnter()			{ ++m_nQueryRefusedEnters; }
+	void			PrintQueryLinkStatus();
+
+	// Hides CNtlServerApp::SendTo with the same result. With QueryDownPolicy >= 1 it also counts what the game
+	// tries to send to a QueryServer that is not there (NoteQueryDrop), which used to be dropped without a trace.
+	int				SendTo(CNtlSession * pSession, CNtlPacket * pPacket)
+	{
+		if (pSession == NULL && m_nQueryDownPolicy >= 1)
+			NoteQueryDrop(pPacket);
+		return CNtlServerApp::SendTo(pSession, pPacket);
+	}
 
 	inline bool		IsDojoChannel() { return m_config.byChannel == DOJO_CHANNEL_INDEX; }
 	std::string		m_strNaviBackend;				// [Navigator] Backend=pathengine|detour|shadow (empty = pathengine)
@@ -113,6 +133,23 @@ public:
 	bool						m_bMonsterTargetFallback = false;	// [GAMECONFIG] MonsterTargetFallback
 	bool						m_bGmPacketTrace = true;			// [FEATURES] GmPacketTrace
 	int							m_nLoopEventWait = 0;				// [FEATURES] LoopEventWait
+	int							m_nQueryDownPolicy = 0;				// [FEATURES] QueryDownPolicy
+
+private:
+
+	void			NoteQueryDrop(CNtlPacket * pPacket);
+	void			DoQueryLinkWatch(DWORD dwNow);
+
+	std::atomic<bool>			m_bQueryDown{ false };			// link lost, or never made
+	bool						m_bQueryDownHandled = false;	// main loop already closed the channel (policy 2)
+	time_t						m_tmQueryDownSince = 0;
+	DWORD						m_dwQueryNullSince = 0;			// main loop: first time the session was seen NULL
+	DWORD						m_dwQueryLastSummary = 0;
+	std::atomic<unsigned int>	m_nQueryDropTotal{ 0 };			// GQ packets not delivered
+	std::atomic<unsigned int>	m_nQueryDropLastOpCode{ 0 };
+	std::atomic<unsigned int>	m_nQueryRefusedEnters{ 0 };		// UG_GAME_ENTER_REQ answered with GAME_SERVER_LOCKED
+	unsigned int				m_nQueryDropReported = 0;
+	unsigned int				m_nQueryRefusedReported = 0;
 
 private:
 
