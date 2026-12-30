@@ -257,6 +257,10 @@ void CGameServer::Run()
 	LARGE_INTEGER m_freq;
 	QueryPerformanceFrequency(&m_freq);
 
+	// [FEATURES] LoopEventWait: a packet posted to the game queue wakes this thread.
+	if (m_nLoopEventWait > 0)
+		m_pGameProcessor->SetWakeThread(GetThread());
+
 	while (true)
 	{
 		LARGE_INTEGER rStart, rEnd, rLoadReport, rMemoryUsage;
@@ -293,7 +297,12 @@ void CGameServer::Run()
 			);
 		}
 
-		Wait(1);
+		// [FEATURES] LoopEventWait. 0 = fixed 1 ms, as before. Otherwise sleep until the next tick or timed
+		// event, or until a packet arrives (CGameProcessor::GetLoopWaitMs).
+		if (m_nLoopEventWait <= 0)
+			Wait(1);
+		else
+			Wait(m_pGameProcessor->GetLoopWaitMs(m_nLoopEventWait, dwLastLoop));
 	}
 
 	ERR_LOG(LOG_SYSTEM, "CGameServer::Run(): IsRunnable() == false");
@@ -550,9 +559,15 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		file.Read("FEATURES", "GmPacketTrace", nGmPacketTrace);
 		m_bGmPacketTrace = nGmPacketTrace != 0;
 
+		// Main loop wait. Absent or 0 = fixed Wait(1), as before. 1 = wake on packet, 1 ms while timed events
+		// are pending. 2 = also sleep until the nearest timed event.
+		int nLoopEventWait = 0;
+		file.Read("FEATURES", "LoopEventWait", nLoopEventWait);
+		m_nLoopEventWait = nLoopEventWait < 0 ? 0 : (nLoopEventWait > 2 ? 2 : nLoopEventWait);
+
 		// One line with every switch, to check a deployment against what was asked for.
-		NTL_PRINT(PRINT_APP, "[FEATURES] TickSleepSlices %d, TickStats %d, GmPacketTrace %d",
-			nTickSleepSlices, nTickStats, m_bGmPacketTrace ? 1 : 0);
+		NTL_PRINT(PRINT_APP, "[FEATURES] TickSleepSlices %d, TickStats %d, GmPacketTrace %d, LoopEventWait %d",
+			nTickSleepSlices, nTickStats, m_bGmPacketTrace ? 1 : 0, m_nLoopEventWait);
 	}
 
 	return NTL_SUCCESS;

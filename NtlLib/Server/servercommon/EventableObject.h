@@ -87,6 +87,12 @@ public:
 
 	inline int GetInstanceID() { return m_InstanceId; }
 
+	// Main loop wait ([FEATURES] LoopEventWait): whether timed events are pending, and the ms from the last
+	// Update() to the nearest live one (0xFFFFFFFF = none). NoteTimeLeft() keeps it right when a time is shortened.
+	inline bool HasEvents() const { return !m_events.empty(); }
+	inline DWORD GetNextDue() const { return m_dwNextDue; }
+	inline void NoteTimeLeft(DWORD dwTimeLeft) { if (dwTimeLeft < m_dwNextDue) m_dwNextDue = dwTimeLeft; }
+
 protected:
 
 	int					m_InstanceId;
@@ -94,6 +100,8 @@ protected:
 
 	typedef std::list<TimedEvent*> InsertableQueue;
 	InsertableQueue m_insertPool;
+
+	DWORD				m_dwNextDue;
 };
 
 #endif

@@ -4,6 +4,7 @@
 #include "NtlLog.h"
 #include "NtlSession.h"
 #include "NtlTickNetStats.h"
+#include "NtlThread.h"
 
 
 CPacketEvent::CPacketEvent()
@@ -22,6 +23,7 @@ void CPacketEvent::Init()
 	m_nQueueMax = 0;
 	m_nProcessed = 0;
 	m_nSlow = 0;
+	m_pWakeThread = NULL;
 	QueryPerformanceFrequency(&m_qpcFreq);
 }
 
@@ -81,14 +83,22 @@ void CPacketEvent::ProcessEventQueue()
 
 void CPacketEvent::PostEvent(CPacketEventObj* pEvent)
 {
+	bool bWake = false;
+
 	m_eventQueueMutex.Lock();
 	m_eventQueue.PushBack(pEvent);
 	{
 		unsigned int nQ = (unsigned int)m_eventQueue.GetCount();
 		if (nQ > m_nQueueMax)
 			m_nQueueMax = nQ;
+		bWake = nQ == 1;
 	}
 	m_eventQueueMutex.Unlock();
+
+	// First packet of an empty queue: wake the main loop instead of letting it finish its wait.
+	// The event stays signaled until the loop waits again, so nothing posted in between is missed.
+	if (bWake && m_pWakeThread)
+		CNtlThread::Notify(m_pWakeThread);
 }
 
 #include "NtlPacketCommon.h"
