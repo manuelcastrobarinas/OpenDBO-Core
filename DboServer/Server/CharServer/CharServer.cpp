@@ -227,6 +227,8 @@ void CCharServer::Run()
 
 		g_PlrMgr->TickProcess(m_dwTickCount - m_dwQueryTaskRun);
 
+		m_dwQueryTaskRun = m_dwTickCount;
+
 		Wait(1);
 	}
 }
