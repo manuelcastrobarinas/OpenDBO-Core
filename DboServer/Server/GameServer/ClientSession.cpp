@@ -63,7 +63,8 @@ int CClientSession::OnDispatch(CNtlPacket * pPacket)
 {
 	sNTLPACKETHEADER * pHeader = (sNTLPACKETHEADER *)pPacket->GetPacketData();
 
-	if (pHeader->wOpCode > 1 && cPlayer && cPlayer->IsGameMaster()) 
+	// [FEATURES] GmPacketTrace (default 1 = print, as before). With 0 nothing is printed for GM accounts either.
+	if (pHeader->wOpCode > 1 && ((CGameServer*)g_pApp)->IsGmPacketTraceEnabled() && cPlayer && cPlayer->IsGameMaster()) 
 		NTL_PRINT(PRINT_APP, "%u | received opcode %u [%s]", GetHandle(), pHeader->wOpCode, NtlGetPacketName(pHeader->wOpCode));
 
 	if (cPlayer == NULL)

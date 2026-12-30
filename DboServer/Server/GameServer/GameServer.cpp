@@ -544,6 +544,15 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		CTickStats::SetEnabled(nTickStats);
 		if (CTickStats::IsEnabled())
 			NTL_PRINT(PRINT_APP, "TickStats on: una linea cada 10 s en el log de archivo");
+
+		// Console trace of every packet received from a GM account. Absent or 1 = print, as before.
+		int nGmPacketTrace = 1;
+		file.Read("FEATURES", "GmPacketTrace", nGmPacketTrace);
+		m_bGmPacketTrace = nGmPacketTrace != 0;
+
+		// One line with every switch, to check a deployment against what was asked for.
+		NTL_PRINT(PRINT_APP, "[FEATURES] TickSleepSlices %d, TickStats %d, GmPacketTrace %d",
+			nTickSleepSlices, nTickStats, m_bGmPacketTrace ? 1 : 0);
 	}
 
 	return NTL_SUCCESS;

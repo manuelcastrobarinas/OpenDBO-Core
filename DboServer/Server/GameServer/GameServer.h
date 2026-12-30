@@ -86,6 +86,9 @@ public:
 
 	bool			IsMonsterTargetFallbackEnabled() { return m_bMonsterTargetFallback; }
 
+	// Phase 1 loop switches ([FEATURES], all optional: a missing key keeps the behaviour from before phase 1).
+	bool			IsGmPacketTraceEnabled() const	{ return m_bGmPacketTrace; }
+
 	inline bool		IsDojoChannel() { return m_config.byChannel == DOJO_CHANNEL_INDEX; }
 	std::string		m_strNaviBackend;				// [Navigator] Backend=pathengine|detour|shadow (empty = pathengine)
 	std::string		m_strNaviBackendOverride;		// [Navigator] BackendOverride=1:detour,2:pathengine (empty = none)
@@ -107,6 +110,7 @@ public:
 public:
 	sGAME_SERVERCONFIG			m_config;
 	bool						m_bMonsterTargetFallback = false;	// [GAMECONFIG] MonsterTargetFallback
+	bool						m_bGmPacketTrace = true;			// [FEATURES] GmPacketTrace
 
 private:
 
