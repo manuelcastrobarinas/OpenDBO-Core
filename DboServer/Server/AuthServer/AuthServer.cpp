@@ -7,6 +7,7 @@
 #include "mysql.h"
 #include "DatabaseEnv.h"
 #include <cctype>
+#include <cstdlib>
 
 Database* db_acc;
 Database* db_log;
@@ -206,10 +207,51 @@ CClientSession*	CAuthServer::FindWheelPlayer(ACCOUNTID AccID, CHARACTERID second
 namespace
 {
 	const DWORD		LOGIN_FAILURE_WINDOW_MS = 15 * 60 * 1000;	// failures are counted over this time
-	const DWORD		LOGIN_FAILURES_PER_ACCOUNT = 10;			// then the account is locked for LOGIN_LOCK_MS
-	const DWORD		LOGIN_FAILURES_PER_IP = 30;					// then the IP is blocked for LOGIN_LOCK_MS
-	const DWORD		LOGIN_LOCK_MS = 15 * 60 * 1000;
+	const DWORD		LOGIN_FAILURES_PER_ACCOUNT_DEFAULT = 10;	// then the account is locked for LOGIN_LOCK_MS
+	const DWORD		LOGIN_FAILURES_PER_IP_DEFAULT = 30;			// then the IP is blocked for LOGIN_LOCK_MS
+	const DWORD		LOGIN_LOCK_MS_DEFAULT = 15 * 60 * 1000;
 	const size_t	LOGIN_FAILURE_MAP_PRUNE_SIZE = 10000;
+
+	// defaults match the original constants; env is read once at start
+	bool	g_bLoginLockEnabled = true;
+	DWORD	g_dwLoginFailuresPerAccount = LOGIN_FAILURES_PER_ACCOUNT_DEFAULT;
+	DWORD	g_dwLoginFailuresPerIp = LOGIN_FAILURES_PER_IP_DEFAULT;
+	DWORD	g_dwLoginLockMs = LOGIN_LOCK_MS_DEFAULT;
+
+	static DWORD ReadEnvDword(const char* szName, DWORD dwDefault)
+	{
+		const char* szValue = getenv(szName);
+		if (szValue == NULL || szValue[0] == '\0')
+			return dwDefault;
+
+		char* pEnd = NULL;
+		unsigned long ulValue = strtoul(szValue, &pEnd, 10);
+		if (pEnd == szValue)
+			return dwDefault;
+		return (DWORD)ulValue;
+	}
+
+	// DBO_AUTH_LOGIN_LOCK=0/1 (default 1). Optional limits keep the original values when unset.
+	void LoadLoginLockFromEnv()
+	{
+		const char* szLock = getenv("DBO_AUTH_LOGIN_LOCK");
+		g_bLoginLockEnabled = !(szLock != NULL && szLock[0] == '0' && szLock[1] == '\0');
+
+		g_dwLoginFailuresPerAccount = ReadEnvDword("DBO_AUTH_FAILURES_PER_ACCOUNT", LOGIN_FAILURES_PER_ACCOUNT_DEFAULT);
+		if (g_dwLoginFailuresPerAccount == 0)
+			g_dwLoginFailuresPerAccount = LOGIN_FAILURES_PER_ACCOUNT_DEFAULT;
+
+		g_dwLoginFailuresPerIp = ReadEnvDword("DBO_AUTH_FAILURES_PER_IP", LOGIN_FAILURES_PER_IP_DEFAULT);
+		if (g_dwLoginFailuresPerIp == 0)
+			g_dwLoginFailuresPerIp = LOGIN_FAILURES_PER_IP_DEFAULT;
+
+		g_dwLoginLockMs = ReadEnvDword("DBO_AUTH_LOCK_MS", LOGIN_LOCK_MS_DEFAULT);
+		if (g_dwLoginLockMs == 0)
+			g_dwLoginLockMs = LOGIN_LOCK_MS_DEFAULT;
+
+		if (!g_bLoginLockEnabled)
+			NTL_PRINT(PRINT_APP, "bloqueo de login DESACTIVADO, solo pruebas");
+	}
 
 	// the account table compares usernames without case and ignores trailing spaces, so the counters do too
 	std::string LoginKey(const char* strUsername)
@@ -260,22 +302,25 @@ static bool CountLoginFailure(MAP& rMap, const KEY& key, DWORD dwLimit, QWORD qw
 
 void CAuthServer::RegisterLoginFailure(const char* strUsername, unsigned int uiIp)
 {
+	if (!g_bLoginLockEnabled)
+		return;
+
 	std::lock_guard<std::recursive_mutex> lock(m_loginFailureMutex);
 
 	const QWORD qwNow = GetTickCount64();
 	const std::string key = LoginKey(strUsername);
 
-	if (!key.empty() && CountLoginFailure(m_mapLoginFailuresByAccount, key, LOGIN_FAILURES_PER_ACCOUNT, qwNow))
+	if (!key.empty() && CountLoginFailure(m_mapLoginFailuresByAccount, key, g_dwLoginFailuresPerAccount, qwNow))
 	{
-		ERR_LOG(LOG_SYSTEM, "Account %s locked for %u minutes after %u failed logins", key.c_str(), LOGIN_LOCK_MS / 60000, LOGIN_FAILURES_PER_ACCOUNT);
+		ERR_LOG(LOG_SYSTEM, "Account %s locked for %u minutes after %u failed logins", key.c_str(), g_dwLoginLockMs / 60000, g_dwLoginFailuresPerAccount);
 		RegisterAccountTempBann(key.c_str());
 	}
 
-	if (CountLoginFailure(m_mapLoginFailuresByIp, uiIp, LOGIN_FAILURES_PER_IP, qwNow))
+	if (CountLoginFailure(m_mapLoginFailuresByIp, uiIp, g_dwLoginFailuresPerIp, qwNow))
 	{
 		ERR_LOG(LOG_SYSTEM, "IP %u.%u.%u.%u blocked for %u minutes after %u failed logins",
-			uiIp & 0xFF, (uiIp >> 8) & 0xFF, (uiIp >> 16) & 0xFF, (uiIp >> 24) & 0xFF, LOGIN_LOCK_MS / 60000, LOGIN_FAILURES_PER_IP);
-		GetNetwork()->RegisterBlockedIp(uiIp, LOGIN_LOCK_MS);
+			uiIp & 0xFF, (uiIp >> 8) & 0xFF, (uiIp >> 16) & 0xFF, (uiIp >> 24) & 0xFF, g_dwLoginLockMs / 60000, g_dwLoginFailuresPerIp);
+		GetNetwork()->RegisterBlockedIp(uiIp, g_dwLoginLockMs);
 	}
 }
 
@@ -304,6 +349,9 @@ void CAuthServer::GetUnknownUserSalt(const char* strUsername, BYTE (&rabySalt)[N
 
 bool CAuthServer::IsAccountTempBlocked(const char* strUsername)
 {
+	if (!g_bLoginLockEnabled)
+		return false;
+
 	std::lock_guard<std::recursive_mutex> lock(m_loginFailureMutex);
 
 	std::map<std::string, QWORD>::iterator it = m_mapBlockedAccounts.find(LoginKey(strUsername));
@@ -326,8 +374,11 @@ bool CAuthServer::IsAccountTempBlocked(const char* strUsername)
 
 void CAuthServer::RegisterAccountTempBann(const char* strUsername)
 {
+	if (!g_bLoginLockEnabled)
+		return;
+
 	std::lock_guard<std::recursive_mutex> lock(m_loginFailureMutex);
-	m_mapBlockedAccounts[LoginKey(strUsername)] = GetTickCount64() + LOGIN_LOCK_MS;
+	m_mapBlockedAccounts[LoginKey(strUsername)] = GetTickCount64() + g_dwLoginLockMs;
 }
 
 
@@ -436,6 +487,8 @@ int main(int argc, _TCHAR* argv[])
 
 	app.m_log.AttachLogStream(traceFileStream.GetFilePtr());
 	NtlSetPrintFlag(PRINT_APP | PRINT_SYSTEM);
+
+	LoadLoginLockFromEnv();
 
 	// CONNECT TO MYSQL DATABASE
 	NTL_PRINT(PRINT_APP, "CONNECTING TO DATABASE");

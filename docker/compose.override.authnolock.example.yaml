@@ -1,0 +1,23 @@
+# EJEMPLO. NO aplicar sin orden de Manuel.
+# Interruptor de bloqueo de login de AuthServer. Rama pruebas/auth-sin-bloqueo.
+# En PRODUCCION DBO_AUTH_LOGIN_LOCK debe ser 1 (comportamiento original).
+# 0 solo para pruebas con bots. No recrear opendbo-auth-1 sin esa orden.
+#
+# Uso previsto (cuando Manuel lo autorice), desde OpenDBO-Core:
+#   docker compose -f docker/compose.yaml -f docker/compose.override.authnolock.example.yaml up -d --no-deps --force-recreate auth
+# Reversion:
+#   quitar el override y recrear solo auth con la imagen anterior, o poner DBO_AUTH_LOGIN_LOCK=1.
+#
+# Nombres que NO chocan con arreglo/auth-accept:
+#   auth-accept usa DBO_BLOCK_IP_EXEMPT y DBO_AUTH_HANDSHAKE_*.
+#   este interruptor usa DBO_AUTH_LOGIN_LOCK, DBO_AUTH_FAILURES_PER_IP,
+#   DBO_AUTH_FAILURES_PER_ACCOUNT y DBO_AUTH_LOCK_MS.
+
+services:
+  auth:
+    environment:
+      DBO_AUTH_LOGIN_LOCK: "0"
+      # opcionales; si faltan, valen 30 / 10 / 900000 (15 min)
+      # DBO_AUTH_FAILURES_PER_IP: "30"
+      # DBO_AUTH_FAILURES_PER_ACCOUNT: "10"
+      # DBO_AUTH_LOCK_MS: "900000"
