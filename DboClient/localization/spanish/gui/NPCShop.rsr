@@ -1,0 +1,11 @@
+resource "rsrNPCShopDlg"
+{
+	handle	= 0;
+	file	= "npcshop_dlg.png";
+}
+
+resource "rsrNPCShopPanel"
+{
+	handle	= 0;
+	file	= "npcshop_panel.png";
+}

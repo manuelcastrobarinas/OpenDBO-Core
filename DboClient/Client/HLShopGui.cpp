@@ -379,7 +379,7 @@ void CHLShopGui::CreateItems()
 		}
 		else
 		{
-			iDialogX[pHlsItem->byCategory] = 105 + 233;
+			iDialogX[pHlsItem->byCategory] = 105 + 420;
 		}
 
 		if (ai[pHlsItem->byCategory] == HLS_ITEMS_PER_PAGE)
@@ -388,7 +388,7 @@ void CHLShopGui::CreateItems()
 			iDialogY[pHlsItem->byCategory] = 50;
 		}
 
-		rect.SetRectWH(iDialogX[pHlsItem->byCategory], iDialogY[pHlsItem->byCategory], 229, 86);
+		rect.SetRectWH(iDialogX[pHlsItem->byCategory], iDialogY[pHlsItem->byCategory], 416, 86);
 		pProduct->pDialog = NTL_NEW gui::CPanel(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 
 		pProduct->nDialogX = iDialogX[pHlsItem->byCategory];
@@ -407,21 +407,21 @@ void CHLShopGui::CreateItems()
 
 		pProduct->mSurface.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfSlotBack"));
 
-		rect.SetRectWH(50, 15, 165, 14);
+		rect.SetRectWH(50, 15, 352, 14);
 		pProduct->pstbItemName = NTL_NEW gui::CStaticBox(rect, pProduct->pDialog, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 		pProduct->pstbItemName->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		pProduct->pstbItemName->SetText(pItemTextTable->GetText(pItemTbldat->Name).c_str());
 		pProduct->pstbItemName->Enable(false);
 		pProduct->pstbItemName->SetColor(255, 218, 75); // INFOCOLOR_7
 
-		rect.SetRectWH(168, 36, 30, 14);
+		rect.SetRectWH(355, 36, 30, 14);
 		pProduct->pstbPrice = NTL_NEW gui::CStaticBox(rect, pProduct->pDialog, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 		pProduct->pstbPrice->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		pProduct->pstbPrice->SetText(Logic_FormatZeni(pHlsItem->dwCash));
 		pProduct->pstbPrice->Enable(false);
 		pProduct->pstbPrice->SetColor(255, 168, 68); //INFOCOLOR_6
 
-		rect.SetRectWH(203, 35, 16, 16);
+		rect.SetRectWH(390, 35, 16, 16);
 		pProduct->ppnlCoinMark = NTL_NEW gui::CPanel(rect, pProduct->pDialog, GetNtlGuiManager()->GetSurfaceManager(), GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfCashMark"));
 		pProduct->ppnlCoinMark->Enable(false);
 
@@ -1196,7 +1196,7 @@ void CHLShopGui::OnClickedBtnSearch(gui::CComponent * pComponent)
 				}
 				else
 				{
-					iDialogX = 105 + 233;
+					iDialogX = 105 + 420;
 				}
 
 				if (totalCount == HLS_ITEMS_PER_PAGE)
@@ -1206,7 +1206,7 @@ void CHLShopGui::OnClickedBtnSearch(gui::CComponent * pComponent)
 				}
 
 				CRectangle rect;
-				rect.SetRectWH(iDialogX, iDialogY, 229, 86);
+				rect.SetRectWH(iDialogX, iDialogY, 416, 86);
 
 				pProduct->pDialog->SetPosition(rect);
 
@@ -1876,7 +1876,7 @@ void CHLShopGui::InitSearch()
 		sHLS_PRODUCTS* pProduct = *it;
 
 		CRectangle rect;
-		rect.SetRectWH(pProduct->nDialogX, pProduct->nDialogY, 229, 86);
+		rect.SetRectWH(pProduct->nDialogX, pProduct->nDialogY, 416, 86);
 
 		pProduct->pDialog->SetPosition(rect);
 	}

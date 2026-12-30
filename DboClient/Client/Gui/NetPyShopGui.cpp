@@ -114,7 +114,7 @@ RwBool CNetPyShopGui::Create()
 	m_BackLineSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineTop" ) );
 	m_BackLineSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineCenter" ) );
 	m_BackLineSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineBottom" ) );
-	m_BackLineSurface.SetSize(303, 351);
+	m_BackLineSurface.SetSize(491, 351);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 
 	// 탭 버튼
@@ -129,11 +129,11 @@ RwBool CNetPyShopGui::Create()
 
 	// 소지금 배경 ( 현재 없음 요청해야함 )
 	m_MoneyBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "MoneyBackPanel" ) );
-	m_MoneyBackPanel.SetPositionfromParent(194, 439);
+	m_MoneyBackPanel.SetPositionfromParent(382, 439);
 
 	// 페이지 배경
 	m_PageBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "PageBackPanel" ) );
-	m_PageBackPanel.SetPositionfromParent(203, 406);
+	m_PageBackPanel.SetPositionfromParent(391, 406);
 
 	// Exit Button
 	m_pExitButton = (gui::CButton*)GetComponent( "ExitButton" );
@@ -162,7 +162,7 @@ RwBool CNetPyShopGui::Create()
 		m_ItemPanel[i].slot.SetPosition_fromParent(dNETPYSHOP_CON_START_X, iIconY);		
 
 		// Item Name
-		rect.SetRectWH( dNETPYSHOP_TEM_NAME_START_X, iItemNamePosY, 200, 16);
+		rect.SetRectWH( dNETPYSHOP_TEM_NAME_START_X, iItemNamePosY, 388, 16);
 		m_ItemPanel[i].pItemName = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER);
 		m_ItemPanel[i].pItemName->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_ItemPanel[i].pItemName->Clear();
@@ -173,7 +173,7 @@ RwBool CNetPyShopGui::Create()
 		m_ItemPanel[i].srfNeedItem.SetSize(dNETPYSHOP_METAL_SMALL_SIZE, dNETPYSHOP_METAL_SMALL_SIZE);
 
 		// 필요한 포인트
-		rect.SetRectWH( dNETPYSHOP_PRICE_START_X, iPricePosY, 68, 16);
+		rect.SetRectWH( dNETPYSHOP_PRICE_START_X + 188, iPricePosY, 68, 16);
 		m_ItemPanel[i].pPoint = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 		m_ItemPanel[i].pPoint->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_ItemPanel[i].pPoint->SetTextColor( RGB(202, 202, 202) );
@@ -186,21 +186,21 @@ RwBool CNetPyShopGui::Create()
 	}		
 
 	// 대량 구매 설명
-	rect.SetRectWH(16, 379, 282, 20);
+	rect.SetRectWH(16, 379, 470, 20);
 	m_pLargeBuyExplan = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 	m_pLargeBuyExplan->CreateFontStd( "detail", 90, DEFAULT_FONT_ATTR);
 	m_pLargeBuyExplan->SetText(GetDisplayStringManager()->GetString( "DST_NPCSHOP_LARGE_BUY_EXPLAIN" ));
 	m_pLargeBuyExplan->Enable(false);
 
 	// 나의 소지금 제목
-	rect.SetRectWH(135, 442, 63, 17);
+	rect.SetRectWH(323, 442, 63, 17);
 	m_pPocketMoneytitle = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER);
 	m_pPocketMoneytitle->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pPocketMoneytitle->SetText(GetDisplayStringManager()->GetString( "DST_NETPY" ));
 	m_pPocketMoneytitle->Enable(false);
 
 	// 나의 소지금	
-	rect.SetRectWH(185, 441, 90, 17);
+	rect.SetRectWH(373, 441, 90, 17);
 	m_pPocketMoney = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT );
 	m_pPocketMoney->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pPocketMoney->SetTextColor( RGB(202, 202, 202) );
@@ -208,7 +208,7 @@ RwBool CNetPyShopGui::Create()
 	m_pPocketMoney->Enable(false);
 
 	// 현재 페이지 표시
-	rect.SetRectWH(217, 409, 46, 16);
+	rect.SetRectWH(405, 409, 46, 16);
 	m_pCurrentPage = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER );
 	m_pCurrentPage->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pCurrentPage->SetTextColor( RGB(255, 192, 0) );

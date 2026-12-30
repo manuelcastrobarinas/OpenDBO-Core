@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "DboLocalization.h"
 
 // Core
 #include "CEventHandler.h"
@@ -27,6 +28,30 @@
 
 // Gui
 #include "GuiUtil.h"
+
+namespace
+{
+	// Carga el HTML de Tenkaichi: overlay localization\spanish\script\... si existe;
+	// si no, el original de scr.pak. Mismo patron que HelpWindowGui.cpp:615-620.
+	// SetHtmlFromFile no sirve para el overlay: LinkHtmlScriptLoad usa ScriptPackLoad
+	// y solo lee scr.pak (pack_file_use=1).
+	void TBNews_SetHtmlFromLocalizedFile(gui::CHtmlBox* pHtml, const WCHAR* pwcPath)
+	{
+		if (!pHtml || !pwcPath)
+			return;
+
+		CHAR acPath[1024];
+		acPath[0] = '\0';
+		::WideCharToMultiByte(GetACP(), 0, pwcPath, -1, acPath, 1024, NULL, NULL);
+
+		std::string strLoc = DboLoc_ResolveScriptPath(acPath);
+		std::wstring wstrLoc;
+		if (strLoc != acPath && DboLoc_ReadTextFile(strLoc.c_str(), wstrLoc) && !wstrLoc.empty())
+			pHtml->SetHtmlFromMemory(wstrLoc.c_str(), (INT)wstrLoc.size());
+		else
+			pHtml->SetHtmlFromFile(pwcPath);
+	}
+}
 
 /**
 * \brief Construction
@@ -467,7 +492,7 @@ void CTBNewsGui::UpdateInterface()
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsOpenNotice" ) );
 			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszOpenNotice;
-			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
+			TBNews_SetHtmlFromLocalizedFile( m_pHtmlNews, wstrHtmlFile.c_str() );
 
 			errno_t errid = _localtime32_s( &tmDojoStart, (__time32_t*)&pMainStateInfo->tmNextStepTime );
 			if( 0 != errid )
@@ -510,7 +535,7 @@ void CTBNewsGui::UpdateInterface()
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsDojoRecommend" ) );
 			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszDojoRecommend;
-			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
+			TBNews_SetHtmlFromLocalizedFile( m_pHtmlNews, wstrHtmlFile.c_str() );
 
 			tm tmMinorStart;
 			tm tmMinorEnd;
@@ -974,7 +999,7 @@ void CTBNewsGui::SetNews( RwUInt8 byIndiMatchState, RwUInt8 byTeamMatchState )
 
 		std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 		wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszAward;
-		m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
+		TBNews_SetHtmlFromLocalizedFile( m_pHtmlNews, wstrHtmlFile.c_str() );
 	}
 	else
 	{
@@ -985,7 +1010,7 @@ void CTBNewsGui::SetNews( RwUInt8 byIndiMatchState, RwUInt8 byTeamMatchState )
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsRequest" ) );
 			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszRequest;
-			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
+			TBNews_SetHtmlFromLocalizedFile( m_pHtmlNews, wstrHtmlFile.c_str() );
 		}
 		else
 		{
@@ -1001,7 +1026,7 @@ void CTBNewsGui::SetNews( RwUInt8 byIndiMatchState, RwUInt8 byTeamMatchState )
 
 			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.awszNews[byRandomNews];
-			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
+			TBNews_SetHtmlFromLocalizedFile( m_pHtmlNews, wstrHtmlFile.c_str() );
 		}
 	}
 }

@@ -341,7 +341,7 @@ VOID CExpGui::SetExpInfoWnd(VOID)
 	}	
 	else
 	{
-		swprintf_s( wBuf, 32, L"MAX EXP" );
+		swprintf_s( wBuf, 32, L"%s", GetDisplayStringManager()->GetString( "DST_STATUS_MAX_EXP" ) );
 	}
 
 	GetInfoWndManager()->ShowInfoWindow( TRUE, CInfoWndManager::INFOWND_JUST_WTEXT, CMouse::GetX(), rtScreen.top, wBuf, DIALOG_EXP );	

@@ -49,6 +49,7 @@
 #include "ItemChangeBattleAttributeGui.h"
 #include "ItemUpgradeGui.h"
 #include "SmithyGui.h"
+#include "MaterialDisassembleGui.h"
 #include "WareHouseGui.h"
 #include "CautionNotifyGui.h"
 #include "TerritoryNotifyGui.h"
@@ -264,6 +265,7 @@ CGameGuiGroup::CGameGuiGroup()
 , m_pItemChangeBattleAttribute(NULL)
 , m_pItemUpgrade(NULL)
 , m_pSmithy(NULL)
+, m_pMaterialDisassemble(NULL)
 , m_pWarehouseBar(NULL)
 , m_pWarehouse_1(NULL)
 , m_pWarehouse_2(NULL)
@@ -545,6 +547,9 @@ RwBool CGameGuiGroup::Create(void)
 
 	// Smithy of the upgrade npc (item disassemble)
 	AddDialog(m_pSmithy, CSmithyGui, "Smithy", DIALOG_SMITHY);
+
+	// Material disassemble window (original frm/srf; no original trigger)
+	AddDialog(m_pMaterialDisassemble, CMaterialDisassembleGui, "MaterialDisassemble", DIALOG_MATERIAL_DISASSEMBLE);
 
 	// Quest Group
 	m_pQuest = NTL_NEW CQuestGui();
@@ -973,6 +978,7 @@ void CGameGuiGroup::Destroy(void)
     RemoveDialog(m_pItemChangeBattleAttribute);
 	RemoveDialog(m_pItemUpgrade);
 	RemoveDialog(m_pSmithy);
+	RemoveDialog(m_pMaterialDisassemble);
 
 	if( m_pQuest )
 	{

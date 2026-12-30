@@ -128,6 +128,16 @@ VOID CChatSender::InputText( const WCHAR* pwcText )
 		// server command
 		GetDboGlobal()->GetGamePacketGenerator()->SendServerCommand( pwcText );
 	}
+	else if( _wcsicmp(pwcText, L"/mdis") == 0 )
+	{
+		if( GetDialogManager()->GetDialog(DIALOG_MATERIAL_DISASSEMBLE) )
+		{
+			if( GetDialogManager()->IsOpenDialog(DIALOG_MATERIAL_DISASSEMBLE) )
+				GetDialogManager()->CloseDialog(DIALOG_MATERIAL_DISASSEMBLE);
+			else
+				GetDialogManager()->OpenDialog(DIALOG_MATERIAL_DISASSEMBLE);
+		}
+	}
 	else if( !GetDumpCmdManager()->Command( pwcText ) )
 	{
 		Process_Send( pwcText );
