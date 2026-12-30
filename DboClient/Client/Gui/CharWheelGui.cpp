@@ -131,7 +131,7 @@ RwBool CCharWheelGui::Create(VOID)
 	StyleButton(m_pBtnClose2, L"Cerrar hueco");
 	m_pStatus2 = Label(m_pThis, 16, 192, 388, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Vacio");
 
-	m_pHint = Label(m_pThis, 16, 220, 388, 44, COMP_TEXT_LEFT, COL_TEXT, 85, L"Alt abre o cierra. El principal es el del login. Seguimiento 10 m, teletransporte 35 m.");
+	m_pHint = Label(m_pThis, 16, 220, 388, 44, COMP_TEXT_LEFT, COL_TEXT, 85, L"Hueco vacio: Invocar crea curandero (izq) o tanque (der). charId real sigue el flujo de secundario.");
 
 	m_pBtnClose = NTL_NEW gui::CButton(Rect(WND_W - 21, 6, 14, 14), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pBtnClose->AddSurfaceUp(CommonSurface("srfCloseBtnUp", 0, 0));
@@ -199,14 +199,28 @@ CHARACTERID CCharWheelGui::ReadCharId(gui::CInputBox* pBox)
 VOID CCharWheelGui::OnClickInvoke1(gui::CComponent* pComponent)
 {
 	UNREFERENCED_PARAMETER(pComponent);
-	CCharWheelSession::GetInstance()->RequestSecondary(1, ReadCharId(m_pInput1));
+	CHARACTERID charId = ReadCharId(m_pInput1);
+	CCharWheelSession* pWheel = CCharWheelSession::GetInstance();
+	if (charId == 0 || charId == NTL_CHAR_WHEEL_DEFAULT_HEALER_ID)
+		pWheel->RequestDefaultAlly(1, NTL_CHAR_WHEEL_DEFAULT_HEALER);
+	else if (charId == NTL_CHAR_WHEEL_DEFAULT_TANK_ID)
+		pWheel->RequestDefaultAlly(1, NTL_CHAR_WHEEL_DEFAULT_TANK);
+	else
+		pWheel->RequestSecondary(1, charId);
 	Refresh();
 }
 
 VOID CCharWheelGui::OnClickInvoke2(gui::CComponent* pComponent)
 {
 	UNREFERENCED_PARAMETER(pComponent);
-	CCharWheelSession::GetInstance()->RequestSecondary(2, ReadCharId(m_pInput2));
+	CHARACTERID charId = ReadCharId(m_pInput2);
+	CCharWheelSession* pWheel = CCharWheelSession::GetInstance();
+	if (charId == 0 || charId == NTL_CHAR_WHEEL_DEFAULT_TANK_ID)
+		pWheel->RequestDefaultAlly(2, NTL_CHAR_WHEEL_DEFAULT_TANK);
+	else if (charId == NTL_CHAR_WHEEL_DEFAULT_HEALER_ID)
+		pWheel->RequestDefaultAlly(2, NTL_CHAR_WHEEL_DEFAULT_HEALER);
+	else
+		pWheel->RequestSecondary(2, charId);
 	Refresh();
 }
 

@@ -41,6 +41,7 @@
 #include "HoneyBeeEvent.h"
 #include "FairyEvent.h"
 #include "CharWheelGame.h"
+#include "DefaultAllyGame.h"
 #include "NtlCharWheel.h"
 
 
@@ -116,6 +117,10 @@ int CGameServer::OnInitApp()
 	NTL_PRINT(PRINT_APP, "Init Char Wheel Game");
 	CCharWheelGame* pCharWheelGame = new CCharWheelGame;
 	UNREFERENCED_PARAMETER(pCharWheelGame);
+
+	NTL_PRINT(PRINT_APP, "Init Default Ally Game");
+	CDefaultAllyGame* pDefaultAllyGame = new CDefaultAllyGame;
+	UNREFERENCED_PARAMETER(pDefaultAllyGame);
 
 	NTL_PRINT(PRINT_APP,"Init Party Manager ");
 	CPartyManager* party_manager = new CPartyManager;

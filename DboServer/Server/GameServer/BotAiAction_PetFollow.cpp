@@ -58,7 +58,7 @@ int CBotAiAction_PetFollow::OnUpdate(DWORD dwTickDiff, float fMultiple)
 		return m_status;
 	}
 
-	if (GetBot()->IsInRange(pTarget, (float)CSummonPet::FOLLOW_END_DISTANCE_IN_METERS))
+	if (GetBot()->IsInRange(pTarget, ((CSummonPet*)GetBot())->GetFollowEndDistance()))
 	{
 		m_status = COMPLETED;
 		return m_status;
@@ -123,7 +123,7 @@ int CBotAiAction_PetFollow::OnUpdate(DWORD dwTickDiff, float fMultiple)
 		{
 			sVECTOR3 destLoc;
 			pTarget->GetCurLoc().CopyTo(destLoc);
-			GetBot()->SendCharStateFollowing(pTarget->GetID(), (float)CSummonPet::FOLLOW_END_DISTANCE_IN_METERS, DBO_MOVE_FOLLOW_FRIENDLY, destLoc, true);
+			GetBot()->SendCharStateFollowing(pTarget->GetID(), ((CSummonPet*)GetBot())->GetFollowEndDistance(), DBO_MOVE_FOLLOW_FRIENDLY, destLoc, true);
 		}
 
 		m_bIsPathFindingUsed = false;

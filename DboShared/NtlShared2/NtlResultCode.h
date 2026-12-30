@@ -1328,6 +1328,19 @@ enum eRESULTCODE
 	GAME_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already in game
 	GAME_CHAR_WHEEL_NOT_SECONDARY,			// rueda: enter secondary used by a principal session
 
+	GAME_CHAR_WHEEL_DEFAULT_NOT_NEEDED,		// 1468 reservado; no usar para cuentas con 2+
+	GAME_CHAR_WHEEL_DEFAULT_BAD_TEMPLATE,	// 1469
+	GAME_CHAR_WHEEL_DEFAULT_BAD_SLOT,		// 1470
+	GAME_CHAR_WHEEL_DEFAULT_SLOT_BUSY,		// 1471 hueco con secundario real o default
+	GAME_CHAR_WHEEL_DEFAULT_LIMIT,			// 1472 ya hay 2 defaults
+	GAME_CHAR_WHEEL_DEFAULT_SPAWN_FAIL,		// 1473
+	GAME_CHAR_WHEEL_DEFAULT_NOT_SPAWNED,	// 1474 cerrar hueco vacio
+	GAME_CHAR_WHEEL_DEFAULT_PRINCIPAL_DEAD,	// 1475
+	GAME_CHAR_WHEEL_DEFAULT_WRONG_WORLD,	// 1476
+	GAME_CHAR_WHEEL_ONE_CHAR_NO_TARGET,		// 1477 requisito 16:11, no reutilizar
+	GAME_CHAR_WHEEL_ONE_CHAR_BAD_INVOKE,	// 1478 requisito 16:11, no reutilizar
+	GAME_CHAR_WHEEL_DEFAULT_PARTY_FULL,		// 1479 grupo lleno (tope 5, D78)
+
 	GAME_RESULT_LAST, // must be last result
 
 

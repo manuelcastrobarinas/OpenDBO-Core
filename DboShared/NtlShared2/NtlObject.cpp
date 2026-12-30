@@ -32,6 +32,7 @@ const char * s_object_type_string[ MAX_OBJTYPE ] =
 	"OBJTYPE_TOBJECT",
 	"OBJTYPE_DYNAMIC",
 	"OBJTYPE_ITEM",
+	"OBJTYPE_DEFAULT_ALLY",
 };
 
 

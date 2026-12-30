@@ -1009,5 +1009,7 @@ void PacketHandler_GUChipFusionInfoNfy(void* pPacket);
 void PacketHandler_GUChipFusionRes(void* pPacket);
 
 void PacketHandler_GUCharWheelTokenRes(void* pPacket);
+void PacketHandler_GUCharWheelDefaultAllyRes(void* pPacket);
+void PacketHandler_GUCharWheelDefaultAllyNfy(void* pPacket);
 
 #endif

@@ -35,7 +35,7 @@ void CBotAiState_Teleporting::OnEnter()
 
 	GetBot()->GetTargetListManager()->ClearAggro();
 
-	if (GetBot()->GetObjType() == OBJTYPE_SUMMON_PET)
+	if (GetBot()->GetObjType() == OBJTYPE_SUMMON_PET || GetBot()->GetObjType() == OBJTYPE_DEFAULT_ALLY)
 	{
 		CSummonPet* pPet = dynamic_cast<CSummonPet*>(GetBot());
 		if (pPet)

@@ -60,6 +60,7 @@ public:
 	void						RecvGameEnterReq(CNtlPacket *pPacket);
 	void						RecvCharWheelTokenReq(CNtlPacket *pPacket);
 	void						RecvCharWheelEnterSecondaryReq(CNtlPacket *pPacket);
+	void						RecvCharWheelDefaultAllyReq(CNtlPacket *pPacket);
 
 	void						RecvAuthKeyForCumminityServerReq(CNtlPacket * pPacket);
 	void						RecCharReadyForCommunityServerNfy(CNtlPacket * pPacket);

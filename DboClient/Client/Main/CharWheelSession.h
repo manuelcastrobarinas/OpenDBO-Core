@@ -79,7 +79,12 @@ public:
 	void	BindPrincipalWorld(CHARACTERID principalCharId, RwUInt8 byChannel);
 
 	bool	RequestSecondary(int nSlot, CHARACTERID secondaryCharId);
+	bool	RequestDefaultAlly(int nSlot, BYTE byTemplate);
 	void	CloseSlot(int nSlot);
+	void	OnDefaultAllyRes(void* pPacket);
+	void	OnDefaultAllyNfy(void* pPacket);
+	bool	IsDefaultAllyCharId(CHARACTERID charId) const;
+	bool	SlotHasDefaultAlly(int nSlot) const;
 	void	CloseAllSecondaries(void);
 	void	OnPrincipalGameDisconnect(bool bCleanLeave);
 	void	OnPrincipalGameReenter(void);
@@ -138,6 +143,12 @@ private:
 	bool				m_bFrozen;
 	DWORD				m_dwFreezeStart;
 	bool				m_bCreated;
+	bool				m_bDefaultWait[NTL_CHAR_WHEEL_MAX_SECONDARY];
+	bool				m_bDefaultSpawned[NTL_CHAR_WHEEL_MAX_SECONDARY];
+	BYTE				m_byDefaultTemplate[NTL_CHAR_WHEEL_MAX_SECONDARY];
+	HOBJECT				m_hDefaultAlly[NTL_CHAR_WHEEL_MAX_SECONDARY];
+	DWORD				m_dwDefaultDeadline[NTL_CHAR_WHEEL_MAX_SECONDARY];
+	WCHAR				m_awchDefaultStatus[NTL_CHAR_WHEEL_MAX_SECONDARY][128];
 };
 
 #endif

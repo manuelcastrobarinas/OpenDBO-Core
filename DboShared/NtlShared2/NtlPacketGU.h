@@ -735,6 +735,8 @@ enum eOPCODE_GU
 
 	GU_CHAR_WHEEL_TOKEN_RES,				// rueda: token issued to the principal
 	GU_CHAR_WHEEL_ENTER_SECONDARY_RES,		// rueda: result of secondary enter
+	GU_CHAR_WHEEL_DEFAULT_ALLY_RES,			// rueda: resultado de invocar/cerrar aliado default
+	GU_CHAR_WHEEL_DEFAULT_ALLY_NFY,			// rueda: despawn/respawn de aliado default
 
 	GU_OPCODE_END_DUMMY,
 	GU_OPCODE_END = GU_OPCODE_END_DUMMY - 1,
@@ -3949,6 +3951,26 @@ BEGIN_PROTOCOL(GU_CHAR_WHEEL_ENTER_SECONDARY_RES)
 	CHARACTERID		principalCharId;
 	CHARACTERID		secondaryCharId;
 END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GU_CHAR_WHEEL_DEFAULT_ALLY_RES)
+	WORD			wResultCode;
+	BYTE			bySlot;
+	BYTE			byTemplate;
+	BYTE			byAction;
+	HOBJECT			hAlly;
+	CHARACTERID		templateId;
+	BYTE			byLevel;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GU_CHAR_WHEEL_DEFAULT_ALLY_NFY)
+	WORD			wResultCode;
+	BYTE			bySlot;
+	HOBJECT			hAlly;
+	BYTE			byReason;
+END_PROTOCOL()
+
+static_assert(sizeof(sGU_CHAR_WHEEL_DEFAULT_ALLY_RES) == 16, "GU_CHAR_WHEEL_DEFAULT_ALLY_RES debe medir 16 B");
+static_assert(sizeof(sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY) == 10, "GU_CHAR_WHEEL_DEFAULT_ALLY_NFY mide 10 B (propuesta 12 B)");
 
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(GU_SKILL_ONE_RESET_RES)

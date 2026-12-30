@@ -70,7 +70,15 @@ CCharWheelSession::CCharWheelSession()
 	memset(m_abyMac, 0, sizeof(m_abyMac));
 	memset(m_chCharIP, 0, sizeof(m_chCharIP));
 	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
 		ResetSlot(m_aSlot[i]);
+		m_bDefaultWait[i] = false;
+		m_bDefaultSpawned[i] = false;
+		m_byDefaultTemplate[i] = 0;
+		m_hDefaultAlly[i] = INVALID_HOBJECT;
+		m_dwDefaultDeadline[i] = 0;
+		m_awchDefaultStatus[i][0] = 0;
+	}
 }
 
 CCharWheelSession::~CCharWheelSession()
@@ -142,6 +150,8 @@ const WCHAR* CCharWheelSession::GetSlotStatus(int nSlot) const
 {
 	if (nSlot < 1 || nSlot > NTL_CHAR_WHEEL_MAX_SECONDARY)
 		return L"";
+	if (m_bDefaultWait[nSlot - 1] || m_bDefaultSpawned[nSlot - 1] || m_awchDefaultStatus[nSlot - 1][0] != 0)
+		return m_awchDefaultStatus[nSlot - 1];
 	return m_aSlot[nSlot - 1].awchStatus;
 }
 
@@ -242,6 +252,22 @@ void CCharWheelSession::CloseSlot(int nSlot)
 {
 	if (nSlot < 1 || nSlot > NTL_CHAR_WHEEL_MAX_SECONDARY)
 		return;
+	if (m_bDefaultSpawned[nSlot - 1] || m_bDefaultWait[nSlot - 1])
+	{
+		sUG_CHAR_WHEEL_DEFAULT_ALLY_REQ sPacket;
+		memset(&sPacket, 0, sizeof(sPacket));
+		sPacket.wOpCode = UG_CHAR_WHEEL_DEFAULT_ALLY_REQ;
+		sPacket.bySlot = (BYTE)nSlot;
+		sPacket.byTemplate = m_byDefaultTemplate[nSlot - 1];
+		sPacket.byAction = NTL_CHAR_WHEEL_DEFAULT_CLOSE;
+		CNtlNetSender* pGameSender = GetDboGlobal()->GetGamePacketGenerator()->GetNetSender();
+		if (pGameSender)
+			pGameSender->SendPacket(sizeof(sPacket), &sPacket);
+		m_bDefaultWait[nSlot - 1] = true;
+		m_dwDefaultDeadline[nSlot - 1] = GetTickCount() + WHEEL_STEP_TIMEOUT_MS;
+		wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"Cerrando aliado");
+		return;
+	}
 	sCHAR_WHEEL_SLOT& slot = m_aSlot[nSlot - 1];
 	DisconnectSlotSockets(slot);
 	if (slot.pAuthSender) { NTL_DELETE(slot.pAuthSender); slot.pAuthSender = NULL; }
@@ -256,6 +282,15 @@ void CCharWheelSession::CloseAllSecondaries(void)
 {
 	for (int i = 1; i <= NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
 		CloseSlot(i);
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		m_bDefaultWait[i] = false;
+		m_bDefaultSpawned[i] = false;
+		m_byDefaultTemplate[i] = 0;
+		m_hDefaultAlly[i] = INVALID_HOBJECT;
+		m_dwDefaultDeadline[i] = 0;
+		m_awchDefaultStatus[i][0] = 0;
+	}
 	m_nPendingTokenSlot = -1;
 	m_bFrozen = false;
 }
@@ -334,6 +369,8 @@ bool CCharWheelSession::RequestSecondary(int nSlot, CHARACTERID secondaryCharId)
 	if (m_principalCharId == 0 || secondaryCharId == 0 || secondaryCharId == m_principalCharId)
 		return false;
 	if (m_bFrozen)
+		return false;
+	if (m_bDefaultSpawned[nSlot - 1] || m_bDefaultWait[nSlot - 1])
 		return false;
 
 	sCHAR_WHEEL_SLOT& slot = m_aSlot[nSlot - 1];
@@ -889,5 +926,154 @@ void CCharWheelSession::Update(RwReal fElapsed)
 	{
 		TickSlot(m_aSlot[i], dwNow);
 		TickFollow(m_aSlot[i], dwNow);
+		if (m_bDefaultWait[i] && m_dwDefaultDeadline[i] != 0 && dwNow > m_dwDefaultDeadline[i])
+		{
+			m_bDefaultWait[i] = false;
+			m_dwDefaultDeadline[i] = 0;
+			wcscpy_s(m_awchDefaultStatus[i], L"Tiempo agotado");
+		}
 	}
+}
+
+namespace
+{
+	const WCHAR* DefaultAllyErrorText(WORD wCode)
+	{
+		switch (wCode)
+		{
+		case GAME_CHAR_WHEEL_DEFAULT_NOT_NEEDED: return L"No hace falta aliado por defecto";
+		case GAME_CHAR_WHEEL_DEFAULT_BAD_TEMPLATE: return L"Plantilla de aliado invalida";
+		case GAME_CHAR_WHEEL_DEFAULT_BAD_SLOT: return L"Hueco invalido";
+		case GAME_CHAR_WHEEL_DEFAULT_SLOT_BUSY: return L"Hueco ocupado";
+		case GAME_CHAR_WHEEL_DEFAULT_LIMIT: return L"Ya hay dos aliados por defecto";
+		case GAME_CHAR_WHEEL_DEFAULT_SPAWN_FAIL: return L"No se pudo crear el aliado";
+		case GAME_CHAR_WHEEL_DEFAULT_NOT_SPAWNED: return L"Ese hueco no tiene aliado";
+		case GAME_CHAR_WHEEL_DEFAULT_PRINCIPAL_DEAD: return L"El principal esta muerto";
+		case GAME_CHAR_WHEEL_DEFAULT_WRONG_WORLD: return L"Mundo no valido";
+		case GAME_CHAR_WHEEL_DEFAULT_PARTY_FULL: return L"Grupo lleno";
+		case GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE: return L"Principal fuera de linea";
+		case GAME_CHAR_WHEEL_NOT_SECONDARY: return L"Solo el principal puede invocar";
+		default: return L"Error de aliado por defecto";
+		}
+	}
+}
+
+bool CCharWheelSession::RequestDefaultAlly(int nSlot, BYTE byTemplate)
+{
+	if (nSlot < 1 || nSlot > NTL_CHAR_WHEEL_MAX_SECONDARY)
+		return false;
+	if (byTemplate != NTL_CHAR_WHEEL_DEFAULT_HEALER && byTemplate != NTL_CHAR_WHEEL_DEFAULT_TANK)
+	{
+		wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"Plantilla de aliado invalida");
+		return false;
+	}
+	if (m_bFrozen)
+		return false;
+	if (m_bDefaultSpawned[nSlot - 1] || m_bDefaultWait[nSlot - 1])
+	{
+		wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"Hueco ocupado");
+		return false;
+	}
+	sCHAR_WHEEL_SLOT& slot = m_aSlot[nSlot - 1];
+	if (slot.eState != CHAR_WHEEL_SLOT_EMPTY && slot.eState != CHAR_WHEEL_SLOT_FAILED)
+	{
+		wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"Hueco ocupado");
+		return false;
+	}
+
+	CNtlNetSender* pGameSender = GetDboGlobal()->GetGamePacketGenerator() ? GetDboGlobal()->GetGamePacketGenerator()->GetNetSender() : NULL;
+	if (!pGameSender)
+	{
+		wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"Sin conexion al juego");
+		return false;
+	}
+
+	sUG_CHAR_WHEEL_DEFAULT_ALLY_REQ sPacket;
+	memset(&sPacket, 0, sizeof(sPacket));
+	sPacket.wOpCode = UG_CHAR_WHEEL_DEFAULT_ALLY_REQ;
+	sPacket.bySlot = (BYTE)nSlot;
+	sPacket.byTemplate = byTemplate;
+	sPacket.byAction = NTL_CHAR_WHEEL_DEFAULT_INVOKE;
+	if (!pGameSender->SendPacket(sizeof(sPacket), &sPacket))
+	{
+		wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"No se pudo enviar la peticion");
+		return false;
+	}
+
+	m_bDefaultWait[nSlot - 1] = true;
+	m_byDefaultTemplate[nSlot - 1] = byTemplate;
+	m_dwDefaultDeadline[nSlot - 1] = GetTickCount() + WHEEL_STEP_TIMEOUT_MS;
+	wcscpy_s(m_awchDefaultStatus[nSlot - 1], L"Invocando aliado");
+	return true;
+}
+
+void CCharWheelSession::OnDefaultAllyRes(void* pPacket)
+{
+	sGU_CHAR_WHEEL_DEFAULT_ALLY_RES* pRes = (sGU_CHAR_WHEEL_DEFAULT_ALLY_RES*)pPacket;
+	if (!pRes || pRes->bySlot < 1 || pRes->bySlot > NTL_CHAR_WHEEL_MAX_SECONDARY)
+		return;
+
+	int i = pRes->bySlot - 1;
+	m_bDefaultWait[i] = false;
+	m_dwDefaultDeadline[i] = 0;
+	if (pRes->wResultCode != GAME_SUCCESS)
+	{
+		if (pRes->byAction == NTL_CHAR_WHEEL_DEFAULT_INVOKE)
+			m_bDefaultSpawned[i] = false;
+		wcscpy_s(m_awchDefaultStatus[i], DefaultAllyErrorText(pRes->wResultCode));
+		return;
+	}
+
+	if (pRes->byAction == NTL_CHAR_WHEEL_DEFAULT_CLOSE)
+	{
+		m_bDefaultSpawned[i] = false;
+		m_hDefaultAlly[i] = INVALID_HOBJECT;
+		m_byDefaultTemplate[i] = 0;
+		wcscpy_s(m_awchDefaultStatus[i], L"Vacio");
+		return;
+	}
+
+	m_bDefaultSpawned[i] = true;
+	m_hDefaultAlly[i] = pRes->hAlly;
+	m_byDefaultTemplate[i] = pRes->byTemplate;
+	swprintf_s(m_awchDefaultStatus[i], L"Aliado %s nv %u", pRes->byTemplate == NTL_CHAR_WHEEL_DEFAULT_HEALER ? L"curandero" : L"tanque", (unsigned)pRes->byLevel);
+}
+
+void CCharWheelSession::OnDefaultAllyNfy(void* pPacket)
+{
+	sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY* pNfy = (sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY*)pPacket;
+	if (!pNfy || pNfy->bySlot < 1 || pNfy->bySlot > NTL_CHAR_WHEEL_MAX_SECONDARY)
+		return;
+
+	int i = pNfy->bySlot - 1;
+	if (pNfy->byReason == CHAR_WHEEL_DEFAULT_REASON_RESPAWN)
+	{
+		m_bDefaultSpawned[i] = true;
+		m_hDefaultAlly[i] = pNfy->hAlly;
+		wcscpy_s(m_awchDefaultStatus[i], L"Aliado reaparecido");
+		return;
+	}
+
+	m_bDefaultWait[i] = false;
+	m_bDefaultSpawned[i] = false;
+	m_hDefaultAlly[i] = INVALID_HOBJECT;
+	m_dwDefaultDeadline[i] = 0;
+	if (pNfy->byReason == CHAR_WHEEL_DEFAULT_REASON_MAP)
+		wcscpy_s(m_awchDefaultStatus[i], L"Aliado retirado por cambio de mapa");
+	else if (pNfy->byReason == CHAR_WHEEL_DEFAULT_REASON_OWNER_DEAD)
+		wcscpy_s(m_awchDefaultStatus[i], L"Aliado retirado: principal muerto");
+	else
+		wcscpy_s(m_awchDefaultStatus[i], L"Vacio");
+}
+
+bool CCharWheelSession::IsDefaultAllyCharId(CHARACTERID charId) const
+{
+	return charId == NTL_CHAR_WHEEL_DEFAULT_HEALER_ID || charId == NTL_CHAR_WHEEL_DEFAULT_TANK_ID;
+}
+
+bool CCharWheelSession::SlotHasDefaultAlly(int nSlot) const
+{
+	if (nSlot < 1 || nSlot > NTL_CHAR_WHEEL_MAX_SECONDARY)
+		return false;
+	return m_bDefaultSpawned[nSlot - 1];
 }
