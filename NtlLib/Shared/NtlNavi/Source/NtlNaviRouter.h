@@ -81,6 +81,9 @@ public:
 	eNAVI_BACKEND					GetRequestedBackend( unsigned int uiWorldID ) const;
 	eNAVI_BACKEND					GetActiveBackend( unsigned int uiWorldID ) const;
 
+	// [Navigator] Preload (NaviPreloadWorld)
+	int								PreloadWorld( unsigned int uiWorldID );
+
 protected:
 	bool							IsPlainPathEngine( void ) const;
 	INtlNavi*						GetBackendForWorld( unsigned int uiWorldID ) const;

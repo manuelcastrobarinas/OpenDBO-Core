@@ -234,6 +234,61 @@ static void RunNaviSelfTest(CGameData* pGameData, DWORD dwQueries)
 }
 
 
+//-----------------------------------------------------------------------------------
+// [Navigator] Preload=1|2: reads the whole Detour navmesh of the worlds while the server starts, so
+// no query has to read it from disk inside a tick. 1 = navi resources used by a non-dynamic world of
+// the world table; 2 = every one. Off by default (the navmesh loads on first use, as before).
+// Only worlds served by detour or shadow with baked data have anything to load.
+//-----------------------------------------------------------------------------------
+static void PreloadNavi(CGameData* pGameData, DWORD dwLevel, bool bNavigatorEnabled)
+{
+	if (!bNavigatorEnabled)
+	{
+		NTL_PRINT(PRINT_APP, "[Navigator] Preload %u skipped: EnableNavigator is false, only the world properties are loaded and there is no navmesh to read", (unsigned int)dwLevel);
+		return;
+	}
+	if (!pGameData || !pGameData->GetTableContainer() || !pGameData->GetTableContainer()->GetWorldTable())
+		return;
+
+	// navi resource -> used by at least one non-dynamic world
+	std::map<unsigned int, bool> mapWorlds;
+	CWorldTable* pWorldTable = pGameData->GetTableContainer()->GetWorldTable();
+	for (CTable::TABLEIT it = pWorldTable->Begin(); it != pWorldTable->End(); ++it)
+	{
+		sWORLD_TBLDAT* pWorld = (sWORLD_TBLDAT*)it->second;
+		bool& bStatic = mapWorlds[pWorld->dwWorldResourceID];
+		if (!pWorld->bDynamic)
+			bStatic = true;
+	}
+
+	const DWORD dwBegin = GetTickCount();
+	const unsigned long ulBefore = GetNaviEngine()->GetTotalMemory();
+	unsigned int uiLoaded = 0, uiFailed = 0, uiNothing = 0, uiDynamic = 0;
+	for (std::map<unsigned int, bool>::iterator it = mapWorlds.begin(); it != mapWorlds.end(); ++it)
+	{
+		if (dwLevel < 2 && !it->second)
+		{
+			++uiDynamic;
+			continue;
+		}
+
+		int rc = NaviPreloadWorld(it->first);
+		if (rc > 0)
+			++uiLoaded;
+		else if (rc < 0)
+		{
+			++uiFailed;
+			NTL_PRINT(PRINT_APP, "[Navigator] Preload: world %u incomplete, the rest of its navmesh loads on first use", it->first);
+		}
+		else
+			++uiNothing;
+	}
+
+	NTL_PRINT(PRINT_APP, "[Navigator] Preload %u done: %u world(s) loaded, %u failed, %u without Detour data, %u dynamic skipped, %u ms, %lu bytes",
+		(unsigned int)dwLevel, uiLoaded, uiFailed, uiNothing, uiDynamic, (unsigned int)(GetTickCount() - dwBegin), GetNaviEngine()->GetTotalMemory() - ulBefore);
+}
+
+
 bool CGameMain::PrepareNavi(CGameData* pGameData)
 {
 	CGameServer* app = (CGameServer*)g_pApp;
@@ -319,6 +374,9 @@ bool CGameMain::PrepareNavi(CGameData* pGameData)
 				{
 					NTL_PRINT(PRINT_APP, "Time spent for NaviEngine data.[%u millisecs(%u days %u hours %u mins %u.%03u secs)]", pTimeLength.wMillisecs, pTimeLength.wDays, pTimeLength.byHours, pTimeLength.byMins, pTimeLength.bySecs);
 				}
+
+				if (app->m_dwNaviPreload > 0)
+					PreloadNavi(pGameData, app->m_dwNaviPreload, app->m_config.m_bEnableNavigator != false);
 
 				if (app->m_dwNaviSelfTest > 0)
 					RunNaviSelfTest(pGameData, app->m_dwNaviSelfTest);

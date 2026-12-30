@@ -459,6 +459,10 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		int naviSelfTest = 0;
 		if (file.Read("Navigator", "SelfTest", naviSelfTest) && naviSelfTest > 0)
 			m_dwNaviSelfTest = (DWORD)naviSelfTest;
+		// Optional. Absent or 0 = the Detour navmesh loads on first use, as before.
+		int naviPreload = 0;
+		if (file.Read("Navigator", "Preload", naviPreload) && naviPreload > 0)
+			m_dwNaviPreload = (DWORD)naviPreload;
 	}
 
 	//GAME CONFIGS
@@ -578,8 +582,8 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		m_nQueryDownPolicy = nQueryDownPolicy < 0 ? 0 : (nQueryDownPolicy > 2 ? 2 : nQueryDownPolicy);
 
 		// One line with every switch, to check a deployment against what was asked for.
-		NTL_PRINT(PRINT_APP, "[FEATURES] TickSleepSlices %d, TickStats %d, GmPacketTrace %d, LoopEventWait %d, QueryDownPolicy %d",
-			nTickSleepSlices, nTickStats, m_bGmPacketTrace ? 1 : 0, m_nLoopEventWait, m_nQueryDownPolicy);
+		NTL_PRINT(PRINT_APP, "[FEATURES] TickSleepSlices %d, TickStats %d, GmPacketTrace %d, LoopEventWait %d, QueryDownPolicy %d; [Navigator] Preload %u",
+			nTickSleepSlices, nTickStats, m_bGmPacketTrace ? 1 : 0, m_nLoopEventWait, m_nQueryDownPolicy, (unsigned int)m_dwNaviPreload);
 	}
 
 	return NTL_SUCCESS;

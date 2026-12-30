@@ -217,6 +217,11 @@ void NaviConfigureDetour( const char* pszDetourDataPath, unsigned int uiShadowSa
 bool NaviIsPathEngineBuilt( void );
 bool NaviIsDetourBuilt( void );
 
+// [Navigator] Preload. Loads now the whole Detour navmesh that serves the world (ground and every agent
+// radius) instead of on first use. 1 = loaded, 0 = nothing to load (world not served by detour/shadow, or
+// without baked data), -1 = some file failed (logged). Data shared between worlds is read once.
+int NaviPreloadWorld( unsigned int uiWorldID );
+
 
 
 #endif

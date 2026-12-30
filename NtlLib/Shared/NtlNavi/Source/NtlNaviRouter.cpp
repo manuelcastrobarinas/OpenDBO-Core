@@ -157,6 +157,11 @@ eNAVI_BACKEND NaviGetActiveBackend( unsigned int uiWorldID )
 	return CNtlNaviRouter::GetInstance()->GetActiveBackend( uiWorldID );
 }
 
+int NaviPreloadWorld( unsigned int uiWorldID )
+{
+	return CNtlNaviRouter::GetInstance()->PreloadWorld( uiWorldID );
+}
+
 
 //////////////////////////////////////////////////////////////////////////
 // CNtlNaviRouter
@@ -405,6 +410,16 @@ bool CNtlNaviRouter::LoadPathEngineData( const char* pRootFolder, vecdef_WorldID
 		}
 	}
 	return bResult;
+}
+
+int CNtlNaviRouter::PreloadWorld( unsigned int uiWorldID )
+{
+	if ( NULL == m_pDetour || !m_bDetourCreated )
+		return 0;
+	eNAVI_BACKEND eActive = GetActiveBackend( uiWorldID );
+	if ( eActive != eNAVI_BACKEND_DETOUR && eActive != eNAVI_BACKEND_SHADOW )
+		return 0;
+	return m_pDetour->PreloadWorld( uiWorldID );
 }
 
 bool CNtlNaviRouter::WaitUntilLoadingFinish( unsigned int uiWaitTime, unsigned int& uiResult )

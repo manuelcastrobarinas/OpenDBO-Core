@@ -250,6 +250,20 @@ public:
 		return bOk;
 	}
 
+	virtual int PreloadWorld( unsigned int uiWorldID )
+	{
+		sWORLD* pWorld = FindWorld( uiWorldID );
+		if ( NULL == pWorld || NULL == pWorld->pData )
+			return 0;
+		std::string strError;
+		if ( !pWorld->pData->LoadAll( strError ) )
+		{
+			CNtlNaviLog::GetInstance()->Log( "[NAVI][DETOUR] World %u: preload incomplete (%s)", uiWorldID, strError.c_str() );
+			return -1;
+		}
+		return 1;
+	}
+
 	//////////////////////////////////////////////////////////////////////////
 	// INtlNavi: lifetime and loading
 	//////////////////////////////////////////////////////////////////////////
