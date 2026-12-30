@@ -1,0 +1,23 @@
+resource "rsrGiftShop"
+{
+	handle	= 0;
+	file	= "wnd_gift_shop.png";
+}
+
+resource "rsrGiftShopSideIcon"
+{
+	handle	= 0;
+	file	= "racecommon3.png";
+}
+
+resource "rsrGiftShopCommonChrome"
+{
+	handle	= 0;
+	file	= "wnd_netpy_shop1.png";
+}
+
+resource "rsrGiftPanelWide"
+{
+	handle	= 0;
+	file	= "gift_panel.png";
+}

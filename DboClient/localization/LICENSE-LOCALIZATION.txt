@@ -1,0 +1,15 @@
+Localizacion de OpenDBO - atribucion y licencia
+
+El espanol de las tablas de texto (spanish/data/table_text_all_data.rdf) y de los textos de
+misiones (spanish/data/table_quest_text_data.rdf) se basa en la traduccion comunitaria de
+OpenDBO-Localization: https://github.com/OpenDBO/OpenDBO-Localization
+Creditos indicados por ese repositorio: DBOCOM, DBOG y Zenkai.
+
+Esa traduccion se distribuye bajo Creative Commons Attribution-ShareAlike 4.0 International
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+Cambios realizados: conversion de XML a RDF, alineacion por bloque e id con las tablas actuales,
+descarte de entradas vacias, chinas, coreanas o con marcadores o etiquetas rotos (quedan en ingles),
+y adaptaciones puntuales al espanol latino y al glosario del proyecto.
+
+Estos archivos se copian a DboClient/DragonBall/localization/ para que el cliente los lea.

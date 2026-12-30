@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "DboLocalization.h"
 
 // core
 #include "NtlDebug.h"
@@ -610,7 +611,13 @@ void CHelpWindowGui::OpenHelpContent(TBLIDX tableIndex)
 
 	m_pBtnGoList->Enable(true);
 	m_pHtmlContent->Clear();
-	m_pHtmlContent->SetHtmlFromFile(acBuffer);
+	// Localizacion: usa el script de ayuda traducido si existe para el idioma activo.
+	std::string strLocHelp = DboLoc_ResolveScriptPath(acBuffer);
+	std::wstring wstrLocHelp;
+	if (strLocHelp != acBuffer && DboLoc_ReadTextFile(strLocHelp.c_str(), wstrLocHelp))
+		m_pHtmlContent->SetHtmlFromMemory(wstrLocHelp.c_str(), (INT)wstrLocHelp.size());
+	else
+		m_pHtmlContent->SetHtmlFromFile(acBuffer);
 	m_pStbContentTopTitleParent->SetText(API_GetTableContainer()->GetTextAllTable()->GetHelpTbl()->GetText(pHelpTableData->byCategory).c_str());
 	m_pStbContentTopTitleChild->SetText(API_GetTableContainer()->GetTextAllTable()->GetHelpTbl()->GetText(pHelpTableData->dwHelpTitle).c_str());
 }

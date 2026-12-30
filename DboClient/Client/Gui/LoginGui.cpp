@@ -34,10 +34,14 @@
 
 #include "VirtualKeyboardGui.h"
 #include "BugTrap.h"
+#include "DboLocalization.h"
+#include <list>
 
 CLogInGui::CLogInGui(const RwChar* pName)
 	:CNtlPLGui(pName)
 {
+	m_pLangEnglishButton = NULL;
+	m_pLangSpanishButton = NULL;
 }
 
 CLogInGui::~CLogInGui()
@@ -127,6 +131,9 @@ RwBool CLogInGui::Create()
 	m_slotVirtualKeyButton = m_pVirtualKeyButton->SigClicked().Connect(this, &CLogInGui::ClickedVirtualKeyButton);
 	m_pVirtualKeyButton->Enable(false);
 
+	// Selector de idioma English / Espanol (es-419) en la pantalla de inicio.
+	CreateLanguageButtons();
+
 	if (GetDboGlobal()->GetDBOUIConfig()->GetLoginTerrain()->bIsEnable)
 	{
 		m_srfTitle.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "srfTitle"));
@@ -146,7 +153,7 @@ RwBool CLogInGui::Create()
 	m_pAccountName->Enable(false);
 
 	// 密码文本
-	rect.SetRectWH(417, 616, 60, 30);
+	rect.SetRectWH(417, 616, 76, 30);
 	m_pPassward = NTL_NEW gui::CStaticBox(rect, m_pFrame, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_LEFT);
 	m_pPassward->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pPassward->SetText(GetDisplayStringManager()->GetString("DST_LOGIN_PASSWARD"));
@@ -227,6 +234,8 @@ VOID CLogInGui::Destroy()
 	NTL_DELETE(m_pAccountName);
 	NTL_DELETE(m_pPassward);
 	NTL_DELETE(m_pNotive);
+	NTL_DELETE(m_pLangEnglishButton);
+	NTL_DELETE(m_pLangSpanishButton);
 	NTL_DELETE(m_pVirtualKeyboard);
 
 	m_pFlashBackground->Unload();
@@ -286,6 +295,10 @@ VOID CLogInGui::LocateComponent(RwInt32 iWidth, RwInt32 iHeight)
 	rect = m_pCinemaButton->GetPosition();
 
 	m_pCinemaButton->SetPosition(rect.left, iHeight - 196);
+	if (m_pLangEnglishButton)
+		m_pLangEnglishButton->SetPosition(rect.left, iHeight - 276);
+	if (m_pLangSpanishButton)
+		m_pLangSpanishButton->SetPosition(rect.left, iHeight - 236);
 	m_pCreditButton->SetPosition(rect.left, iHeight - 156);
 	m_pGamePolicyButton->SetPosition(rect.left, iHeight - 116);
 	m_pNewAccountButton->SetPosition(rect.left, iHeight - 70);
@@ -679,3 +692,60 @@ int CLogInGui::KeyboardDownHandler(uintptr_t uiKeyData)
 	return TRUE;
 }
 
+namespace
+{
+	void CopyButtonSurfaces(gui::CButton* pSrc, gui::CButton* pDst)
+	{
+		std::list<gui::CSurface>* pList = NULL;
+		pList = pSrc->GetSurfaceUp();
+		if (pList) for (std::list<gui::CSurface>::iterator it = pList->begin(); it != pList->end(); ++it) pDst->AddSurfaceUp(*it);
+		pList = pSrc->GetSurfaceDown();
+		if (pList) for (std::list<gui::CSurface>::iterator it = pList->begin(); it != pList->end(); ++it) pDst->AddSurfaceDown(*it);
+		pList = pSrc->GetSurfaceFocus();
+		if (pList) for (std::list<gui::CSurface>::iterator it = pList->begin(); it != pList->end(); ++it) pDst->AddSurfaceFocus(*it);
+		pList = pSrc->GetSurfaceDisable();
+		if (pList) for (std::list<gui::CSurface>::iterator it = pList->begin(); it != pList->end(); ++it) pDst->AddSurfaceDisabled(*it);
+	}
+}
+
+VOID CLogInGui::CreateLanguageButtons()
+{
+	CRectangle rect;
+	rect.SetRectWH(0, 0, m_pCinemaButton->GetWidth(), m_pCinemaButton->GetHeight());
+	gui::CSurfaceManager* pSM = GetNtlGuiManager()->GetSurfaceManager();
+
+	m_pLangEnglishButton = NTL_NEW gui::CButton(rect, m_pFrame, pSM);
+	m_pLangSpanishButton = NTL_NEW gui::CButton(rect, m_pFrame, pSM);
+	CopyButtonSurfaces(m_pCinemaButton, m_pLangEnglishButton);
+	CopyButtonSurfaces(m_pCinemaButton, m_pLangSpanishButton);
+
+	gui::CButton* apBtn[2] = { m_pLangEnglishButton, m_pLangSpanishButton };
+	for (int i = 0; i < 2; ++i)
+	{
+		apBtn[i]->SetTextFont(DEFAULT_FONT, 105, DEFAULT_FONT_ATTR);
+		apBtn[i]->SetTextFocusColor(INFOCOLOR_LOBBY_FOC);
+		apBtn[i]->SetTextDownColor(INFOCOLOR_LOBBY_DOWN);
+	}
+	// Nombres fijos, iguales en ambos idiomas, para que siempre se reconozcan.
+	m_pLangEnglishButton->SetText(L"English");
+	m_pLangSpanishButton->SetText(L"Espa\u00f1ol");
+
+	m_slotLangEnglishButton = m_pLangEnglishButton->SigClicked().Connect(this, &CLogInGui::ClickedLangEnglishButton);
+	m_slotLangSpanishButton = m_pLangSpanishButton->SigClicked().Connect(this, &CLogInGui::ClickedLangSpanishButton);
+
+	// El idioma activo queda deshabilitado para indicar cual esta en uso.
+	if (DboLoc_IsSpanish())
+		m_pLangSpanishButton->Enable(false);
+	else
+		m_pLangEnglishButton->Enable(false);
+}
+
+VOID CLogInGui::ClickedLangEnglishButton(gui::CComponent* pComponent)
+{
+	DboLoc_ChangeLanguageAndRestart("english");
+}
+
+VOID CLogInGui::ClickedLangSpanishButton(gui::CComponent* pComponent)
+{
+	DboLoc_ChangeLanguageAndRestart("spanish");
+}
