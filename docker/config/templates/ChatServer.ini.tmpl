@@ -33,6 +33,8 @@ DbName = ${DBO_DB_LOG}
 
 [CONFIG]
 MaxConnection = ${DBO_CHAT_MAX_CONNECTION:-400}
+; Pending AcceptEx posted by NtlAcceptor. Default 64. "legacy" restores MaxConnection/20.
+AcceptPool = ${DBO_ACCEPT_POOL:-64}
 
 [TABLE]
 ; 0 = XML, 1 = Binary(rdf), 2 = Secured Binary(edf)
