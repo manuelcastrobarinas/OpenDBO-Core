@@ -26,12 +26,206 @@
 
 #include "NtlAcceptingSessionList.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
 
 //---------------------------------------------------------------------------------------
 // 
 //---------------------------------------------------------------------------------------
 const unsigned int ACCEPT_RESERVE_CHECK_TIME = 5000;
 //---------------------------------------------------------------------------------------
+
+// Original NTL (2005) posted MaxConnection/20 AcceptEx operations. Auth/Char with
+// MaxConnection 100 therefore kept only 5 pending accepts. Default 64 covers login
+// bursts; DBO_ACCEPT_POOL or [CONFIG] AcceptPool override it. "legacy" restores /20.
+static const int kDefaultAcceptPool = 64;
+
+static int LegacyAcceptPool(int nPostAcceptCount)
+{
+	int nPool = nPostAcceptCount / 20;
+	if (nPool <= 0)
+		nPool = 1;
+	return nPool;
+}
+
+static void TrimAcceptPoolToken(char * psz)
+{
+	if (NULL == psz)
+		return;
+
+	char * pStart = psz;
+	while (*pStart && isspace((unsigned char)*pStart))
+		++pStart;
+	if (pStart != psz)
+		memmove(psz, pStart, strlen(pStart) + 1);
+
+	size_t nLen = strlen(psz);
+	while (nLen > 0 && isspace((unsigned char)psz[nLen - 1]))
+	{
+		psz[nLen - 1] = '\0';
+		--nLen;
+	}
+
+	if (nLen >= 2 && ((psz[0] == '"' && psz[nLen - 1] == '"') || (psz[0] == '\'' && psz[nLen - 1] == '\'')))
+	{
+		psz[nLen - 1] = '\0';
+		memmove(psz, psz + 1, nLen - 1);
+	}
+}
+
+static bool ParseAcceptPoolToken(const char * pszValue, int nPostAcceptCount, int * pnPool)
+{
+	if (NULL == pszValue || NULL == pnPool)
+		return false;
+
+	char szToken[64];
+	memset(szToken, 0, sizeof(szToken));
+	strncpy(szToken, pszValue, sizeof(szToken) - 1);
+	TrimAcceptPoolToken(szToken);
+	char * pComment = strchr(szToken, ';');
+	if (NULL == pComment)
+		pComment = strchr(szToken, '#');
+	if (pComment)
+	{
+		*pComment = '\0';
+		TrimAcceptPoolToken(szToken);
+	}
+	if ('\0' == szToken[0])
+		return false;
+
+	if (0 == _stricmp(szToken, "legacy") || 0 == strcmp(szToken, "/20"))
+	{
+		*pnPool = LegacyAcceptPool(nPostAcceptCount);
+		return true;
+	}
+
+	char * pEnd = NULL;
+	long nValue = strtol(szToken, &pEnd, 10);
+	if (pEnd == szToken)
+		return false;
+
+	*pnPool = (int)nValue;
+	return true;
+}
+
+static bool ReadAcceptPoolFromIniFile(const char * lpszPath, int nPostAcceptCount, int * pnPool)
+{
+	FILE * fp = fopen(lpszPath, "r");
+	if (NULL == fp)
+		return false;
+
+	bool bInConfig = false;
+	bool bFound = false;
+	char szLine[512];
+	while (fgets(szLine, sizeof(szLine), fp))
+	{
+		char * pLine = szLine;
+		while (*pLine && isspace((unsigned char)*pLine))
+			++pLine;
+		if ('\0' == *pLine || ';' == *pLine || '#' == *pLine)
+			continue;
+
+		if ('[' == *pLine)
+		{
+			bInConfig = (0 == _strnicmp(pLine, "[CONFIG]", 8));
+			continue;
+		}
+
+		if (!bInConfig)
+			continue;
+
+		if (0 != _strnicmp(pLine, "AcceptPool", 10))
+			continue;
+		char cNext = pLine[10];
+		if (cNext && '=' != cNext && !isspace((unsigned char)cNext))
+			continue;
+
+		char * pEq = strchr(pLine, '=');
+		if (NULL == pEq)
+			continue;
+
+		bFound = ParseAcceptPoolToken(pEq + 1, nPostAcceptCount, pnPool);
+		break;
+	}
+
+	fclose(fp);
+	return bFound;
+}
+
+static bool ReadAcceptPoolFromIni(int nPostAcceptCount, int * pnPool)
+{
+	static const char * const kIniPaths[] = {
+		".\\config\\AuthServer.ini",
+		".\\config\\CharServer.ini",
+		".\\config\\ChatServer.ini",
+		".\\config\\GameServer.ini",
+		"./config/AuthServer.ini",
+		"./config/CharServer.ini",
+		"./config/ChatServer.ini",
+		"./config/GameServer.ini",
+		".\\config\\GameServer1.ini",
+		".\\config\\GameServer9.ini",
+		"./config/GameServer1.ini",
+		"./config/GameServer9.ini",
+		"AuthServer.ini",
+		"CharServer.ini",
+		"ChatServer.ini",
+		"GameServer.ini"
+	};
+
+	bool bFound = false;
+	int nAgreed = 0;
+	for (int i = 0; i < (int)(sizeof(kIniPaths) / sizeof(kIniPaths[0])); ++i)
+	{
+		int nIniPool = 0;
+		if (!ReadAcceptPoolFromIniFile(kIniPaths[i], nPostAcceptCount, &nIniPool))
+			continue;
+		if (!bFound)
+		{
+			nAgreed = nIniPool;
+			bFound = true;
+			continue;
+		}
+		if (nIniPool != nAgreed)
+			return false;
+	}
+
+	if (!bFound)
+		return false;
+
+	*pnPool = nAgreed;
+	return true;
+}
+
+static int ResolveAcceptPool(int nMaxAcceptCount, int nPostAcceptCount)
+{
+	int nPool = kDefaultAcceptPool;
+	const char * pszEnv = getenv("DBO_ACCEPT_POOL");
+	if (pszEnv && pszEnv[0])
+	{
+		if (!ParseAcceptPoolToken(pszEnv, nPostAcceptCount, &nPool))
+			nPool = kDefaultAcceptPool;
+	}
+	else
+	{
+		int nIniPool = 0;
+		if (ReadAcceptPoolFromIni(nPostAcceptCount, &nIniPool))
+			nPool = nIniPool;
+	}
+
+	if (nPool <= 0)
+		nPool = LegacyAcceptPool(nPostAcceptCount);
+
+	if (nMaxAcceptCount > 0 && nPool > nMaxAcceptCount)
+		nPool = nMaxAcceptCount;
+	if (nPool <= 0)
+		nPool = 1;
+	return nPool;
+}
+
 
 
 //---------------------------------------------------------------------------------------
@@ -182,13 +376,13 @@ int CNtlAcceptor::Create(const char * lpszAddr, unsigned short nBasePort, unsign
 
 	m_nMaxAcceptCount = nMaxAcceptCount;
 
-	m_nPostAcceptCount = nPostAcceptCount / 20;
-	if (m_nPostAcceptCount <= 0)
-		m_nPostAcceptCount = 1;
+	m_nPostAcceptCount = ResolveAcceptPool(nMaxAcceptCount, nPostAcceptCount);
 
 	m_nMinAcceptCount = m_nPostAcceptCount;
 
 	m_nCreateAcceptCount = m_nPostAcceptCount;
+
+	NTL_PRINT(PRINT_SYSTEM, "AcceptPool=%d MaxAccept=%d (DBO_ACCEPT_POOL / [CONFIG] AcceptPool, default %d, legacy=/20)", m_nPostAcceptCount, m_nMaxAcceptCount, kDefaultAcceptPool);
 
 	m_listenAddr.SetSockAddr( lpszAddr, htons(nSelectedPort) );
 

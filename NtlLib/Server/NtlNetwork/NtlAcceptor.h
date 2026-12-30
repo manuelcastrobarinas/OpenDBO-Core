@@ -136,7 +136,7 @@ public:
 
 	int						m_nMinAcceptCount; // 이 개수 보다 CurAcceptCount가 적으면 PostAcceptCount만큼 Accept시킨다
 
-	int						m_nPostAcceptCount; // Accept를 Reserve하는 개수
+	int						m_nPostAcceptCount; // Accept를 Reserve하는 개수. Default 64; DBO_ACCEPT_POOL or [CONFIG] AcceptPool. "legacy" = MaxConnection/20.
 
 	int						m_nCreateAcceptCount; // 최초 생성시 Accept를 Reserve하는 개수
 
