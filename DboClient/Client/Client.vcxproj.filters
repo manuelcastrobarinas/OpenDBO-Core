@@ -983,6 +983,9 @@
     <ClCompile Include="Main\CharWheelSession.cpp">
       <Filter>Main</Filter>
     </ClCompile>
+    <ClCompile Include="Main\DboLocalization.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
     <ClCompile Include="Main\DboGlobal.cpp">
       <Filter>Main</Filter>
     </ClCompile>
@@ -1236,6 +1239,9 @@
       <Filter>Gui\Component\Game</Filter>
     </ClCompile>
     <ClCompile Include="Gui\SmithyGui.cpp">
+      <Filter>Gui\Component\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Gui\MaterialDisassembleGui.cpp">
       <Filter>Gui\Component\Game</Filter>
     </ClCompile>
     <ClCompile Include="Gui\DwcFieldListGui.cpp">
@@ -2276,6 +2282,9 @@
       <Filter>Gui\Component\Game</Filter>
     </ClInclude>
     <ClInclude Include="Gui\SmithyGui.h">
+      <Filter>Gui\Component\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Gui\MaterialDisassembleGui.h">
       <Filter>Gui\Component\Game</Filter>
     </ClInclude>
     <ClInclude Include="Gui\DwcFieldListGui.h">

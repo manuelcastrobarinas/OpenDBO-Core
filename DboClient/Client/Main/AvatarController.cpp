@@ -60,6 +60,7 @@
 #include "IconMoveManager.h"
 #include "CursorManager.h"
 #include "AlarmManager.h"
+#include "DisplayStringManager.h"
 #include "DialogManager.h"
 
 #include "NtlPLObject.h"		//Test 占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙(by HoDong)
@@ -353,7 +354,7 @@ void CAvatarController::HandleEvents(RWS::CMsg &pMsg)
     }
 	else if(pMsg.Id == g_EventSCS )
 	{
-		GetAlarmManager()->AlarmMessage( L"It is an auto care system !!" ,CAlarmManager::ALARM_ACTION_NOTIFY);	
+		GetAlarmManager()->AlarmMessage( const_cast<WCHAR*>( GetDisplayStringManager()->GetString( "DST_AVATAR_AUTO_CARE" ) ) ,CAlarmManager::ALARM_ACTION_NOTIFY);	
 	}
 }
 
