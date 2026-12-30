@@ -29,6 +29,18 @@
 
 #include "Utils.h"
 
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <string>
+#include <vector>
+
+#ifdef _WIN32
+#include <winsock2.h>
+#else
+#include <arpa/inet.h>
+#endif
+
 
 //---------------------------------------------------------------------------------------
 //
@@ -196,7 +208,8 @@ int	CNtlNetwork::Create(CNtlSessionFactory * pFactory, const char *pszEncryption
 
 	m_pSessionFactoryRef = pFactory;
 	m_bDirectProcess = bDirectProcess;
-	 
+
+	LoadBlockedIpExemptList();
 
 	return NTL_SUCCESS;
 }
@@ -263,6 +276,9 @@ void CNtlNetwork::Init()
 	m_pAcceptorList = NULL;
 
 	m_pConnectorList = NULL;
+
+	m_bExemptBlockedIpLoaded = false;
+	m_exemptBlockedIp.clear();
 }
 
 
@@ -577,8 +593,121 @@ CNtlConnector * CNtlNetwork::GetConnector(SESSIONTYPE sessionType, const char * 
 //		Purpose	:
 //		Return	:
 //-----------------------------------------------------------------------------------
+namespace
+{
+	bool ParseIpv4Host(const char* psz, unsigned int& rnHost)
+	{
+		unsigned int a = 0, b = 0, c = 0, d = 0;
+		char extra = 0;
+		if (!psz || sscanf(psz, "%u.%u.%u.%u%c", &a, &b, &c, &d, &extra) != 4)
+			return false;
+		if (a > 255 || b > 255 || c > 255 || d > 255)
+			return false;
+		rnHost = (a << 24) | (b << 16) | (c << 8) | d;
+		return true;
+	}
+
+	struct ExemptCidr
+	{
+		unsigned int nNetworkHost;
+		unsigned int nMaskHost;
+	};
+
+	bool ParseExemptToken(const std::string& token, ExemptCidr& rCidr)
+	{
+		if (token.empty())
+			return false;
+
+		std::string ip = token;
+		unsigned int prefix = 32;
+		const size_t slash = token.find('/');
+		if (slash != std::string::npos)
+		{
+			ip = token.substr(0, slash);
+			prefix = (unsigned int)atoi(token.substr(slash + 1).c_str());
+			if (prefix > 32)
+				return false;
+		}
+
+		unsigned int host = 0;
+		if (!ParseIpv4Host(ip.c_str(), host))
+			return false;
+
+		rCidr.nMaskHost = (prefix == 0) ? 0 : (0xFFFFFFFFu << (32 - prefix));
+		rCidr.nNetworkHost = host & rCidr.nMaskHost;
+		return true;
+	}
+}
+
+void CNtlNetwork::LoadBlockedIpExemptList()
+{
+	m_exemptBlockedIp.clear();
+
+	const char* pszEnv = getenv("DBO_BLOCK_IP_EXEMPT");
+	std::string spec;
+	if (pszEnv && pszEnv[0])
+		spec = pszEnv;
+	else
+		spec = "127.0.0.0/8,172.16.0.0/12";
+
+	if (spec == "none" || spec == "off" || spec == "-")
+	{
+		m_bExemptBlockedIpLoaded = true;
+		NTL_PRINT(PRINT_SYSTEM, "Blocked-IP exemption disabled (DBO_BLOCK_IP_EXEMPT=%s)", spec.c_str());
+		return;
+	}
+
+	std::string cur;
+	for (size_t i = 0; i <= spec.size(); ++i)
+	{
+		const char ch = (i < spec.size()) ? spec[i] : ',';
+		if (ch == ',' || ch == ';' || ch == ' ' || ch == '\t')
+		{
+			ExemptCidr parsed;
+			if (ParseExemptToken(cur, parsed))
+			{
+				sExemptCidr cidr;
+				cidr.nNetworkHost = parsed.nNetworkHost;
+				cidr.nMaskHost = parsed.nMaskHost;
+				m_exemptBlockedIp.push_back(cidr);
+			}
+			cur.clear();
+		}
+		else
+		{
+			cur.push_back(ch);
+		}
+	}
+
+	m_bExemptBlockedIpLoaded = true;
+	NTL_PRINT(PRINT_SYSTEM, "Blocked-IP exemption list loaded (%u entries) from %s",
+		(unsigned int)m_exemptBlockedIp.size(),
+		(pszEnv && pszEnv[0]) ? "DBO_BLOCK_IP_EXEMPT" : "default 127.0.0.0/8,172.16.0.0/12");
+}
+
+bool CNtlNetwork::IsExemptBlockedIp(unsigned int nIp)
+{
+	if (!m_bExemptBlockedIpLoaded)
+		LoadBlockedIpExemptList();
+
+	const unsigned int host = ntohl(nIp);
+	for (size_t i = 0; i < m_exemptBlockedIp.size(); ++i)
+	{
+		if ((host & m_exemptBlockedIp[i].nMaskHost) == m_exemptBlockedIp[i].nNetworkHost)
+			return true;
+	}
+	return false;
+}
+
 bool CNtlNetwork::RegisterBlockedIp(unsigned int nBlockedIp, DWORD dwAdditionTime/* = 0*/)
 {
+	if (IsExemptBlockedIp(nBlockedIp))
+	{
+		NTL_PRINT(PRINT_SYSTEM, "Skip blocking exempt IP %u.%u.%u.%u",
+			nBlockedIp & 0xFF, (nBlockedIp >> 8) & 0xFF, (nBlockedIp >> 16) & 0xFF, (nBlockedIp >> 24) & 0xFF);
+		return false;
+	}
+
 	CNtlAutoMutex mutex(&m_blockedIpMutex);
 	mutex.Lock();
 
@@ -612,6 +741,9 @@ void CNtlNetwork::UnregisterBlockedIp(unsigned int nBlockedIp)
 //-----------------------------------------------------------------------------------
 bool CNtlNetwork::IsBlockedIp(unsigned int nBlockedIp)
 {
+	if (IsExemptBlockedIp(nBlockedIp))
+		return false;
+
 	CNtlAutoMutex mutex(&m_blockedIpMutex);
 	mutex.Lock();
 
