@@ -1331,8 +1331,20 @@ enum eRESULTCODE
 	GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE,		// rueda: principal is not in this channel
 	GAME_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already in game
 	GAME_CHAR_WHEEL_NOT_SECONDARY,			// rueda: enter secondary used by a principal session
-	// 1468-1479 reservados por rueda/aliados-a (sin commit a 2026-12-30 17:18). No reutilizar.
-	GAME_CHAR_WHEEL_NO_OTHER_CHAR = 1480,	// rueda: token o enter sin otro personaje de la cuenta
+	// 1468-1479: mismos nombres y valores que rueda/aliados-a, para no desplazar codigos al fusionar.
+	GAME_CHAR_WHEEL_DEFAULT_NOT_NEEDED,		// 1468 reservado aliados-a; no usar aqui
+	GAME_CHAR_WHEEL_DEFAULT_BAD_TEMPLATE,	// 1469
+	GAME_CHAR_WHEEL_DEFAULT_BAD_SLOT,		// 1470
+	GAME_CHAR_WHEEL_DEFAULT_SLOT_BUSY,		// 1471
+	GAME_CHAR_WHEEL_DEFAULT_LIMIT,			// 1472
+	GAME_CHAR_WHEEL_DEFAULT_SPAWN_FAIL,		// 1473
+	GAME_CHAR_WHEEL_DEFAULT_NOT_SPAWNED,	// 1474
+	GAME_CHAR_WHEEL_DEFAULT_PRINCIPAL_DEAD,	// 1475
+	GAME_CHAR_WHEEL_DEFAULT_WRONG_WORLD,	// 1476
+	GAME_CHAR_WHEEL_ONE_CHAR_NO_TARGET,		// 1477
+	GAME_CHAR_WHEEL_ONE_CHAR_BAD_INVOKE,	// 1478
+	GAME_CHAR_WHEEL_DEFAULT_PARTY_FULL,		// 1479
+	GAME_CHAR_WHEEL_NO_OTHER_CHAR,			// 1480 rueda: token o enter sin otro personaje de la cuenta
 	GAME_CHAR_WHEEL_CHAR_NOT_OWNED,			// 1481 rueda: charId que no pertenece a esa cuenta
 
 	GAME_RESULT_LAST, // must be last result
