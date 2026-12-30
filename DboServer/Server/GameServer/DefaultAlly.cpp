@@ -134,9 +134,9 @@ bool CDefaultAlly::CreateDataAndSpawnAlly(CPlayer* pOwner, BYTE bySlot, BYTE byT
 	m_templateId = (byTemplate == NTL_CHAR_WHEEL_DEFAULT_HEALER) ? NTL_CHAR_WHEEL_DEFAULT_HEALER_ID : NTL_CHAR_WHEEL_DEFAULT_TANK_ID;
 	m_pcTblidx = pcTblidx;
 	if (byTemplate == NTL_CHAR_WHEEL_DEFAULT_HEALER)
-		NTL_SAFE_WCSCPY(m_awchName, NTL_W("Curandero"));
+		wcscpy_s(m_awchName, NTL_MAX_SIZE_CHAR_NAME + 1, NTL_W("Curandero"));
 	else
-		NTL_SAFE_WCSCPY(m_awchName, NTL_W("Tanque"));
+		wcscpy_s(m_awchName, NTL_MAX_SIZE_CHAR_NAME + 1, NTL_W("Tanque"));
 
 	FillProxyFromPc(pPc, pOwner->GetLevel());
 
