@@ -7,6 +7,7 @@
 #include "NtlPacketGU.h"
 #include "ObjectManager.h"
 #include "NtlResultCode.h"
+#include "FormulaTable.h"
 
 
 CDefaultAlly::CDefaultAlly()
@@ -40,16 +41,29 @@ void CDefaultAlly::FillProxyFromPc(sPC_TBLDAT* pPc, BYTE byLevel)
 	m_npcProxy.bValidity_Able = true;
 	m_npcProxy.byLevel = byLevel;
 	m_npcProxy.fScale = pPc->fScale;
-	m_npcProxy.dwBasic_LP = pPc->dwBasic_LP;
-	m_npcProxy.wBasic_EP = pPc->wBasic_EP;
+	// Table_PC_Data trae Basic_LP/EP a 0; el PC real suma la formula de Con/Eng.
+	// El bot usa dwBasic_LP tal cual, asi que aqui se deja el maximo ya calculado.
+	float fLv = (float)byLevel;
+	WORD wCon = (WORD)(pPc->wBasicCon + pPc->fLevel_Up_Con * fLv);
+	WORD wEng = (WORD)(pPc->wBasicEng + pPc->fLevel_Up_Eng * fLv);
+	int nLp = pPc->dwBasic_LP;
+	nLp += (int)(CFormulaTable::m_afRate[200 + pPc->byClass + 1][1] + wCon * CFormulaTable::m_afRate[200 + pPc->byClass + 1][2]);
+	if (nLp < 1)
+		nLp = 1;
+	WORD wEp = pPc->wBasic_EP;
+	wEp = (WORD)(wEp + (WORD)(CFormulaTable::m_afRate[1300 + pPc->byClass + 1][1] + wEng * CFormulaTable::m_afRate[1300 + pPc->byClass + 1][2]));
+	m_npcProxy.dwBasic_LP = nLp;
+	m_npcProxy.wBasic_EP = wEp;
 	m_npcProxy.wBasic_Physical_Defence = pPc->wBasic_Physical_Defence;
 	m_npcProxy.wBasic_Energy_Defence = pPc->wBasic_Energy_Defence;
+	m_npcProxy.wBasic_Physical_Offence = pPc->wBasic_Physical_Offence;
+	m_npcProxy.wBasic_Energy_Offence = pPc->wBasic_Energy_Offence;
 	m_npcProxy.wBasicStr = pPc->wBasicStr;
-	m_npcProxy.wBasicCon = pPc->wBasicCon;
+	m_npcProxy.wBasicCon = wCon;
 	m_npcProxy.wBasicFoc = pPc->wBasicFoc;
 	m_npcProxy.wBasicDex = pPc->wBasicDex;
 	m_npcProxy.wBasicSol = pPc->wBasicSol;
-	m_npcProxy.wBasicEng = pPc->wBasicEng;
+	m_npcProxy.wBasicEng = wEng;
 	m_npcProxy.wAttack_Speed_Rate = pPc->wAttack_Speed_Rate;
 	m_npcProxy.byAttack_Type = pPc->byAttack_Type;
 	m_npcProxy.fAttack_Range = pPc->fAttack_Range;
