@@ -192,6 +192,18 @@ void CObjectManager::SetTickSleeping(HOBJECT hHandle, bool bSleeping)
 		m_vecTickSleep[idx] = bSleeping ? 1 : 0;
 }
 
+size_t CObjectManager::CountTickSleeping() const
+{
+	size_t n = 0;
+	for (auto it = m_map_CharByUID.begin(); it != m_map_CharByUID.end(); ++it)
+	{
+		const UINT32 idx = it->first - MAX_GAME_OBJECT;
+		if (idx < m_vecTickSleep.size() && m_vecTickSleep[idx])
+			++n;
+	}
+	return n;
+}
+
 void CObjectManager::TickProcess(DWORD dwTickDiff, float fMultiple)
 {
 	const DWORD dwMask = s_dwTickSleepMask;

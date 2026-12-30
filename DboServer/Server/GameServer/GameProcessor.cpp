@@ -20,6 +20,8 @@
 #include "HoneyBeeEvent.h"
 #include "CharWheelGame.h"
 #include "FairyEvent.h"
+#include "TickStats.h"
+#include "ObjectManager.h"
 
 
 
@@ -75,6 +77,11 @@ void CGameProcessor::Run(DWORD dwTickCount)
 	{
 	//	ERR_LOG(LOG_FIRST, "m_dwTickCount %u - m_dwLastTimeGameMainUpdated %u >= m_dwTickTime %u\n", m_dwTickCount, m_dwLastTimeGameMainUpdated, m_dwTickTime);
 		LARGE_INTEGER m_freq, rStart, rEvent, rWorld, rObject, rEnd, rSpawn, rItem, rShenron, rTrade, rDungeon, rScript, rRankBattle, rDynamicEvent, rDbHunt, rParty;
+		rDungeon.QuadPart = 0;
+		rScript.QuadPart = 0;
+		rRankBattle.QuadPart = 0;
+		rDynamicEvent.QuadPart = 0;
+		rDbHunt.QuadPart = 0;
 
 		float fMultiple = (float)m_dwTickDiff / (float)m_dwTickTime;
 		DWORD dwTickDiff = m_dwTickCount - m_dwLastTimeGameMainUpdated;
@@ -135,6 +142,12 @@ void CGameProcessor::Run(DWORD dwTickCount)
 
 		QueryPerformanceCounter(&rEnd);
 
+		if (rDungeon.QuadPart == 0) rDungeon = rSpawn;
+		if (rScript.QuadPart == 0) rScript = rDungeon;
+		if (rRankBattle.QuadPart == 0) rRankBattle = rScript;
+		if (rDynamicEvent.QuadPart == 0) rDynamicEvent = rRankBattle;
+		if (rDbHunt.QuadPart == 0) rDbHunt = rDynamicEvent;
+
 		m_dwLogTick += dwTickDiff;
 
 	//	if (m_dwLogTick >= 1000) //log every 10 seconds
@@ -161,6 +174,32 @@ void CGameProcessor::Run(DWORD dwTickCount)
 			}
 
 			m_dwLogTick = 0;
+		}
+
+		if (CTickStats::IsEnabled())
+		{
+			const float fFreq = (float)m_freq.QuadPart;
+			CTickStats::AddTick(
+				((float)(rEvent.QuadPart - rStart.QuadPart)) * 1000.f / fFreq,
+				((float)(rItem.QuadPart - rEvent.QuadPart)) * 1000.f / fFreq,
+				((float)(rShenron.QuadPart - rItem.QuadPart)) * 1000.f / fFreq,
+				((float)(rTrade.QuadPart - rShenron.QuadPart)) * 1000.f / fFreq,
+				((float)(rWorld.QuadPart - rTrade.QuadPart)) * 1000.f / fFreq,
+				((float)(rObject.QuadPart - rWorld.QuadPart)) * 1000.f / fFreq,
+				((float)(rSpawn.QuadPart - rObject.QuadPart)) * 1000.f / fFreq,
+				((float)(rDungeon.QuadPart - rSpawn.QuadPart)) * 1000.f / fFreq,
+				((float)(rScript.QuadPart - rDungeon.QuadPart)) * 1000.f / fFreq,
+				((float)(rRankBattle.QuadPart - rScript.QuadPart)) * 1000.f / fFreq,
+				((float)(rDynamicEvent.QuadPart - rRankBattle.QuadPart)) * 1000.f / fFreq,
+				((float)(rDbHunt.QuadPart - rDynamicEvent.QuadPart)) * 1000.f / fFreq,
+				((float)(rParty.QuadPart - rDbHunt.QuadPart)) * 1000.f / fFreq,
+				((float)(rEnd.QuadPart - rStart.QuadPart)) * 1000.f / fFreq,
+				(unsigned int)g_pObjectManager->GetCharCount(),
+				(unsigned int)g_pObjectManager->CountTickSleeping(),
+				(unsigned int)g_pObjectManager->GetPlayerCount(),
+				m_pPacketEvent->GetAndResetQueueMax(),
+				m_pPacketEvent->GetAndResetSlow());
+			CTickStats::MaybeFlush(m_dwTickCount);
 		}
 		
 	}

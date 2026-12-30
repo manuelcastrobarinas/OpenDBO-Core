@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "TickStats.h"
 #include "GameServer.h"
 #include "NtlRandom.h"
 
@@ -541,6 +542,12 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		CObjectManager::SetTickSleepSlices(nTickSleepSlices);
 		if (CObjectManager::IsTickSlicingEnabled())
 			NTL_PRINT(PRINT_APP, "Idle mob tick slicing on: TickSleepSlices %d", nTickSleepSlices);
+
+		int nTickStats = 0;
+		file.Read("FEATURES", "TickStats", nTickStats);
+		CTickStats::SetEnabled(nTickStats);
+		if (CTickStats::IsEnabled())
+			NTL_PRINT(PRINT_APP, "TickStats on: una linea cada 10 s en el log de archivo");
 	}
 
 	return NTL_SUCCESS;
