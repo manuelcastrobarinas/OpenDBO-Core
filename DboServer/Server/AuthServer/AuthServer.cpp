@@ -10,6 +10,7 @@
 #include <cstdlib>
 
 Database* db_acc;
+Database* db_char;
 Database* db_log;
 
 
@@ -394,6 +395,8 @@ void CAuthServer::Run()
 		if (m_dwTickCount - m_dwQueryTaskRun >= 3) //execute every ~3ms
 		{
 			GetAccDB.QueryTaskRun();
+			if (db_char)
+				GetCharDB.QueryTaskRun();
 
 			m_dwQueryTaskRun = m_dwTickCount;
 		}
@@ -501,6 +504,17 @@ int main(int argc, _TCHAR* argv[])
 	if (!accDbError.empty())
 	{
 		NTL_PRINT(PRINT_APP, "sql : account database initialization failed. Error: %s", accDbError.c_str());
+		Sleep(5000);
+		return 0;
+	}
+
+	// CONNECT TO CHARACTER DATABASE (lista de personajes de la cuenta; HC-27)
+	db_char = Database::CreateDatabaseInterface(1);
+	std::string charDbError = GetCharDB.Initialize(app.GetCharDatabaseHost(), app.GetCharDatabasePort(), app.GetCharDatabaseUser(),
+		app.GetCharDatabasePassword(), app.GetCharDatabaseName(), 5);
+	if (!charDbError.empty())
+	{
+		NTL_PRINT(PRINT_APP, "sql : character database initialization failed. Error: %s", charDbError.c_str());
 		Sleep(5000);
 		return 0;
 	}

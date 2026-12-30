@@ -46,6 +46,8 @@ enum eRESULTCODE
 	AUTH_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already issued or online
 	AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE,		// rueda: principal session is not alive
 	AUTH_CHAR_WHEEL_CHARID_INVALID,			// rueda: secondary charId is 0, equal to principal, or not bound
+	AUTH_CHAR_WHEEL_NO_OTHER_CHAR,			// 122 rueda: account has fewer than 2 characters
+	AUTH_CHAR_WHEEL_CHAR_NOT_OWNED,			// 123 rueda: secondaryCharId is not on this account
 
 	AUTH_RESULT_LAST,			// always last
 	//-----------------------------------------------------------------
@@ -96,6 +98,8 @@ enum eRESULTCODE
 
 	CHARACTER_CHAR_WHEEL_TOKEN_INVALID,			// rueda: secondary login rejected
 	CHARACTER_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: account already has 3 sessions
+	CHARACTER_CHAR_WHEEL_NO_OTHER_CHAR,			// 238 rueda: account has fewer than 2 characters
+	CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED,		// 239 rueda: charId is not on this account
 
 	CHAR_RESULT_LAST,							// always last
 
@@ -1327,6 +1331,9 @@ enum eRESULTCODE
 	GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE,		// rueda: principal is not in this channel
 	GAME_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already in game
 	GAME_CHAR_WHEEL_NOT_SECONDARY,			// rueda: enter secondary used by a principal session
+	// 1468-1479 reservados por rueda/aliados-a (sin commit a 2026-12-30 17:18). No reutilizar.
+	GAME_CHAR_WHEEL_NO_OTHER_CHAR = 1480,	// rueda: token o enter sin otro personaje de la cuenta
+	GAME_CHAR_WHEEL_CHAR_NOT_OWNED,			// 1481 rueda: charId que no pertenece a esa cuenta
 
 	GAME_RESULT_LAST, // must be last result
 

@@ -337,7 +337,12 @@ void CMasterServerSession::RecvCharWheelTokenRes(CNtlPacket * pPacket)
 	if (player == NULL || player->IsCharWheelSecondary())
 		return;
 
-	g_pCharWheelGame->SendTokenRes(player, req->wResultCode, req->secondaryCharId, req->abyWheelToken);
+	WORD wCode = req->wResultCode;
+	if (wCode == AUTH_CHAR_WHEEL_NO_OTHER_CHAR)
+		wCode = GAME_CHAR_WHEEL_NO_OTHER_CHAR;
+	else if (wCode == AUTH_CHAR_WHEEL_CHAR_NOT_OWNED)
+		wCode = GAME_CHAR_WHEEL_CHAR_NOT_OWNED;
+	g_pCharWheelGame->SendTokenRes(player, wCode, req->secondaryCharId, req->abyWheelToken);
 }
 
 void CMasterServerSession::RecvCharWheelValidateRes(CNtlPacket * pPacket)
@@ -354,6 +359,10 @@ void CMasterServerSession::RecvCharWheelValidateRes(CNtlPacket * pPacket)
 			wGameCode = GAME_CHAR_WHEEL_SECONDARY_LIMIT;
 		else if (req->wResultCode == AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE || req->wResultCode == GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE)
 			wGameCode = GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+		else if (req->wResultCode == AUTH_CHAR_WHEEL_NO_OTHER_CHAR)
+			wGameCode = GAME_CHAR_WHEEL_NO_OTHER_CHAR;
+		else if (req->wResultCode == AUTH_CHAR_WHEEL_CHAR_NOT_OWNED)
+			wGameCode = GAME_CHAR_WHEEL_CHAR_NOT_OWNED;
 		else if (req->wResultCode >= GAME_SUCCESS)
 			wGameCode = req->wResultCode;
 
