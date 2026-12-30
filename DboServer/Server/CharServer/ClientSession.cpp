@@ -45,11 +45,26 @@ void CClientSession::OnClose()
 		}
 #endif
 
-		CNtlPacket packet(sizeof(sCM_LOGOUT_REQ));
-		sCM_LOGOUT_REQ * res = (sCM_LOGOUT_REQ *)packet.GetPacketData();
-		res->wOpCode = CM_LOGOUT_REQ;
-		res->accountId = m_pPlayer->GetAccountID();
-		app->SendTo(app->m_pMasterServerSession, &packet);
+		if (m_pPlayer->IsSecondary())
+		{
+			CNtlPacket packet(sizeof(sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY));
+			sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY * res = (sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY *)packet.GetPacketData();
+			res->wOpCode = CM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY;
+			res->accountId = m_pPlayer->GetAccountID();
+			res->secondaryCharId = m_pPlayer->GetSecondaryCharId();
+			packet.SetPacketLen(sizeof(sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY));
+			app->SendTo(app->m_pMasterServerSession, &packet);
+		}
+		else
+		{
+			CNtlPacket packet(sizeof(sCM_LOGOUT_REQ));
+			sCM_LOGOUT_REQ * res = (sCM_LOGOUT_REQ *)packet.GetPacketData();
+			res->wOpCode = CM_LOGOUT_REQ;
+			res->accountId = m_pPlayer->GetAccountID();
+			app->SendTo(app->m_pMasterServerSession, &packet);
+
+			g_PlrMgr->OnPrincipalLeftChar(m_pPlayer);
+		}
 
 		m_pPlayer->SetSession(NULL);
 		m_pPlayer->SetSessionHandle(INVALID_HSESSION);

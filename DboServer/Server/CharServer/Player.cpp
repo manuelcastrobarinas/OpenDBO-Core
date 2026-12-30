@@ -19,6 +19,11 @@ CPlayer::CPlayer(ACCOUNTID accountId, CClientSession * pSession)
 	m_serverFarmID = 0;
 	m_serverChannelID = 0;
 	m_characterSelectId = 0;
+	m_bIsSecondary = false;
+	m_secondaryCharId = 0;
+	m_principalCharId = 0;
+	m_bFrozen = false;
+	m_bMovingToGame = false;
 	SetGM(false);
 
 	m_byPremiumSlotCount = 0;
@@ -55,7 +60,7 @@ void CPlayer::LoadFromDBProc(QueryResultVector & results, ACCOUNTID accountID)
 
 	if (results.size() > 0)
 	{
-		if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
+		if (g_PlrMgr->IsRegistered(this) == false || GetSession() == NULL)
 		{
 			return;
 		}
@@ -162,7 +167,7 @@ void CPlayer::LoadFromDBProc(QueryResultVector & results, ACCOUNTID accountID)
 
 void CPlayer::LoadFromDBProcSecond(QueryResultVector & results, ACCOUNTID accountID)
 {
-	if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
+	if (g_PlrMgr->IsRegistered(this) == false || GetSession() == NULL)
 	{
 		return;
 	}
@@ -263,7 +268,7 @@ void CPlayer::LoadFromDBProcSecond(QueryResultVector & results, ACCOUNTID accoun
 
 void CPlayer::LoadFromDBProcEnd(QueryResultVector & results, ACCOUNTID accountID)
 {
-	if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
+	if (g_PlrMgr->IsRegistered(this) == false || GetSession() == NULL)
 	{
 		return;
 	}
