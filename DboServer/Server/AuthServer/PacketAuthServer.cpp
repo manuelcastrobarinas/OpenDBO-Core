@@ -178,27 +178,35 @@ void CClientSession::RecvLoginChallengeReq(CNtlPacket * pPacket, CAuthServer * a
 		bool bFound = false;
 
 		smart_ptr<QueryResult> result = GetAccDB.Query(s_szAccountQuery, GetAccDB.EscapeString(username).c_str());
-		if (result)
+		if (GetAccDB.LastQueryFailed())
 		{
-			Field* fields = result->Fetch();
-
-			NtlLoginProof::sRECORD deleteRecord;
-			UpgradePassword(fields[0].GetUInt32(), "del_char_pw", fields[6].GetString(), deleteRecord);
-			bFound = UpgradePassword(fields[0].GetUInt32(), "password_hash", fields[1].GetString(), m_challenge.record);
+			// SQL error is not "unknown user" and must not count as a brute-force failure
+			resultcode = AUTH_DB_FAIL;
 		}
-
-		bool bRandom = NtlLoginProof::RandomBytes(m_challenge.abyNonce, sizeof(m_challenge.abyNonce));
-
-		if (!bFound)
+		else
 		{
-			// no such account: answer like any other, no proof fits a random key
-			app->GetUnknownUserSalt(username.c_str(), m_challenge.record.salt);
-			m_challenge.record.iterations = NtlLoginProof::ITERATIONS;
-			bRandom = NtlLoginProof::RandomBytes(m_challenge.record.storedKey, sizeof(m_challenge.record.storedKey)) && bRandom;
-		}
+			if (result)
+			{
+				Field* fields = result->Fetch();
 
-		if (!bRandom)
-			resultcode = AUTH_FAIL;
+				NtlLoginProof::sRECORD deleteRecord;
+				UpgradePassword(fields[0].GetUInt32(), "del_char_pw", fields[6].GetString(), deleteRecord);
+				bFound = UpgradePassword(fields[0].GetUInt32(), "password_hash", fields[1].GetString(), m_challenge.record);
+			}
+
+			bool bRandom = NtlLoginProof::RandomBytes(m_challenge.abyNonce, sizeof(m_challenge.abyNonce));
+
+			if (!bFound)
+			{
+				// no such account: answer like any other, no proof fits a random key
+				app->GetUnknownUserSalt(username.c_str(), m_challenge.record.salt);
+				m_challenge.record.iterations = NtlLoginProof::ITERATIONS;
+				bRandom = NtlLoginProof::RandomBytes(m_challenge.record.storedKey, sizeof(m_challenge.record.storedKey)) && bRandom;
+			}
+
+			if (!bRandom)
+				resultcode = AUTH_FAIL;
+		}
 	}
 
 	if (resultcode != AUTH_SUCCESS)
@@ -255,7 +263,9 @@ void CClientSession::RecvLoginProofReq(CNtlPacket * pPacket, CAuthServer * app)
 
 			// again, for the account status of now
 			smart_ptr<QueryResult> result = GetAccDB.Query(s_szAccountQuery, GetAccDB.EscapeString(username).c_str());
-			if (result)
+			if (GetAccDB.LastQueryFailed())
+				resultcode = AUTH_DB_FAIL;
+			else if (result)
 				resultcode = EnterAccount(result->Fetch(), m_challenge.awchUserId, username.c_str(), pCharServer, app);
 			else
 				resultcode = AUTH_USER_NOT_FOUND;

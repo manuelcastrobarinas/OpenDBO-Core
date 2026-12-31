@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
 //		Auth Server
 //-----------------------------------------------------------------------------------
 
@@ -319,9 +319,17 @@ void CAuthServer::RegisterLoginFailure(const char* strUsername, unsigned int uiI
 
 	if (CountLoginFailure(m_mapLoginFailuresByIp, uiIp, g_dwLoginFailuresPerIp, qwNow))
 	{
-		ERR_LOG(LOG_SYSTEM, "IP %u.%u.%u.%u blocked for %u minutes after %u failed logins",
-			uiIp & 0xFF, (uiIp >> 8) & 0xFF, (uiIp >> 16) & 0xFF, (uiIp >> 24) & 0xFF, g_dwLoginLockMs / 60000, g_dwLoginFailuresPerIp);
-		GetNetwork()->RegisterBlockedIp(uiIp, g_dwLoginLockMs);
+		if (GetNetwork()->IsExemptBlockedIp(uiIp))
+		{
+			ERR_LOG(LOG_SYSTEM, "IP %u.%u.%u.%u reached %u failed logins but is exempt from blocking (DBO_BLOCK_IP_EXEMPT)",
+				uiIp & 0xFF, (uiIp >> 8) & 0xFF, (uiIp >> 16) & 0xFF, (uiIp >> 24) & 0xFF, g_dwLoginFailuresPerIp);
+		}
+		else
+		{
+			ERR_LOG(LOG_SYSTEM, "IP %u.%u.%u.%u blocked for %u minutes after %u failed logins",
+				uiIp & 0xFF, (uiIp >> 8) & 0xFF, (uiIp >> 16) & 0xFF, (uiIp >> 24) & 0xFF, g_dwLoginLockMs / 60000, g_dwLoginFailuresPerIp);
+			GetNetwork()->RegisterBlockedIp(uiIp, g_dwLoginLockMs);
+		}
 	}
 }
 
