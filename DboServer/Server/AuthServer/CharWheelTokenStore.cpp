@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CharWheelTokenStore.h"
 #include "NtlLoginProof.h"
+#include "DatabaseEnv.h"
 
 #include <cstring>
 
@@ -46,6 +47,32 @@ CCharWheelTokenStore::sSLOT* CCharWheelTokenStore::FindFreeSlot(sSESSION& rSessi
 	return NULL;
 }
 
+WORD CCharWheelTokenStore::CheckAccountOwnsSecondary(ACCOUNTID accountId, CHARACTERID principalCharId, CHARACTERID secondaryCharId)
+{
+	if (db_char == NULL)
+		return AUTH_CHAR_WHEEL_CHAR_NOT_OWNED;
+
+	smart_ptr<QueryResult> countRes = GetCharDB.Query("SELECT COUNT(*) FROM characters WHERE account_id=%u", accountId);
+	if (!countRes)
+		return AUTH_CHAR_WHEEL_CHAR_NOT_OWNED;
+
+	Field* pCount = countRes->Fetch();
+	if (pCount == NULL)
+		return AUTH_CHAR_WHEEL_CHAR_NOT_OWNED;
+	if (pCount[0].GetUInt32() < 2)
+		return AUTH_CHAR_WHEEL_NO_OTHER_CHAR;
+
+	smart_ptr<QueryResult> principalRes = GetCharDB.Query("SELECT id FROM characters WHERE id=%u AND account_id=%u LIMIT 1", principalCharId, accountId);
+	if (!principalRes || principalRes->Fetch() == NULL)
+		return AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+
+	smart_ptr<QueryResult> ownRes = GetCharDB.Query("SELECT id FROM characters WHERE id=%u AND account_id=%u LIMIT 1", secondaryCharId, accountId);
+	if (!ownRes || ownRes->Fetch() == NULL)
+		return AUTH_CHAR_WHEEL_CHAR_NOT_OWNED;
+
+	return AUTH_SUCCESS;
+}
+
 void CCharWheelTokenStore::ExpireFrozen(ULONGLONG qwNow)
 {
 	for (auto it = m_map_Sessions.begin(); it != m_map_Sessions.end(); )
@@ -67,6 +94,10 @@ WORD CCharWheelTokenStore::Issue(ACCOUNTID accountId, CHARACTERID principalCharI
 		return AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE;
 	if (secondaryCharId == 0 || secondaryCharId == INVALID_CHARACTERID || secondaryCharId == principalCharId)
 		return AUTH_CHAR_WHEEL_CHARID_INVALID;
+
+	WORD ownCode = CheckAccountOwnsSecondary(accountId, principalCharId, secondaryCharId);
+	if (ownCode != AUTH_SUCCESS)
+		return ownCode;
 
 	std::lock_guard<std::mutex> lock(m_mutex);
 	ExpireFrozen(GetTickCount64());
@@ -139,6 +170,10 @@ WORD CCharWheelTokenStore::ConsumeForLogin(ACCOUNTID accountId, CHARACTERID seco
 	if (pSlot->secondaryCharId == pSession->principalCharId)
 		return AUTH_CHAR_WHEEL_CHARID_INVALID;
 
+	WORD ownCode = CheckAccountOwnsSecondary(accountId, pSession->principalCharId, secondaryCharId);
+	if (ownCode != AUTH_SUCCESS)
+		return ownCode;
+
 	pSlot->bConsumed = true;
 	rPrincipalCharId = pSession->principalCharId;
 	return AUTH_SUCCESS;
@@ -203,6 +238,10 @@ WORD CCharWheelTokenStore::Validate(ACCOUNTID accountId, CHARACTERID principalCh
 		return AUTH_CHAR_WHEEL_CHARID_INVALID;
 	if (!CharWheelTokenEquals(pSlot->abyToken, pToken))
 		return AUTH_CHAR_WHEEL_TOKEN_INVALID;
+
+	WORD ownCode = CheckAccountOwnsSecondary(accountId, principalCharId, secondaryCharId);
+	if (ownCode != AUTH_SUCCESS)
+		return ownCode;
 
 	return AUTH_SUCCESS;
 }

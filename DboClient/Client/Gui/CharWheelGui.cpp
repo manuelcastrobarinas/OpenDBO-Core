@@ -9,11 +9,12 @@
 #include "DboGlobal.h"
 #include "DialogManager.h"
 #include "CharWheelSession.h"
+#include "LobbyManager.h"
 
 namespace
 {
-	const int WND_W = 420;
-	const int WND_H = 280;
+	const int WND_W = 560;
+	const int WND_H = 360;
 	const int TITLE_H = 26;
 	const COLORREF COL_TEXT = RGB(238, 238, 238);
 	const COLORREF COL_GOLD = RGB(255, 208, 74);
@@ -108,30 +109,30 @@ RwBool CCharWheelGui::Create(VOID)
 	Panel(m_pThis, 1, 1, WND_W - 2, TITLE_H - 1, RGB(34, 30, 18), 240);
 	Panel(m_pThis, 1, TITLE_H - 1, WND_W - 2, 1, RGB(200, 160, 60), 230);
 
-	m_pTitle = Label(m_pThis, 10, 0, 360, TITLE_H, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_GOLD, 110, L"Rueda de personajes");
-	m_pPrincipal = Label(m_pThis, 16, 36, 388, 22, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Principal: -");
+	m_pTitle = Label(m_pThis, 10, 0, 500, TITLE_H, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_GOLD, 110, L"Rueda de personajes");
+	m_pPrincipal = Label(m_pThis, 16, 36, 528, 22, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Principal: -");
 
-	Label(m_pThis, 16, 68, 200, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Aliado izquierda (charId)");
+	Label(m_pThis, 16, 68, 280, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Aliado izquierda (charId)");
 	m_pInput1 = NTL_NEW gui::CInputBox(Rect(16, 90, 120, 22), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pInput1->SetNumberOnly(TRUE);
 	m_pInput1->SetMaxLength(10);
 	m_pBtnInvoke1 = NTL_NEW gui::CButton(Rect(146, 88, 120, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	StyleButton(m_pBtnInvoke1, L"Invocar");
-	m_pBtnClose1 = NTL_NEW gui::CButton(Rect(276, 88, 120, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
+	m_pBtnClose1 = NTL_NEW gui::CButton(Rect(276, 88, 140, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	StyleButton(m_pBtnClose1, L"Cerrar hueco");
-	m_pStatus1 = Label(m_pThis, 16, 116, 388, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Vacio");
+	m_pStatus1 = Label(m_pThis, 16, 116, 528, 36, COMP_TEXT_LEFT, COL_TEXT, 90, L"Vacio");
 
-	Label(m_pThis, 16, 144, 200, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Aliado derecha (charId)");
-	m_pInput2 = NTL_NEW gui::CInputBox(Rect(16, 166, 120, 22), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
+	Label(m_pThis, 16, 156, 280, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Aliado derecha (charId)");
+	m_pInput2 = NTL_NEW gui::CInputBox(Rect(16, 178, 120, 22), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pInput2->SetNumberOnly(TRUE);
 	m_pInput2->SetMaxLength(10);
-	m_pBtnInvoke2 = NTL_NEW gui::CButton(Rect(146, 164, 120, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
+	m_pBtnInvoke2 = NTL_NEW gui::CButton(Rect(146, 176, 120, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	StyleButton(m_pBtnInvoke2, L"Invocar");
-	m_pBtnClose2 = NTL_NEW gui::CButton(Rect(276, 164, 120, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
+	m_pBtnClose2 = NTL_NEW gui::CButton(Rect(276, 176, 140, 26), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	StyleButton(m_pBtnClose2, L"Cerrar hueco");
-	m_pStatus2 = Label(m_pThis, 16, 192, 388, 20, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"Vacio");
+	m_pStatus2 = Label(m_pThis, 16, 204, 528, 36, COMP_TEXT_LEFT, COL_TEXT, 90, L"Vacio");
 
-	m_pHint = Label(m_pThis, 16, 220, 388, 44, COMP_TEXT_LEFT, COL_TEXT, 85, L"Alt abre o cierra. El principal es el del login. Seguimiento 10 m, teletransporte 35 m.");
+	m_pHint = Label(m_pThis, 16, 248, 528, 96, COMP_TEXT_LEFT, COL_TEXT, 85, L"Alt abre o cierra. El principal es el del login. Seguimiento 10 m, teletransporte 35 m.");
 
 	m_pBtnClose = NTL_NEW gui::CButton(Rect(WND_W - 21, 6, 14, 14), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pBtnClose->AddSurfaceUp(CommonSurface("srfCloseBtnUp", 0, 0));
@@ -182,11 +183,39 @@ VOID CCharWheelGui::HandleEvents(RWS::CMsg& msg)
 VOID CCharWheelGui::Refresh(VOID)
 {
 	CCharWheelSession* pWheel = CCharWheelSession::GetInstance();
-	WCHAR awch[128];
+	WCHAR awch[256];
 	swprintf_s(awch, L"Principal: %u", pWheel->GetPrincipalCharId());
 	m_pPrincipal->SetText(awch);
 	m_pStatus1->SetText(pWheel->GetSlotStatus(1));
 	m_pStatus2->SetText(pWheel->GetSlotStatus(2));
+
+	WCHAR hint[512];
+	wcscpy_s(hint, L"Alt abre o cierra. El principal es el del login. Seguimiento 10 m, teletransporte 35 m. Personajes de esta cuenta:");
+	int nOwned = 0;
+	CLobbyManager* pMgr = GetLobbyManager();
+	CLobby* pLobby = pMgr ? pMgr->GetLobby(pMgr->GetSelectedServerHandle()) : NULL;
+	if (pLobby)
+	{
+		for (RwUInt8 i = 0; i < pLobby->GetCharacterCount(); ++i)
+		{
+			sLOBBY_CHARACTER* pChar = pLobby->GetCharacter(i);
+			if (!pChar)
+				continue;
+			WCHAR one[32];
+			swprintf_s(one, L" %u", pChar->tSummary.charId);
+			wcscat_s(hint, one);
+			++nOwned;
+		}
+	}
+	if (nOwned < 2)
+		wcscat_s(hint, L" Esta cuenta no tiene otro personaje para invocar.");
+	m_pHint->SetText(hint);
+
+	const BOOL bCanInvoke = (nOwned >= 2) ? TRUE : FALSE;
+	if (m_pBtnInvoke1)
+		m_pBtnInvoke1->Enable(bCanInvoke);
+	if (m_pBtnInvoke2)
+		m_pBtnInvoke2->Enable(bCanInvoke);
 }
 
 CHARACTERID CCharWheelGui::ReadCharId(gui::CInputBox* pBox)

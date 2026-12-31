@@ -212,7 +212,7 @@ void CClientSession::RecvCharWheelTokenReq(CNtlPacket *pPacket)
 		return;
 	}
 
-	g_pCharWheelGame->NotifyMasterTokenReq(cPlayer, req->secondaryCharId);
+	g_pCharWheelGame->RequestOwnCheck(cPlayer, req->secondaryCharId, 0);
 }
 
 

@@ -315,11 +315,25 @@ void CPlayer::LoadFromDBProcEnd(QueryResultVector & results, ACCOUNTID accountID
 		sCU_CHARACTER_LOAD_RES * pres = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
 		pres->wOpCode = CU_CHARACTER_LOAD_RES;
 		pres->wResultCode = 200; // CHARACTER_SUCCESS;
+		if (IsSecondary())
+		{
+			if (m_byCharCount < 2)
+				pres->wResultCode = CHARACTER_CHAR_WHEEL_NO_OTHER_CHAR;
+			else if (HasCharacter(GetSecondaryCharId()) == false)
+				pres->wResultCode = CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED;
+		}
 		pres->byPremiumSlotCount = m_byPremiumSlotCount;
 		pres->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
 		pres->serverFarmId = GetServerFarmID();
 		packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
 		g_pApp->Send(GetSessionHandle(), &packet);
+
+		if (pres->wResultCode != CHARACTER_SUCCESS)
+		{
+			if (GetSession())
+				GetSession()->Disconnect(false);
+			return;
+		}
 
 		m_bIsCharLoaded = true;
 	}

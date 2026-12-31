@@ -223,4 +223,5 @@ public:
 	void						RecvDwcScenarioUpdateReq(CNtlPacket* pPacket, CQueryServer* app);
 	void						RecvEventRewardAddReq(CNtlPacket* pPacket, CQueryServer* app);
 	void						RecvMailEventSendReq(CNtlPacket* pPacket, CQueryServer* app);
+	void						RecvCharWheelOwnReq(CNtlPacket* pPacket, CQueryServer* app);
 };

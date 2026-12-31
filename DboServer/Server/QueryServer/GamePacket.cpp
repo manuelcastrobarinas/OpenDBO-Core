@@ -5457,3 +5457,35 @@ void CGameServerSession::RecvMailEventSendReq(CNtlPacket * pPacket, CQueryServer
 		g_pMailRepository->InsertZennyMail(req->targetCharID, req->bySenderType, eMAIL_TYPE_ZENNY, (int)wcslen(req->wszText), req->wszText, req->dwZenny, createtime, endtime, req->byDay, ti.wYear, (BYTE)ti.wMonth, (BYTE)ti.wDay, (BYTE)ti.wHour, (BYTE)ti.wMinute, (BYTE)ti.wSecond);
 	}
 }
+
+void CGameServerSession::RecvCharWheelOwnReq(CNtlPacket * pPacket, CQueryServer * app)
+{
+	sGQ_CHAR_WHEEL_OWN_REQ * req = (sGQ_CHAR_WHEEL_OWN_REQ*)pPacket->GetPacketData();
+
+	CNtlPacket packet(sizeof(sQG_CHAR_WHEEL_OWN_RES));
+	sQG_CHAR_WHEEL_OWN_RES * res = (sQG_CHAR_WHEEL_OWN_RES *)packet.GetPacketData();
+	res->wOpCode = QG_CHAR_WHEEL_OWN_RES;
+	res->handle = req->handle;
+	res->accountId = req->accountId;
+	res->principalCharId = req->principalCharId;
+	res->secondaryCharId = req->secondaryCharId;
+	res->byPurpose = req->byPurpose;
+	res->wResultCode = GAME_CHAR_WHEEL_CHAR_NOT_OWNED;
+
+	smart_ptr<QueryResult> countRes = GetCharDB.Query("SELECT COUNT(*) FROM characters WHERE account_id=%u", req->accountId);
+	if (countRes)
+	{
+		Field* pCount = countRes->Fetch();
+		if (pCount && pCount[0].GetUInt32() < 2)
+			res->wResultCode = GAME_CHAR_WHEEL_NO_OTHER_CHAR;
+		else if (pCount)
+		{
+			smart_ptr<QueryResult> ownRes = GetCharDB.Query("SELECT id FROM characters WHERE id=%u AND account_id=%u LIMIT 1", req->secondaryCharId, req->accountId);
+			if (ownRes && ownRes->Fetch())
+				res->wResultCode = GAME_SUCCESS;
+		}
+	}
+
+	packet.SetPacketLen(sizeof(sQG_CHAR_WHEEL_OWN_RES));
+	app->Send(GetHandle(), &packet);
+}

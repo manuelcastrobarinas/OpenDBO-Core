@@ -6,6 +6,7 @@
 #include "ClientSession.h"
 #include "NtlPacketGU.h"
 #include "NtlPacketGM.h"
+#include "NtlPacketGQ.h"
 #include "NtlResultCode.h"
 
 CCharWheelGame::CCharWheelGame()
@@ -283,6 +284,68 @@ void CCharWheelGame::SendEnterSecondaryRes(CClientSession* pSession, CPlayer* pS
 	}
 	packet.SetPacketLen(sizeof(sGU_CHAR_WHEEL_ENTER_SECONDARY_RES));
 	app->Send(pSession->GetHandle(), &packet);
+}
+
+void CCharWheelGame::RequestOwnCheck(CPlayer* pPlayer, CHARACTERID secondaryCharId, BYTE byPurpose)
+{
+	if (pPlayer == NULL)
+		return;
+
+	CGameServer* app = (CGameServer*)g_pApp;
+	if (app == NULL || app->GetQueryServerSession() == NULL)
+	{
+		if (byPurpose == 0)
+			SendTokenRes(pPlayer, GAME_CHAR_WHEEL_CHAR_NOT_OWNED, secondaryCharId, NULL);
+		else
+		{
+			SendEnterSecondaryRes(pPlayer->GetClientSession(), pPlayer, GAME_CHAR_WHEEL_CHAR_NOT_OWNED, NULL);
+			if (pPlayer->GetClientSession())
+				pPlayer->GetClientSession()->Disconnect(false);
+		}
+		return;
+	}
+
+	CNtlPacket packet(sizeof(sGQ_CHAR_WHEEL_OWN_REQ));
+	sGQ_CHAR_WHEEL_OWN_REQ* req = (sGQ_CHAR_WHEEL_OWN_REQ*)packet.GetPacketData();
+	req->wOpCode = GQ_CHAR_WHEEL_OWN_REQ;
+	req->handle = pPlayer->GetID();
+	req->accountId = pPlayer->GetAccountID();
+	req->principalCharId = (byPurpose == 0) ? pPlayer->GetCharID() : pPlayer->GetCharWheelPrincipalId();
+	req->secondaryCharId = secondaryCharId;
+	req->byPurpose = byPurpose;
+	packet.SetPacketLen(sizeof(sGQ_CHAR_WHEEL_OWN_REQ));
+	app->SendTo(app->GetQueryServerSession(), &packet);
+}
+
+void CCharWheelGame::OnOwnCheckRes(HOBJECT hHandle, ACCOUNTID accountId, CHARACTERID principalCharId, CHARACTERID secondaryCharId, BYTE byPurpose, WORD wResultCode)
+{
+	UNREFERENCED_PARAMETER(principalCharId);
+
+	CPlayer* pPlayer = g_pObjectManager->GetPC(hHandle);
+	if (pPlayer == NULL || pPlayer->GetAccountID() != accountId)
+		return;
+
+	if (byPurpose == 0)
+	{
+		if (pPlayer->IsCharWheelSecondary())
+			return;
+		if (wResultCode != GAME_SUCCESS)
+		{
+			SendTokenRes(pPlayer, wResultCode, secondaryCharId, NULL);
+			return;
+		}
+		NotifyMasterTokenReq(pPlayer, secondaryCharId);
+		return;
+	}
+
+	if (!pPlayer->IsCharWheelSecondary())
+		return;
+	if (wResultCode != GAME_SUCCESS)
+	{
+		SendEnterSecondaryRes(pPlayer->GetClientSession(), pPlayer, wResultCode, NULL);
+		if (pPlayer->GetClientSession())
+			pPlayer->GetClientSession()->Disconnect(false);
+	}
 }
 
 void CCharWheelGame::NotifyMasterTokenReq(CPlayer* pPrincipal, CHARACTERID secondaryCharId)

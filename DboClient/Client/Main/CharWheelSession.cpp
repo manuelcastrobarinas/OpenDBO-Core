@@ -24,6 +24,7 @@
 
 #include "DboGlobal.h"
 #include "DboPacketGenerator.h"
+#include "LobbyManager.h"
 #include "sha3.h"
 
 #include <math.h>
@@ -37,6 +38,43 @@ namespace
 	const DWORD WHEEL_FOLLOW_PERIOD_MS = 400;
 
 	CCharWheelSession g_CharWheelSession;
+
+	int CountLobbyChars()
+	{
+		CLobbyManager* pMgr = GetLobbyManager();
+		if (!pMgr)
+			return 0;
+		CLobby* pLobby = pMgr->GetLobby(pMgr->GetSelectedServerHandle());
+		if (!pLobby)
+			return 0;
+		return (int)pLobby->GetCharacterCount();
+	}
+
+	bool LobbyOwnsChar(CHARACTERID charId)
+	{
+		CLobbyManager* pMgr = GetLobbyManager();
+		if (!pMgr)
+			return false;
+		CLobby* pLobby = pMgr->GetLobby(pMgr->GetSelectedServerHandle());
+		if (!pLobby)
+			return false;
+		for (RwUInt8 i = 0; i < pLobby->GetCharacterCount(); ++i)
+		{
+			sLOBBY_CHARACTER* pChar = pLobby->GetCharacter(i);
+			if (pChar && pChar->tSummary.charId == charId)
+				return true;
+		}
+		return false;
+	}
+
+	const WCHAR* WheelErrorText(WORD wCode)
+	{
+		if (wCode == AUTH_CHAR_WHEEL_NO_OTHER_CHAR || wCode == CHARACTER_CHAR_WHEEL_NO_OTHER_CHAR || wCode == GAME_CHAR_WHEEL_NO_OTHER_CHAR)
+			return L"Esta cuenta no tiene otro personaje para invocar.";
+		if (wCode == AUTH_CHAR_WHEEL_CHAR_NOT_OWNED || wCode == CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED || wCode == GAME_CHAR_WHEEL_CHAR_NOT_OWNED)
+			return L"Ese personaje no pertenece a esta cuenta.";
+		return NULL;
+	}
 
 	float Dist2D(const RwV3d& a, const RwV3d& b)
 	{
@@ -335,6 +373,18 @@ bool CCharWheelSession::RequestSecondary(int nSlot, CHARACTERID secondaryCharId)
 		return false;
 	if (m_bFrozen)
 		return false;
+	if (CountLobbyChars() < 2)
+	{
+		sCHAR_WHEEL_SLOT& failSlot = m_aSlot[nSlot - 1];
+		FailSlot(failSlot, GAME_CHAR_WHEEL_NO_OTHER_CHAR, L"Esta cuenta no tiene otro personaje para invocar.");
+		return false;
+	}
+	if (!LobbyOwnsChar(secondaryCharId))
+	{
+		sCHAR_WHEEL_SLOT& failSlot = m_aSlot[nSlot - 1];
+		FailSlot(failSlot, GAME_CHAR_WHEEL_CHAR_NOT_OWNED, L"Ese personaje no pertenece a esta cuenta.");
+		return false;
+	}
 
 	sCHAR_WHEEL_SLOT& slot = m_aSlot[nSlot - 1];
 	if (slot.eState != CHAR_WHEEL_SLOT_EMPTY && slot.eState != CHAR_WHEEL_SLOT_FAILED)
@@ -377,7 +427,8 @@ void CCharWheelSession::OnPrincipalTokenRes(void* pPacket)
 	slot.wLastResult = pRes->wResultCode;
 	if (pRes->wResultCode != AUTH_SUCCESS && pRes->wResultCode != GAME_SUCCESS)
 	{
-		FailSlot(slot, pRes->wResultCode, L"Token rechazado");
+		const WCHAR* pOwn = WheelErrorText(pRes->wResultCode);
+		FailSlot(slot, pRes->wResultCode, pOwn ? pOwn : L"Token rechazado");
 		return;
 	}
 	if (CharWheelTokenIsZero(pRes->abyWheelToken) || pRes->secondaryCharId != slot.secondaryCharId)
@@ -636,7 +687,8 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			pSlot->wLastResult = pRes->wResultCode;
 			if (pRes->wResultCode != AUTH_SUCCESS)
 			{
-				FailSlot(*pSlot, pRes->wResultCode, L"Auth secundaria fallo");
+				const WCHAR* pOwn = WheelErrorText(pRes->wResultCode);
+				FailSlot(*pSlot, pRes->wResultCode, pOwn ? pOwn : L"Auth secundaria fallo");
 				return true;
 			}
 			if (!pSlot->bWaitAuthProof || !NtlLoginProof::SameBytes(pSlot->abyExpectedAuthProof, pRes->abyServerProof, sizeof(pRes->abyServerProof)))
@@ -678,7 +730,8 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			pSlot->wLastResult = pRes->wResultCode;
 			if (pRes->wResultCode != CHARACTER_SUCCESS)
 			{
-				FailSlot(*pSlot, pRes->wResultCode, L"Char secundaria fallo");
+				const WCHAR* pOwn = WheelErrorText(pRes->wResultCode);
+				FailSlot(*pSlot, pRes->wResultCode, pOwn ? pOwn : L"Char secundaria fallo");
 				return true;
 			}
 			const bool bProof = pSlot->bWaitCharProof && NtlLoginProof::SameBytes(pSlot->abyExpectedCharProof, pRes->abyServerProof, sizeof(pRes->abyServerProof));
@@ -698,7 +751,8 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			sCU_CHARACTER_LOAD_RES* pRes = (sCU_CHARACTER_LOAD_RES*)pData;
 			if (pRes->wResultCode != CHARACTER_SUCCESS)
 			{
-				FailSlot(*pSlot, pRes->wResultCode, L"Carga de lista fallo");
+				const WCHAR* pOwn = WheelErrorText(pRes->wResultCode);
+				FailSlot(*pSlot, pRes->wResultCode, pOwn ? pOwn : L"Carga de lista fallo");
 				return true;
 			}
 			SendCharWaitCheck(*pSlot);
@@ -734,7 +788,8 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			sCU_CHARACTER_SELECT_RES* pRes = (sCU_CHARACTER_SELECT_RES*)pData;
 			if (pRes->wResultCode != CHARACTER_SUCCESS)
 			{
-				FailSlot(*pSlot, pRes->wResultCode, L"Seleccion rechazada");
+				const WCHAR* pOwn = WheelErrorText(pRes->wResultCode);
+				FailSlot(*pSlot, pRes->wResultCode, pOwn ? pOwn : L"Seleccion rechazada");
 				return true;
 			}
 			memcpy(pSlot->abyAuthKey, pRes->abyAuthKey, NTL_MAX_SIZE_AUTH_KEY);
@@ -762,7 +817,8 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			pSlot->wLastResult = pRes->wResultCode;
 			if (pRes->wResultCode != GAME_SUCCESS)
 			{
-				FailSlot(*pSlot, pRes->wResultCode, L"Enter Game fallo");
+				const WCHAR* pOwn = WheelErrorText(pRes->wResultCode);
+				FailSlot(*pSlot, pRes->wResultCode, pOwn ? pOwn : L"Enter Game fallo");
 				return true;
 			}
 			const bool bProof = pSlot->bWaitGameProof && NtlLoginProof::SameBytes(pSlot->abyExpectedGameProof, pRes->abyServerProof, sizeof(pRes->abyServerProof));

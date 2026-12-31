@@ -341,6 +341,8 @@ enum eOPCODE_QG
 
 	QG_EVENT_REWARD_ADD_RES,
 
+	QG_CHAR_WHEEL_OWN_RES,
+
 	QG_OPCCODE_END_DUMMY,
 	QG_OPCODE_END = QG_OPCCODE_END_DUMMY - 1
 };
@@ -2568,6 +2570,15 @@ TBLIDX					eventTblidx;
 DWORD					dwCount;			// accounts given the reward
 ACCOUNTID				accountId;			// EVENT_REWARD_ADD_TARGET_CHAR: the account of the character
 WCHAR					awchCharName[NTL_MAX_SIZE_CHAR_NAME + 1];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(QG_CHAR_WHEEL_OWN_RES)
+WORD					wResultCode;
+HOBJECT					handle;
+ACCOUNTID				accountId;
+CHARACTERID				principalCharId;
+CHARACTERID				secondaryCharId;
+BYTE					byPurpose;
 END_PROTOCOL()
 //------------------------------------------------------------------
 
