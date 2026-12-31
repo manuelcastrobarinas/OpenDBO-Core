@@ -71,3 +71,13 @@ void CDisplayStringManager::InsertOptions(const CDisplayParser& Parser, RwUInt32
 
 	NTL_RETURNVOID();
 }
+
+void CDisplayStringManager::OverrideString(const std::string& key, const std::wstring& wstr, RwUInt32 eType /*= CLIENT_ONLY_MSG*/)
+{
+	if (wstr.empty())
+		return;
+	if (eType == CLIENT_ONLY_MSG)
+		m_mapClientString[key] = wstr;
+	else
+		m_mapServerString[key] = wstr;
+}

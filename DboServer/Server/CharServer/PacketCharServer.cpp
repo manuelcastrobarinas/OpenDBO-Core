@@ -11,6 +11,7 @@
 #include "NewbieTable.h"
 #include "ItemTable.h"
 #include "NtlLoginProof.h"
+#include "NtlCharWheel.h"
 
 
 
@@ -66,6 +67,125 @@ void CClientSession::SendCharServerReq(CNtlPacket * pPacket)
 
 
 //--------------------------------------------------------------------------------------//
+//		Secondary login with wheel token (rueda fase 1)
+//--------------------------------------------------------------------------------------//
+void CClientSession::SendCharWheelLoginReq(CNtlPacket * pPacket)
+{
+	sUC_CHAR_WHEEL_LOGIN_REQ * req = (sUC_CHAR_WHEEL_LOGIN_REQ *)pPacket->GetPacketData();
+
+	CCharServer* app = (CCharServer*)g_pApp;
+
+	if (req->accountId == INVALID_ACCOUNTID)
+	{
+		this->Disconnect(false);
+		return;
+	}
+
+	if (GetPlayer())
+		return;
+
+	if (CharWheelTokenIsZero(req->abyWheelToken) || req->secondaryCharId == 0 || req->secondaryCharId == INVALID_CHARACTERID)
+	{
+		CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+		sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+		res->wOpCode = CU_LOGIN_RES;
+		res->wResultCode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+		res->lastServerFarmId = req->serverID;
+		res->dwRaceAllowedFlag = 0;
+		res->wSlotBasic = 0;
+		res->wSlotPremium = 0;
+		memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+		packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+		app->Send(GetHandle(), &packet);
+		this->Disconnect(false);
+		return;
+	}
+
+	{
+		WORD ownCode = CHARACTER_SUCCESS;
+		smart_ptr<QueryResult> countRes = GetCharDB.Query("SELECT COUNT(*) FROM characters WHERE account_id=%u", req->accountId);
+		Field* pCount = countRes ? countRes->Fetch() : NULL;
+		if (pCount == NULL)
+			ownCode = CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED;
+		else if (pCount[0].GetUInt32() < 2)
+			ownCode = CHARACTER_CHAR_WHEEL_NO_OTHER_CHAR;
+		else
+		{
+			smart_ptr<QueryResult> ownRes = GetCharDB.Query("SELECT id FROM characters WHERE id=%u AND account_id=%u LIMIT 1", req->secondaryCharId, req->accountId);
+			if (!ownRes || ownRes->Fetch() == NULL)
+				ownCode = CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED;
+		}
+		if (ownCode != CHARACTER_SUCCESS)
+		{
+			CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+			sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+			res->wOpCode = CU_LOGIN_RES;
+			res->wResultCode = ownCode;
+			res->lastServerFarmId = req->serverID;
+			res->dwRaceAllowedFlag = 0;
+			res->wSlotBasic = 0;
+			res->wSlotPremium = 0;
+			memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+			packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+			app->Send(GetHandle(), &packet);
+			this->Disconnect(false);
+			return;
+		}
+	}
+
+	if (g_PlrMgr->GetSessionCount(req->accountId) >= NTL_CHAR_WHEEL_MAX_SESSIONS)
+	{
+		CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+		sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+		res->wOpCode = CU_LOGIN_RES;
+		res->wResultCode = CHARACTER_CHAR_WHEEL_SECONDARY_LIMIT;
+		res->lastServerFarmId = req->serverID;
+		res->dwRaceAllowedFlag = 0;
+		res->wSlotBasic = 0;
+		res->wSlotPremium = 0;
+		memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+		packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+		app->Send(GetHandle(), &packet);
+		this->Disconnect(false);
+		return;
+	}
+
+	CPlayer* pPlayer = g_PlrMgr->CreateSecondaryPlayer(req->accountId, this, req->secondaryCharId);
+	if (pPlayer == NULL)
+	{
+		CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+		sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+		res->wOpCode = CU_LOGIN_RES;
+		res->wResultCode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+		res->lastServerFarmId = req->serverID;
+		res->dwRaceAllowedFlag = 0;
+		res->wSlotBasic = 0;
+		res->wSlotPremium = 0;
+		memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+		packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+		app->Send(GetHandle(), &packet);
+		this->Disconnect(false);
+		return;
+	}
+
+	pPlayer->SetServerFarmID(req->serverID);
+	SetPlayer(pPlayer);
+
+	CNtlPacket packet(sizeof(sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ));
+	sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ * res = (sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ *)packet.GetPacketData();
+	res->wOpCode = CM_CHAR_WHEEL_SECONDARY_LOGIN_REQ;
+	res->accountId = req->accountId;
+	res->serverId = req->serverID;
+	res->secondaryCharId = req->secondaryCharId;
+	memcpy(res->abyAuthProof, req->abyAuthProof, sizeof(res->abyAuthProof));
+	memcpy(res->abyChannel, GetSecureChannel().GetBinding(), sizeof(res->abyChannel));
+	memcpy(res->abyWheelToken, req->abyWheelToken, sizeof(res->abyWheelToken));
+	packet.SetPacketLen(sizeof(sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ));
+	app->SendTo(app->m_pMasterServerSession, &packet);
+}
+
+
+//--------------------------------------------------------------------------------------//
 //		Load Characters
 //--------------------------------------------------------------------------------------//
 void CClientSession::SendCharLoadReq(CNtlPacket * pPacket)
@@ -91,6 +211,8 @@ void CClientSession::SendCharLoadReq(CNtlPacket * pPacket)
 
 	GetPlayer()->SetServerFarmID(req->serverFarmId);
 
+	g_PlrMgr->PushPendingLoad(GetPlayer());
+
 	CNtlPacket pQry(sizeof(sCQ_CHARACTER_LOAD_REQ));
 	sCQ_CHARACTER_LOAD_REQ * qRes = (sCQ_CHARACTER_LOAD_REQ *)pQry.GetPacketData();
 	qRes->wOpCode = CQ_CHARACTER_LOAD_REQ;
@@ -109,6 +231,16 @@ void CClientSession::SendCharCreateReq(CNtlPacket * pPacket)
 
 	if (!GetPlayer() || !GetPlayer()->GetSession() || !GetPlayer()->IsLoggedIn())
 	{
+		return;
+	}
+	if (GetPlayer()->IsSecondary())
+	{
+		CNtlPacket packet(sizeof(sCU_CHARACTER_ADD_RES));
+		sCU_CHARACTER_ADD_RES * res = (sCU_CHARACTER_ADD_RES *)packet.GetPacketData();
+		res->wOpCode = CU_CHARACTER_ADD_RES;
+		res->wResultCode = CHARACTER_FAIL;
+		packet.SetPacketLen(sizeof(sCU_CHARACTER_ADD_RES));
+		g_pApp->Send(GetHandle(), &packet);
 		return;
 	}
 	//printf("%u %u %u %u %u %u %u %u \n", req->byBlood, req->byClass, req->byFace, req->byGender, req->byHair, req->byHairColor, req->byRace, req->bySkinColor);
@@ -271,6 +403,7 @@ void CClientSession::SendCharCreateReq(CNtlPacket * pPacket)
 		res->bySuperiorValue = 0;
 		res->serverId = GetPlayer()->GetServerFarmID();
 		packet.SetPacketLen(sizeof(sCQ_CHARACTER_ADD_REQ));
+		g_PlrMgr->PushPendingAdd(GetPlayer());
 		app->SendTo(app->GetQueryServerSession(), &packet);
 	}
 	else
@@ -301,11 +434,15 @@ void CClientSession::SendCharExitReq(CNtlPacket * pPacket)
 
 	// req->byMoveType = 0 == MOVE TO AUTH SERVER
 	// req->byMoveType = 2 == MOVE TO GAMESERVER
+	if (req->byMoveType == 2)
+		GetPlayer()->SetMovingToGame(true);
 
 	CNtlPacket packet(sizeof(sCM_CHARACTER_EXIT_REQ));
 	sCM_CHARACTER_EXIT_REQ * res = (sCM_CHARACTER_EXIT_REQ *)packet.GetPacketData();
 	res->wOpCode = CM_CHARACTER_EXIT_REQ;
 	res->accountId = GetPlayer()->GetAccountID();
+	res->byMoveType = req->byMoveType;
+	res->charId = GetPlayer()->GetWheelCharId();
 	packet.SetPacketLen( sizeof(sCM_CHARACTER_EXIT_REQ) );
 	app->SendTo(app->m_pMasterServerSession, &packet);
 
@@ -353,7 +490,9 @@ void CClientSession::SendCharDeleteReq(CNtlPacket * pPacket)
 
 	std::string strpassword = req->achPasswd;
 
-	if(!GetPlayer()->IsCharsLoaded())
+	if (GetPlayer()->IsSecondary())
+		resultcode = CHARACTER_FAIL;
+	else if(!GetPlayer()->IsCharsLoaded())
 		resultcode = CHARACTER_FAIL;
 	else if (strpassword.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567890") != std::string::npos)
 		resultcode = CHARACTER_BLOCK_STRING_INCLUDED;
@@ -428,7 +567,9 @@ void CClientSession::SendCancelCharDeleteReq(CNtlPacket * pPacket)
 
 	std::string strpassword = req->achPasswd;
 
-	if (!GetPlayer()->IsCharsLoaded())
+	if (GetPlayer()->IsSecondary())
+		resultcode = CHARACTER_FAIL;
+	else if (!GetPlayer()->IsCharsLoaded())
 		resultcode = CHARACTER_FAIL;
 	else if (strpassword.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567890") != std::string::npos)
 		resultcode = CHARACTER_BLOCK_STRING_INCLUDED;
@@ -492,7 +633,9 @@ void CClientSession::SendCharRenameReq(CNtlPacket * pPacket)
 	char* chname = Ntl_WC2MB(req->awchCharName);
 	std::string charname = chname;
 
-	if (!GetPlayer()->IsCharsLoaded())
+	if (GetPlayer()->IsSecondary())
+		res->wResultCode = CHARACTER_FAIL;
+	else if (!GetPlayer()->IsCharsLoaded())
 		res->wResultCode = CHARACTER_FAIL;
 	else if (GetPlayer()->HasCharacter(req->charId) == false)
 	{
@@ -515,7 +658,11 @@ void CClientSession::SendCharRenameReq(CNtlPacket * pPacket)
 			{
 				//check name if available
 				smart_ptr<QueryResult> namecheck = GetCharDB.Query("SELECT id FROM characters WHERE char_name='%s' AND name_change=1 LIMIT 1", GetCharDB.EscapeString(charname).c_str());
-				if (!namecheck)
+				if (GetCharDB.LastQueryFailed())
+				{
+					res->wResultCode = CHARACTER_DB_QUERY_FAIL;
+				}
+				else if (!namecheck)
 				{
 					GetCharDB.Execute("UPDATE characters SET char_name='%s', name_change=0 WHERE id=%u LIMIT 1", GetCharDB.EscapeString(charname).c_str(), req->charId);
 
@@ -651,7 +798,12 @@ void CClientSession::SendCharSelectReq(CNtlPacket * pPacket)
 	if (GetPlayer()->HasCharacter(req->charId) == false)
 	{
 		ERR_LOG(LOG_USER, "Account: %u tried to select character %u that he dont own !!", GetPlayer()->GetAccountID(), req->charId);
-		resultcode = CHARACTER_FAIL;
+		resultcode = GetPlayer()->IsSecondary() ? CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED : CHARACTER_FAIL;
+	}
+	else if (GetPlayer()->IsSecondary() && g_PlrMgr->CanSecondarySelect(GetPlayer(), req->charId) == false)
+	{
+		ERR_LOG(LOG_USER, "Account: %u secondary tried to select character %u (principal %u bound %u)", GetPlayer()->GetAccountID(), req->charId, GetPlayer()->GetPrincipalCharId(), GetPlayer()->GetSecondaryCharId());
+		resultcode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
 	}
 	else if(resultcode == CHARACTER_SUCCESS)
 	{
@@ -667,11 +819,13 @@ void CClientSession::SendCharSelectReq(CNtlPacket * pPacket)
 					if (pChannel->dwLoad < pChannel->dwMaxLoad || GetPlayer()->IsGM()) //check if server full and check if is gm. Allow gm connect even when server is full!
 					{
 						GetPlayer()->SetCharSelect(req->charId);
+						GetPlayer()->SetMovingToGame(true);
 
 						CNtlPacket packet(sizeof(sCM_MOVE_REQ));
 						sCM_MOVE_REQ * res = (sCM_MOVE_REQ *)packet.GetPacketData();
 						res->wOpCode = CM_MOVE_REQ;
 						res->accountId = GetPlayer()->GetAccountID();
+						res->charId = GetPlayer()->GetWheelCharId();
 						packet.SetPacketLen(sizeof(sCM_MOVE_REQ));
 						app->SendTo(app->m_pMasterServerSession, &packet);
 

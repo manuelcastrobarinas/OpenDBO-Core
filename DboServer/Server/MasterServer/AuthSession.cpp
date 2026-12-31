@@ -34,6 +34,10 @@ int CAuthServerPassiveSession::OnDispatch(CNtlPacket * pPacket)
 	{
 		case AM_NOTIFY_SERVER_BEGIN:	{	Am_NfyServerBegin(pPacket,app);	}	break;
 		case AM_ON_PLAYER_CHECK_REQ:	{	Am_CheckPlayerOnline(pPacket,app);	}	break;
+		case AM_CHAR_WHEEL_TOKEN_ISSUE_RES:		{	Am_CharWheelTokenIssueRes(pPacket, app);	}	break;
+		case AM_CHAR_WHEEL_SECONDARY_CHECK_REQ:	{	Am_CharWheelSecondaryCheckReq(pPacket, app);	}	break;
+		case AM_CHAR_WHEEL_VALIDATE_RES:		{	Am_CharWheelValidateRes(pPacket, app);	}	break;
+		case AM_CHAR_WHEEL_REVOKE_NFY:			{	Am_CharWheelRevokeNfy(pPacket, app);	}	break;
 
 
 		case AM_PING_RES:

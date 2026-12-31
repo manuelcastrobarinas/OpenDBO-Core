@@ -36,6 +36,8 @@ int CCharServerPassiveSession::OnDispatch(CNtlPacket * pPacket)
 		case CM_LOGOUT_REQ:  {	Cm_UserLeave(pPacket,app);	} break;
 		case CM_CHARACTER_EXIT_REQ:{ Cm_CharExit(pPacket,app);	} break;
 		case CM_MOVE_REQ:  {	Cm_UserMove(pPacket,app);	} break;
+		case CM_CHAR_WHEEL_SECONDARY_LOGIN_REQ:		{	Cm_CharWheelSecondaryLogin(pPacket, app);	} break;
+		case CM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY:	{	Cm_CharWheelSecondaryLogout(pPacket, app);	} break;
 
 		case CM_PING_RES:
 		{

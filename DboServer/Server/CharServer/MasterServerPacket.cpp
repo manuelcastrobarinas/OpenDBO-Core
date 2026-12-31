@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "NtlService.h"
 #include "Utils.h"
+#include "NtlCharWheel.h"
 
 
 //--------------------------------------------------------------------------------------//
@@ -143,7 +144,9 @@ void CMasterServerSession::RecvUserLoginRes(CNtlPacket * pPacket)
 {
 	sMC_LOGIN_RES * req = (sMC_LOGIN_RES*)pPacket->GetPacketData();
 	
-	CPlayer* player = g_PlrMgr->GetPlayer(req->accountId);
+	CPlayer* player = g_PlrMgr->GetPrincipal(req->accountId);
+	if (player == NULL)
+		player = g_PlrMgr->GetPlayer(req->accountId);
 	if(player && player->GetSession())
 	{
 		if(req->wResultCode == CHARACTER_SUCCESS)
@@ -199,8 +202,12 @@ void CMasterServerSession::RecvCharExit(CNtlPacket * pPacket)
 {
 	sMC_CHARACTER_EXIT_RES * req = (sMC_CHARACTER_EXIT_RES*)pPacket->GetPacketData();
 
-	CPlayer* player = g_PlrMgr->GetPlayer(req->accountId);
-	if(player && player->GetSessionHandle() != INVALID_HSESSION)
+	CPlayer* player = g_PlrMgr->FindSessionByWheelCharId(req->accountId, req->charId);
+	if (player == NULL)
+	{
+		ERR_LOG(LOG_USER, "MC_CHARACTER_EXIT_RES sin sesion. Account %u charId %u", req->accountId, req->charId);
+	}
+	else if(player && player->GetSessionHandle() != INVALID_HSESSION)
 	{
 		CNtlPacket packet(sizeof(sCU_CHARACTER_EXIT_RES));
 		sCU_CHARACTER_EXIT_RES * res = (sCU_CHARACTER_EXIT_RES *)packet.GetPacketData();
@@ -222,8 +229,12 @@ void CMasterServerSession::RecvUserMove(CNtlPacket * pPacket)
 	sMC_MOVE_RES * req = (sMC_MOVE_RES*)pPacket->GetPacketData();
 
 	WORD resultcode = req->wResultCode;
-	CPlayer* player = g_PlrMgr->GetPlayer(req->accountId);
-	if(player && player->GetSessionHandle() != INVALID_HSESSION)
+	CPlayer* player = g_PlrMgr->FindSessionByWheelCharId(req->accountId, req->charId);
+	if (player == NULL)
+	{
+		ERR_LOG(LOG_USER, "MC_MOVE_RES sin sesion. Account %u charId %u", req->accountId, req->charId);
+	}
+	else if(player && player->GetSessionHandle() != INVALID_HSESSION)
 	{
 		if(req->wResultCode == CHARACTER_SUCCESS)
 		{
@@ -240,7 +251,8 @@ void CMasterServerSession::RecvUserMove(CNtlPacket * pPacket)
 				{
 					if (pServerInfo->byRunningState == DBO_SERVER_RUNNING_STATE_RUNNING)
 					{
-						pChannel->dwLoad += 1;
+						if (player->IsSecondary() == false)
+							pChannel->dwLoad += 1;
 
 					//	printf("player online %u in channel %u \n", pChannel->dwLoad, pServerInfo->byServerChannelIndex);
 
@@ -259,4 +271,89 @@ void CMasterServerSession::RecvUserMove(CNtlPacket * pPacket)
 			g_pApp->Send(player->GetSessionHandle(), &packet);
 		}
 	}
+}
+//--------------------------------------------------------------------------------------//
+//		SECONDARY LOGIN RESULT
+//--------------------------------------------------------------------------------------//
+void CMasterServerSession::RecvCharWheelSecondaryLoginRes(CNtlPacket * pPacket)
+{
+	sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES * req = (sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES*)pPacket->GetPacketData();
+
+	CPlayer* player = g_PlrMgr->GetSecondaryByCharId(req->accountId, req->secondaryCharId);
+	if (player && player->GetSession())
+	{
+		if (req->wResultCode == CHARACTER_SUCCESS)
+		{
+			player->SetLoggedIn();
+			player->SetPrincipalCharId(req->principalCharId);
+			player->SetSecondaryCharId(req->secondaryCharId);
+
+			SERVERFARMID lastServerFarmId = player->GetServerFarmID();
+			if (lastServerFarmId != INVALID_SERVERFARMID)
+			{
+				sSERVER_FARM_INFO* pServerFarm = g_pServerInfoManager->GetServerFarmInfo(lastServerFarmId);
+				if (pServerFarm == NULL)
+					lastServerFarmId = INVALID_SERVERFARMID;
+				else if (pServerFarm->byServerStatus == DBO_SERVER_STATUS_DOWN)
+					lastServerFarmId = INVALID_SERVERFARMID;
+			}
+
+			CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+			sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+			res->wOpCode = CU_LOGIN_RES;
+			res->wResultCode = CHARACTER_SUCCESS;
+			res->lastServerFarmId = lastServerFarmId;
+			res->dwRaceAllowedFlag = DBO_ALLOWED_FUNC_FOR_DEV_FLAG_HUMAN + DBO_ALLOWED_FUNC_FOR_DEV_FLAG_NAMEK + DBO_ALLOWED_FUNC_FOR_DEV_FLAG_MAJIN;
+			res->wSlotBasic = CREATE_CHAR_BASIC_SLOT;
+			res->wSlotPremium = CREATE_CHAR_PREMIUM_SLOT;
+			memcpy(res->abyServerProof, req->abyServerProof, sizeof(res->abyServerProof));
+			packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+			g_pApp->Send(player->GetSessionHandle(), &packet);
+		}
+		else
+		{
+			ERR_LOG(LOG_USER, "Secondary login failed. Account %u char %u result %u", req->accountId, req->secondaryCharId, req->wResultCode);
+
+			CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+			sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+			res->wOpCode = CU_LOGIN_RES;
+			res->wResultCode = req->wResultCode;
+			res->lastServerFarmId = player->GetServerFarmID();
+			res->dwRaceAllowedFlag = 0;
+			res->wSlotBasic = 0;
+			res->wSlotPremium = 0;
+			memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+			packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+			g_pApp->Send(player->GetSessionHandle(), &packet);
+			player->GetSession()->Disconnect(false);
+		}
+	}
+	else
+	{
+		ERR_LOG(LOG_USER, "Secondary login failed. Account %u char %u not on Char", req->accountId, req->secondaryCharId);
+		if (player && player->GetSession())
+			player->GetSession()->Disconnect(false);
+	}
+}
+//--------------------------------------------------------------------------------------//
+//		KICK SECONDARIES
+//--------------------------------------------------------------------------------------//
+void CMasterServerSession::RecvCharWheelKickSecondariesNfy(CNtlPacket * pPacket)
+{
+	sMC_CHAR_WHEEL_KICK_SECONDARIES_NFY * req = (sMC_CHAR_WHEEL_KICK_SECONDARIES_NFY*)pPacket->GetPacketData();
+	g_PlrMgr->KickSecondaries(req->accountId, req->byReason);
+}
+//--------------------------------------------------------------------------------------//
+//		FREEZE / UNFREEZE SECONDARIES
+//--------------------------------------------------------------------------------------//
+void CMasterServerSession::RecvCharWheelFreezeNfy(CNtlPacket * pPacket)
+{
+	sMC_CHAR_WHEEL_FREEZE_NFY * req = (sMC_CHAR_WHEEL_FREEZE_NFY*)pPacket->GetPacketData();
+	g_PlrMgr->FreezeSecondaries(req->accountId);
+}
+
+void CMasterServerSession::RecvCharWheelUnfreezeNfy(CNtlPacket * pPacket)
+{
+	sMC_CHAR_WHEEL_UNFREEZE_NFY * req = (sMC_CHAR_WHEEL_UNFREEZE_NFY*)pPacket->GetPacketData();
+	g_PlrMgr->UnfreezeSecondaries(req->accountId);
 }

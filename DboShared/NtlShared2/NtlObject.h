@@ -42,9 +42,10 @@ enum eOBJTYPE
 	OBJTYPE_TOBJECT, // trigger object
 	OBJTYPE_DYNAMIC,	// dynamic created object
 	OBJTYPE_ITEM,	// ITEM TYPE is not generated in the field. (Has character only)
+	OBJTYPE_DEFAULT_ALLY,	// rueda: aliado por defecto (bloque A presencia)
 	
 	MAX_OBJTYPE,
-	MAX_SPAWNOBJTYPE = OBJTYPE_DYNAMIC,	// 필드에 생성되는 오브젝트 타입의 MAX
+	MAX_SPAWNOBJTYPE = OBJTYPE_DEFAULT_ALLY,	// incluye aliados por defecto; OBJTYPE_ITEM se sigue sin spawnear en campo
 	INVALID_OBJTYPE = 0xFF,
 
 	OBJTYPE_FIRST = OBJTYPE_PC,
@@ -166,6 +167,8 @@ const unsigned int MAX_MOB = 100000;	// 전체 MOB 수
 
 const unsigned int MAX_SUMMON_PET = MAX_PC;	// 전체 Summon Pet 수
 
+const unsigned int MAX_DEFAULT_ALLY = 6000;	// 2 aliados por PC, pool propio
+
 const unsigned int MAX_ITEM_PET = MAX_PC;	// 전체 Item Pet 수
 
 const unsigned int MAX_DROP_ITEM = 10000;	// 전체 DROP 되는 ITEM 수
@@ -178,7 +181,7 @@ const unsigned int MAX_TRIGGER_OBJECT = 60000; // The total number of static obj
 
 const unsigned int MAX_DYNAMIC_OBJECT = MAX_PC; // 전체 동적 오브젝트 수 PC 당 한개만 허용
 
-const unsigned int MAX_BOT = MAX_NPC + MAX_MOB + MAX_SUMMON_PET + MAX_ITEM_PET;		// BOT 수 ( 서버 내부 처리용 )
+const unsigned int MAX_BOT = MAX_NPC + MAX_MOB + MAX_SUMMON_PET + MAX_ITEM_PET + MAX_DEFAULT_ALLY;		// BOT 수 ( 서버 내부 처리용 )
 
 const unsigned int MAX_ITEM = MAX_PC * MAX_PC_HAVE_ITEM;	// 전체 아이템 수
 
@@ -286,6 +289,11 @@ struct sOBJECT_INFO
 		{
 			sDYNAMIC_OBJECT_BRIEF	dynamicObjBrief;
 			sDYNAMIC_OBJECT_STATE	dynamicObjState;
+		};
+		struct // default ally (rueda)
+		{
+			sDEFAULT_ALLY_BRIEF		defaultAllyBrief;
+			sCHARSTATE				defaultAllyState;
 		};
 	};
 };

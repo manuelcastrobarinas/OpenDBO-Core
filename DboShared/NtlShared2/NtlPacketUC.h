@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NtlPacketCommon.h"
+#include "NtlCharWheel.h"
 
 
 enum eOPCODE_UC
@@ -21,6 +22,8 @@ enum eOPCODE_UC
 	UC_CONNECT_WAIT_CANCEL_REQ,						// 대기 취소
 	
 	UC_CHARACTER_RENAME_REQ,
+
+	UC_CHAR_WHEEL_LOGIN_REQ,	// rueda: secondary character-server login
 
 	UC_OPCODE_DUMMY,
 	UC_OPCODE_END = UC_OPCODE_DUMMY - 1
@@ -97,6 +100,14 @@ END_PROTOCOL()
 BEGIN_PROTOCOL( UC_CHARACTER_RENAME_REQ )
 	CHARACTERID		charId;
 	WCHAR			awchCharName[NTL_MAX_SIZE_CHAR_NAME + 1];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(UC_CHAR_WHEEL_LOGIN_REQ)
+	ACCOUNTID		accountId;
+	BYTE			abyAuthProof[NTL_MAX_SIZE_AUTH_KEY];
+	SERVERFARMID	serverID;
+	CHARACTERID		secondaryCharId;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
 END_PROTOCOL()
 //------------------------------------------------------------------
 #pragma pack()

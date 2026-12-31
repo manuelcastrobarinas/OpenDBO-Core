@@ -3,6 +3,7 @@
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
 #include "NtlStatistics.h"
+#include "NtlCharWheel.h"
 
 
 enum eOPCODE_GM
@@ -36,6 +37,14 @@ enum eOPCODE_GM
 	GM_SERVER_SHUT_DOWN,
 
 	GM_DRAGONBALL_SCRAMBLE_SEASON_STATE_NFY,
+
+	GM_CHAR_WHEEL_TOKEN_REQ,
+	GM_CHAR_WHEEL_VALIDATE_REQ,
+	GM_CHAR_WHEEL_REVOKE_NFY,
+	GM_CHAR_WHEEL_FREEZE_NFY,
+	GM_CHAR_WHEEL_UNFREEZE_NFY,
+	GM_CHAR_WHEEL_SECONDARY_ENTER_NFY,
+	GM_CHAR_WHEEL_SECONDARY_LEAVE_NFY,
 
 	GM_OPCODE_DUMMY,
 	GM_OPCODE_END = GM_OPCODE_DUMMY - 1
@@ -162,6 +171,48 @@ BEGIN_PROTOCOL(GM_DRAGONBALL_SCRAMBLE_SEASON_STATE_NFY)
 WORD			wSeasonState;
 SERVERFARMID	serverFarmID;
 SERVERCHANNELID	serverChannelID;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_TOKEN_REQ)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_VALIDATE_REQ)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_REVOKE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	BYTE			byReason;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_FREEZE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_UNFREEZE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_SECONDARY_ENTER_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GM_CHAR_WHEEL_SECONDARY_LEAVE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		secondaryCharId;
 END_PROTOCOL()
 //------------------------------------------------------------------
 

@@ -15,6 +15,9 @@
 #include "NtlResultCode.h"
 #include "ItemPet.h"
 #include "SummonPet.h"
+#include "ObjectManager.h"
+#include "DefaultAllyGame.h"
+#include "NtlPacketGU.h"
 #include "item.h"
 #include "NtlRandom.h"
 #include "TimeLeapDungeon.h"
@@ -416,6 +419,8 @@ void CPlayer::LeaveGame()
 	if (CSummonPet* pPet = GetSummonPet())
 		pPet->Despawn();
 
+	g_pDefaultAllyGame->OnOwnerLeave(this);
+
 	app->GetGameMain()->GetWorldManager()->LeaveObject(this);
 
 	SetClientSessionID(INVALID_HSESSION);
@@ -508,6 +513,9 @@ void CPlayer::Initialize()
 	memset(m_abyDwcConditionFlag, 0, sizeof(m_abyDwcConditionFlag));
 
 	m_bIsLoggedOut = false;
+	m_bCharWheelSecondary = false;
+	m_bCharWheelFrozen = false;
+	m_charWheelPrincipalId = INVALID_CHARACTERID;
 
 	this->pQuest = new CQuest;
 	this->pQuest->Create(this);
@@ -602,6 +610,12 @@ void CPlayer::Initialize()
 	dwNextSaveTime = app->GetCurTickCount() + TIME_AUTO_STORE_PC_DATA;
 
 	m_hPet = INVALID_HOBJECT;
+	m_ahDefaultAlly[0] = INVALID_HOBJECT;
+	m_ahDefaultAlly[1] = INVALID_HOBJECT;
+	m_abyDefaultAllyTemplate[0] = 0;
+	m_abyDefaultAllyTemplate[1] = 0;
+	m_abDefaultAllyWanted[0] = false;
+	m_abDefaultAllyWanted[1] = false;
 	hShenronID = INVALID_HOBJECT;
 
 	m_vehicle.Init();
@@ -682,6 +696,9 @@ void CPlayer::TickProcess(DWORD dwTickDiff, float fMultiple)
 		g_pObjectManager->DestroyCharacter(this);
 		return;
 	}
+
+	if (m_bCharWheelFrozen) // rueda: network cut of the principal, stay still and protected
+		return;
 
 	if (GetClientSession() && GetClientSession()->GetUserState() != NTL_USER_STATE_IN_GAME) //check if player is fully connected
 		return;
@@ -3367,6 +3384,77 @@ CSummonPet * CPlayer::GetSummonPet()
 	return g_pObjectManager->GetSummonPet(GetCurrentPetId());
 }
 
+HOBJECT CPlayer::GetDefaultAllyHandle(BYTE bySlot) const
+{
+	if (bySlot != 1 && bySlot != 2)
+		return INVALID_HOBJECT;
+	return m_ahDefaultAlly[bySlot - 1];
+}
+
+BYTE CPlayer::GetDefaultAllyTemplate(BYTE bySlot) const
+{
+	if (bySlot != 1 && bySlot != 2)
+		return 0;
+	return m_abyDefaultAllyTemplate[bySlot - 1];
+}
+
+bool CPlayer::IsDefaultAllyWanted(BYTE bySlot) const
+{
+	if (bySlot != 1 && bySlot != 2)
+		return false;
+	return m_abDefaultAllyWanted[bySlot - 1];
+}
+
+void CPlayer::SetDefaultAlly(BYTE bySlot, HOBJECT hAlly, BYTE byTemplate, bool bWanted)
+{
+	if (bySlot != 1 && bySlot != 2)
+		return;
+	m_ahDefaultAlly[bySlot - 1] = hAlly;
+	m_abyDefaultAllyTemplate[bySlot - 1] = byTemplate;
+	m_abDefaultAllyWanted[bySlot - 1] = bWanted;
+}
+
+void CPlayer::SetDefaultAllyWanted(BYTE bySlot, bool bWanted)
+{
+	if (bySlot != 1 && bySlot != 2)
+		return;
+	m_abDefaultAllyWanted[bySlot - 1] = bWanted;
+}
+
+void CPlayer::ClearDefaultAllyHandle(BYTE bySlot, HOBJECT hAlly)
+{
+	if (bySlot != 1 && bySlot != 2)
+		return;
+	if (m_ahDefaultAlly[bySlot - 1] == hAlly || hAlly == INVALID_HOBJECT)
+		m_ahDefaultAlly[bySlot - 1] = INVALID_HOBJECT;
+}
+
+int CPlayer::CountDefaultAllies() const
+{
+	int n = 0;
+	if (m_ahDefaultAlly[0] != INVALID_HOBJECT)
+		++n;
+	if (m_ahDefaultAlly[1] != INVALID_HOBJECT)
+		++n;
+	return n;
+}
+
+void CPlayer::SendDefaultAllyNfy(WORD wResultCode, BYTE bySlot, HOBJECT hAlly, BYTE byReason)
+{
+	if (!IsInitialized())
+		return;
+
+	CNtlPacket packet(sizeof(sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY));
+	sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY* nfy = (sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY*)packet.GetPacketData();
+	nfy->wOpCode = GU_CHAR_WHEEL_DEFAULT_ALLY_NFY;
+	nfy->wResultCode = wResultCode;
+	nfy->bySlot = bySlot;
+	nfy->hAlly = hAlly;
+	nfy->byReason = byReason;
+	packet.SetPacketLen(sizeof(sGU_CHAR_WHEEL_DEFAULT_ALLY_NFY));
+	SendPacket(&packet);
+}
+
 CItemPet * CPlayer::FindMascot(TBLIDX mascotIdx)
 {
 	for (std::map<SLOTID, CItemPet*>::iterator it = m_mapMascotData.begin(); it != m_mapMascotData.end(); it++)
@@ -3997,6 +4085,8 @@ bool CPlayer::Faint(CCharacterObject* pkKiller, eFAINT_REASON byReason)
 					pPet->Despawn(true);
 			}
 
+			g_pDefaultAllyGame->OnOwnerFaint(this);
+
 			if (GetCurWorld())
 			{
 				if(GetCurWorld()->GetRuleType() == GAMERULE_RANKBATTLE) //check if player in rank battle)
@@ -4151,6 +4241,8 @@ void CPlayer::StartTeleport(CNtlVector& destLoc, CNtlVector& destDir, WORLDID wo
 			pPet->Despawn(true);
 	}
 
+	g_pDefaultAllyGame->OnOwnerTeleport(this);
+
 	m_uiTeleportDirectPlay = directPlayIdx;
 	m_bTeleportSyncDirectPlay = bSyncDirectPlay;
 	m_bTeleportAnotherServer = bTeleportAnotherServer;
@@ -4183,6 +4275,8 @@ void CPlayer::TeleportAnotherServer(CNtlVector & destLoc, CNtlVector & destDir, 
 		if (CSummonPet* pPet = g_pObjectManager->GetSummonPet(GetCurrentPetId()))
 			pPet->Despawn(true);
 	}
+
+	g_pDefaultAllyGame->OnOwnerTeleport(this);
 
 	CancelDice();
 
@@ -4291,6 +4385,11 @@ void CPlayer::CancelTeleportProposal(BYTE byTeleportIndex)
 //--------------------------------------------------------------------------------------//
 bool CPlayer::IsAttackable(CCharacterObject* pTarget)
 {
+	if (m_bCharWheelFrozen)
+		return false;
+	if (pTarget && pTarget->IsPC() && ((CPlayer*)pTarget)->IsCharWheelFrozen())
+		return false;
+
 	if (CCharacterObject::IsAttackable(pTarget))
 	{
 		if (pTarget->IsPC())
@@ -4717,6 +4816,7 @@ void CPlayer::Revival(CNtlVector & rVecLoc, WORLDID worldID, eREVIVAL_TYPE eRevi
 			//If not revived inside TLQ then dont heal. Because you will be healed by the item
 			SetIsReviving(false);
 			SendCharStateSpawning(eTeleportType);
+			g_pDefaultAllyGame->RespawnWanted(this);
 		}
 		break;
 		case REVIVAL_TYPE_BIND_POINT:

@@ -119,6 +119,7 @@ class CItemSwapCartGui;
 class CAuctionHouseGui;
 class CItemUpgradeGui;
 class CSmithyGui;
+class CMaterialDisassembleGui;
 class CItemOptionRestructureGui;
 class CQuickTeleportGui;
 class CPlayerTitleGui;
@@ -136,6 +137,7 @@ class CDwcBackGroundGui;
 class CEventRewardMainGui;
 class CChipFusionGui;
 class CEventRewardSubGui;
+class CCharWheelGui;
 class CHoiPoiMixRecipeGui;
 class CHoiPoiMixCraftGui;
 
@@ -176,6 +178,7 @@ private:
 	CItemChangeBattleAttributeGui*			m_pItemChangeBattleAttribute;
 	CItemUpgradeGui*			m_pItemUpgrade;
 	CSmithyGui*					m_pSmithy;
+	CMaterialDisassembleGui*	m_pMaterialDisassemble;
 	CWarehouseBarGui*			m_pWarehouseBar;
 	CWarehouseGui*				m_pWarehouse_1;
 	CWarehouseGui*				m_pWarehouse_2;
@@ -284,6 +287,7 @@ private:
 	CEventRewardMainGui*		m_pEventRewardMainGui;
 	CChipFusionGui*				m_pChipFusionGui;
 	CEventRewardSubGui*			m_pEventRewardSubGui;
+	CCharWheelGui*				m_pCharWheelGui;
 
 	// Mascot
 	CMascotGui* m_pMascotGui;

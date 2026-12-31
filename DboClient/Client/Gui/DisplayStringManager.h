@@ -49,6 +49,9 @@ public:
 	const WCHAR* GetString(std::string key, RwUInt32 eType = CLIENT_ONLY_MSG);
 
 	void InsertOptions(const CDisplayParser& Parser, RwUInt32 eType = CLIENT_ONLY_MSG);
+
+	// Localizacion: reemplaza el texto de una clave existente; si la clave no existe, la agrega.
+	void OverrideString(const std::string& key, const std::wstring& wstr, RwUInt32 eType = CLIENT_ONLY_MSG);
 };
 
 static CDisplayStringManager* GetDisplayStringManager(void)

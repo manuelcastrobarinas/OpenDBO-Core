@@ -6,6 +6,7 @@
 #include "NtlPacketCQ.h"
 #include "Utils.h"
 #include "NtlAdmin.h"
+#include "NtlResultCode.h"
 
 CPlayer::CPlayer(ACCOUNTID accountId, CClientSession * pSession)
 {
@@ -19,6 +20,11 @@ CPlayer::CPlayer(ACCOUNTID accountId, CClientSession * pSession)
 	m_serverFarmID = 0;
 	m_serverChannelID = 0;
 	m_characterSelectId = 0;
+	m_bIsSecondary = false;
+	m_secondaryCharId = 0;
+	m_principalCharId = 0;
+	m_bFrozen = false;
+	m_bMovingToGame = false;
 	SetGM(false);
 
 	m_byPremiumSlotCount = 0;
@@ -55,8 +61,24 @@ void CPlayer::LoadFromDBProc(QueryResultVector & results, ACCOUNTID accountID)
 
 	if (results.size() > 0)
 	{
-		if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
+		if (g_PlrMgr->IsRegistered(this) == false || GetSession() == NULL)
 		{
+			return;
+		}
+
+		if (results[0].failed)
+		{
+			ERR_LOG(LOG_USER, "Account: %u character list query failed", accountID);
+			CNtlPacket packet(sizeof(sCU_CHARACTER_LOAD_RES));
+			sCU_CHARACTER_LOAD_RES * pres = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
+			pres->wOpCode = CU_CHARACTER_LOAD_RES;
+			pres->wResultCode = CHARACTER_DB_QUERY_FAIL;
+			pres->byPremiumSlotCount = 0;
+			pres->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
+			pres->serverFarmId = GetServerFarmID();
+			packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
+			g_pApp->Send(GetSessionHandle(), &packet);
+			DisableLoadCharInfo(true);
 			return;
 		}
 
@@ -162,7 +184,7 @@ void CPlayer::LoadFromDBProc(QueryResultVector & results, ACCOUNTID accountID)
 
 void CPlayer::LoadFromDBProcSecond(QueryResultVector & results, ACCOUNTID accountID)
 {
-	if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
+	if (g_PlrMgr->IsRegistered(this) == false || GetSession() == NULL)
 	{
 		return;
 	}
@@ -263,13 +285,26 @@ void CPlayer::LoadFromDBProcSecond(QueryResultVector & results, ACCOUNTID accoun
 
 void CPlayer::LoadFromDBProcEnd(QueryResultVector & results, ACCOUNTID accountID)
 {
-	if (g_PlrMgr->GetPlayer(accountID) == NULL || GetSession() == NULL)
+	if (g_PlrMgr->IsRegistered(this) == false || GetSession() == NULL)
 	{
 		return;
 	}
 
 	QueryResult *res = results[0].result;
-	if (res)
+	if (results[0].failed || !res)
+	{
+		ERR_LOG(LOG_USER, "Account: %u account load query failed", accountID);
+		CNtlPacket packet(sizeof(sCU_CHARACTER_LOAD_RES));
+		sCU_CHARACTER_LOAD_RES * pres = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
+		pres->wOpCode = CU_CHARACTER_LOAD_RES;
+		pres->wResultCode = CHARACTER_DB_QUERY_FAIL;
+		pres->byPremiumSlotCount = 0;
+		pres->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
+		pres->serverFarmId = GetServerFarmID();
+		packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
+		g_pApp->Send(GetSessionHandle(), &packet);
+	}
+	else
 	{
 		Field *f = res->Fetch();
 
@@ -280,11 +315,25 @@ void CPlayer::LoadFromDBProcEnd(QueryResultVector & results, ACCOUNTID accountID
 		sCU_CHARACTER_LOAD_RES * pres = (sCU_CHARACTER_LOAD_RES *)packet.GetPacketData();
 		pres->wOpCode = CU_CHARACTER_LOAD_RES;
 		pres->wResultCode = 200; // CHARACTER_SUCCESS;
+		if (IsSecondary())
+		{
+			if (m_byCharCount < 2)
+				pres->wResultCode = CHARACTER_CHAR_WHEEL_NO_OTHER_CHAR;
+			else if (HasCharacter(GetSecondaryCharId()) == false)
+				pres->wResultCode = CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED;
+		}
 		pres->byPremiumSlotCount = m_byPremiumSlotCount;
 		pres->bySlotBasic = CREATE_CHAR_BASIC_SLOT;
 		pres->serverFarmId = GetServerFarmID();
 		packet.SetPacketLen(sizeof(sCU_CHARACTER_LOAD_RES));
 		g_pApp->Send(GetSessionHandle(), &packet);
+
+		if (pres->wResultCode != CHARACTER_SUCCESS)
+		{
+			if (GetSession())
+				GetSession()->Disconnect(false);
+			return;
+		}
 
 		m_bIsCharLoaded = true;
 	}

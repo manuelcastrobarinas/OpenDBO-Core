@@ -15,6 +15,7 @@ void AsyncQuery::AddQuery(const char * format, ...)
 	va_end(ap);
 	res.query = _strdup(buffer);
 	res.result = NULL;
+	res.failed = false;
 	queries.push_back(res);
 }
 
@@ -27,6 +28,8 @@ bool AsyncQuery::Perform()
 		for (std::vector<AsyncQueryResult>::iterator itr = queries.begin(); itr != queries.end(); ++itr)
 		{
 			itr->result = db->FQuery(itr->query, conn);
+			// LastQueryFailed is thread_local on the DB thread; the callback runs later.
+			itr->failed = db->LastQueryFailed();
 		}
 
 		return true;

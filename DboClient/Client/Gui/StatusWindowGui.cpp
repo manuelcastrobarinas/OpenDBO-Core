@@ -575,7 +575,7 @@ VOID CStatusAvatarTab::UpdateStatData(VOID)
 	}
 	else
 	{
-		m_pstbStat[EXP_CUR]->SetText("MAX EXP");
+		m_pstbStat[EXP_CUR]->SetText( GetDisplayStringManager()->GetString( "DST_STATUS_MAX_EXP" ) );
 		m_pstbStat[EXP_MAX]->Clear();
 	}
 

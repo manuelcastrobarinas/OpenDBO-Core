@@ -76,8 +76,8 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 
 
 	m_pStbFps = (gui::CStaticBox*)GetComponent("stbFpsTitle");
-	m_pStbFps->SetText(L"FPS Limit");
-	m_pStbFps->SetToolTip(L"FPS Limit");
+	m_pStbFps->SetText( GetDisplayStringManager()->GetString( "DST_OPTION_GRAPHIC_FPS" ) );
+	m_pStbFps->SetToolTip( GetDisplayStringManager()->GetString( "DST_OPTION_TOOLTIP_FPS" ) );
 	m_pScbFps = (gui::CScrollBar*)GetComponent("scbFps");
 	m_pScbFps->GetIncreaseButton()->SetClippingMode(TRUE);
 	m_pScbFps->GetDecreaseButton()->SetClippingMode(TRUE);
@@ -86,7 +86,7 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 	// FPS limiter checkbox: checked = limiter on (slider enabled),
 	// unchecked = unlocked (slider disabled and dimmed).
 	m_pChkFpsLimit = (gui::CButton*)GetComponent("chkUnlimitedFps");
-	m_pChkFpsLimit->SetToolTip(L"Enable FPS Limit");
+	m_pChkFpsLimit->SetToolTip( GetDisplayStringManager()->GetString( "DST_OPTION_TOOLTIP_FPS_ENABLE" ) );
 	m_slotFpsLimitToggled = m_pChkFpsLimit->SigToggled().Connect(this, &COptionGraphic::OnFpsLimitToggled);
 
 	m_slotFpsSliderMoved = m_pScbFps->SigSliderMoved().Connect(this, &COptionGraphic::OnFpsSliderMoved);
@@ -278,8 +278,8 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 	m_pBtnVSync = static_cast<gui::CButton*>(GetComponent("btnVSync"));
 	if (m_pBtnVSync)
 	{
-		m_pBtnVSync->SetText(L"VSync");
-		m_pBtnVSync->SetToolTip(L"Wait for the monitor refresh: removes tearing, caps the frame rate at the refresh rate");
+		m_pBtnVSync->SetText( GetDisplayStringManager()->GetString( "DST_OPTION_GRAPHIC_VSYNC" ) );
+		m_pBtnVSync->SetToolTip( GetDisplayStringManager()->GetString( "DST_OPTION_TOOLTIP_VSYNC" ) );
 		m_pBtnVSync->SetTextStyle(COMP_TEXT_LEFT);
 		m_pBtnVSync->SetTextCoord(17, 0);
 	}
@@ -289,7 +289,7 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 	m_pCbbAnisotropy = static_cast<gui::CComboBox*>(GetComponent("cbbAnisotropy"));
 	if (m_pStbAnisotropy && m_pCbbAnisotropy)
 	{
-		m_pStbAnisotropy->SetText(L"Anisotropic Filter");
+		m_pStbAnisotropy->SetText( GetDisplayStringManager()->GetString( "DST_OPTION_GRAPHIC_ANISOTROPIC" ) );
 		m_pCbbAnisotropy->GetButton()->SetClippingMode(TRUE);
 		m_pCbbAnisotropy->GetStaticBox()->SetClippingMode(TRUE);
 		m_pCbbAnisotropy->GetListBox()->SetClippingMode(TRUE);
@@ -299,7 +299,7 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 		m_pCbbAnisotropy->AddItem(L"8x", 8);
 		m_pCbbAnisotropy->AddItem(L"16x", 16);
 		m_pCbbAnisotropy->SetMaxVisibleItems(5);
-		m_pCbbAnisotropy->SetToolTip(L"Anisotropic filtering: keeps ground and wall textures sharp at an angle");
+		m_pCbbAnisotropy->SetToolTip( GetDisplayStringManager()->GetString( "DST_OPTION_TOOLTIP_ANISOTROPIC" ) );
 		m_slotAnisotropyListToggled = m_pCbbAnisotropy->SigListToggled().Connect(this, &COptionGraphic::OnListToggled);
 	}
 	else

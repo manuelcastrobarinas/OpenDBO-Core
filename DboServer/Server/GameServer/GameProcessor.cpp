@@ -18,6 +18,7 @@
 #include "ExpEvent.h"
 #include "BusSystem.h"
 #include "HoneyBeeEvent.h"
+#include "CharWheelGame.h"
 #include "FairyEvent.h"
 #include "TickStats.h"
 #include "ObjectManager.h"
@@ -106,6 +107,7 @@ void CGameProcessor::Run(DWORD dwTickCount)
 		QueryPerformanceCounter(&rTrade);
 
 		m_pGameMainRef->TickProcess(dwTickDiff, fMultiple, &rWorld, &rObject, &rSpawn);
+		g_pCharWheelGame->TickProcess(m_dwTickCount);
 
 		if (app->IsDojoChannel())
 		{

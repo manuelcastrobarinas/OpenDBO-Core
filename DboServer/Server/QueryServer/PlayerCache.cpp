@@ -6,6 +6,8 @@
 #include "NtlPacketQC.h"
 #include "Utils.h"
 #include "Repository/ItemRepository.h"
+#include "NtlResultCode.h"
+#include "NtlLog.h"
 
 
 bool sortByPlace(const sITEM_DATA *lhs, const sITEM_DATA *rhs) { return lhs->byPlace < rhs->byPlace; }
@@ -47,6 +49,20 @@ void CAccountCache::Destroy()
 
 void CAccountCache::OnLoadAccountInfo(QueryResultVector & results)
 {
+	if (results.size() > 0 && results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "OnLoadAccountInfo query failed account=%u", m_accountID);
+		CNtlPacket pQry(sizeof(sQC_CHARACTER_LOAD_RES));
+		sQC_CHARACTER_LOAD_RES * qRes = (sQC_CHARACTER_LOAD_RES *)pQry.GetPacketData();
+		qRes->wOpCode = QC_CHARACTER_LOAD_RES;
+		qRes->wResultCode = CHARACTER_DB_QUERY_FAIL;
+		qRes->accountId = this->m_accountID;
+		qRes->byCount = 0;
+		pQry.SetPacketLen(sizeof(sQC_CHARACTER_LOAD_RES));
+		g_pApp->Send(GetSession(), &pQry);
+		return;
+	}
+
 	QueryResult* qrAccountInfo = results[0].result;
 	if (qrAccountInfo)
 	{
@@ -103,6 +119,7 @@ void CAccountCache::OnLoadAccountInfo(QueryResultVector & results)
 	CNtlPacket pQry(sizeof(sQC_CHARACTER_LOAD_RES));
 	sQC_CHARACTER_LOAD_RES * qRes = (sQC_CHARACTER_LOAD_RES *)pQry.GetPacketData();
 	qRes->wOpCode = QC_CHARACTER_LOAD_RES;
+	qRes->wResultCode = CHARACTER_SUCCESS;
 	qRes->accountId = this->m_accountID;
 	pQry.SetPacketLen(sizeof(sQC_CHARACTER_LOAD_RES));
 	g_pApp->Send(GetSession(), &pQry);
@@ -924,6 +941,20 @@ void CPlayerCache::SendBankItemLoad()
 
 void CPlayerCache::OnLoadPcData(QueryResultVector & results)
 {
+	if (results.size() > 0 && results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "OnLoadPcData query failed char=%u", m_sPcData.charId);
+		CNtlPacket packet(sizeof(sQG_PC_DATA_LOAD_RES));
+		sQG_PC_DATA_LOAD_RES * res = (sQG_PC_DATA_LOAD_RES *)packet.GetPacketData();
+		res->wOpCode = QG_PC_DATA_LOAD_RES;
+		res->wResultCode = GAME_FAIL;
+		res->accountId = m_accountID;
+		res->sPcData.charId = m_sPcData.charId;
+		packet.SetPacketLen(sizeof(sQG_PC_DATA_LOAD_RES));
+		g_pApp->Send(GetSession(), &packet);
+		return;
+	}
+
 	//CHARACTER INFO
 	QueryResult* qrCharacterInfo = results[0].result;
 	if (qrCharacterInfo)
@@ -1151,6 +1182,23 @@ void CPlayerCache::OnLoadPcData(QueryResultVector & results)
 
 void CPlayerCache::OnLoadPcData2(QueryResultVector & results)
 {
+	for (size_t i = 0; i < results.size(); ++i)
+	{
+		if (results[i].failed)
+		{
+			ERR_LOG(LOG_USER, "OnLoadPcData2 query %u failed char=%u", (unsigned)i, m_sPcData.charId);
+			CNtlPacket packet(sizeof(sQG_PC_DATA_LOAD_RES));
+			sQG_PC_DATA_LOAD_RES * res = (sQG_PC_DATA_LOAD_RES *)packet.GetPacketData();
+			res->wOpCode = QG_PC_DATA_LOAD_RES;
+			res->wResultCode = GAME_FAIL;
+			res->accountId = m_accountID;
+			res->sPcData.charId = m_sPcData.charId;
+			packet.SetPacketLen(sizeof(sQG_PC_DATA_LOAD_RES));
+			g_pApp->Send(GetSession(), &packet);
+			return;
+		}
+	}
+
 	if (QueryResult* qrItemInfo = results[0].result)
 	{
 		do

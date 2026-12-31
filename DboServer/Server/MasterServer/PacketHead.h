@@ -22,3 +22,4 @@
 
 
 #include "NtlResultCode.h"
+#include "NtlCharWheel.h"

@@ -40,6 +40,17 @@ void CCharServerSession::RecvCreateCharReq(CNtlPacket * pPacket, CQueryServer* a
 
 	//check if char name already exist
 	smart_ptr<QueryResult> namecheck = g_pCharacterRepository->GetByName(req->awchCharName);
+	if (GetCharDB.LastQueryFailed())
+	{
+		CNtlPacket packet(sizeof(sQC_CHARACTER_ADD_RES));
+		sQC_CHARACTER_ADD_RES * res = (sQC_CHARACTER_ADD_RES *)packet.GetPacketData();
+		res->wOpCode = QC_CHARACTER_ADD_RES;
+		res->accountId = req->accountId;
+		res->wResultCode = CHARACTER_DB_QUERY_FAIL;
+		packet.SetPacketLen(sizeof(sQC_CHARACTER_ADD_RES));
+		app->Send(GetHandle(), &packet);
+		return;
+	}
 	if (namecheck)
 	{
 		CNtlPacket packet(sizeof(sQC_CHARACTER_ADD_RES));

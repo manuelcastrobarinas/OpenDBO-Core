@@ -1297,6 +1297,28 @@ struct sSUMMON_PET_PROFILE : public sPET_PROFILE
 	WORD			wCurEP;
 };
 
+//-----------------------------------------------------------------------------------
+// Default ally (rueda, bloque A). El cliente viejo lo pinta como PC.
+//-----------------------------------------------------------------------------------
+struct sDEFAULT_ALLY_BRIEF
+{
+	HOBJECT			hOwner;
+	CHARACTERID		templateId;
+	TBLIDX			pcTblidx;
+	BYTE			byLevel;
+	BYTE			byTemplate;		// 1 curandero, 2 tanque
+	BYTE			bySlot;			// 1 izquierda, 2 derecha
+	bool			bIsAdult;
+	WCHAR			awchName[NTL_MAX_SIZE_CHAR_NAME + 1];
+	sPC_SHAPE		sPcShape;
+	int				curLp;
+	int				maxLp;
+	WORD			wCurEP;
+	WORD			wMaxEP;
+	float			fLastRunSpeed;
+	BYTE			bySizeRate;
+};
+
 
 //-----------------------------------------------------------------------------------
 // Summon Pet Character ( ITEM PET )

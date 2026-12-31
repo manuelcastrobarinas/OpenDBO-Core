@@ -295,9 +295,11 @@
     <ClCompile Include="Gui\InterfaceShakeGui.cpp" />
     <ClCompile Include="Gui\ItemChangeBattleAttributeGui.cpp" />
     <ClCompile Include="Gui\SmithyGui.cpp" />
+    <ClCompile Include="Gui\MaterialDisassembleGui.cpp" />
     <ClCompile Include="Gui\DwcFieldListGui.cpp" />
     <ClCompile Include="Gui\EventRewardMainGui.cpp" />
     <ClCompile Include="Gui\ChipFusionGui.cpp" />
+    <ClCompile Include="Gui\CharWheelGui.cpp" />
     <ClCompile Include="Gui\EventRewardSubGui.cpp" />
     <ClCompile Include="Gui\DwcChallengeGui.cpp" />
     <ClCompile Include="Gui\DwcRewardGui.cpp" />
@@ -475,7 +477,9 @@
     <ClCompile Include="Main\DboEventHandler.cpp" />
     <ClCompile Include="Main\DboExceptionHandler.cpp" />
     <ClCompile Include="Main\DboExtraErrorReport.cpp" />
+    <ClCompile Include="Main\CharWheelSession.cpp" />
     <ClCompile Include="Main\DboGlobal.cpp" />
+    <ClCompile Include="Main\DboLocalization.cpp" />
     <ClCompile Include="Main\DboLogic.cpp" />
     <ClCompile Include="Main\DboLogic_ItemMove.cpp" />
     <ClCompile Include="Main\DboLogic_String.cpp" />
@@ -678,9 +682,11 @@
     <ClInclude Include="Gui\InterfaceShakeGui.h" />
     <ClInclude Include="Gui\ItemChangeBattleAttributeGui.h" />
     <ClInclude Include="Gui\SmithyGui.h" />
+    <ClInclude Include="Gui\MaterialDisassembleGui.h" />
     <ClInclude Include="Gui\DwcFieldListGui.h" />
     <ClInclude Include="Gui\EventRewardMainGui.h" />
     <ClInclude Include="Gui\ChipFusionGui.h" />
+    <ClInclude Include="Gui\CharWheelGui.h" />
     <ClInclude Include="Gui\EventRewardSubGui.h" />
     <ClInclude Include="Gui\DwcChallengeGui.h" />
     <ClInclude Include="Gui\DwcRewardGui.h" />
@@ -849,7 +855,9 @@
     <ClInclude Include="Main\DboEventHandler.h" />
     <ClInclude Include="Main\DboExceptionHandler.h" />
     <ClInclude Include="Main\DboExtraErrorReport.h" />
+    <ClInclude Include="Main\CharWheelSession.h" />
     <ClInclude Include="Main\DboGlobal.h" />
+    <ClInclude Include="Main\DboLocalization.h" />
     <ClInclude Include="Main\DboLogic.h" />
     <ClInclude Include="Main\DboPacketGenerator.h" />
     <ClInclude Include="Main\DboPacketHandler.h" />

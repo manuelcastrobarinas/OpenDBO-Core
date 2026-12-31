@@ -133,6 +133,12 @@ void CPlayer::LoadFromDBProc(QueryResultVector & results)
 	}
 
 	//friend & blacklist info
+	if (results.size() > 0 && results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "Player %u friend list query failed", GetCharID());
+		return;
+	}
+
 	QueryResult *result = results[0].result;
 	if (result)
 	{
@@ -210,6 +216,12 @@ void CPlayer::LoadFromLogDBProc(QueryResultVector & results)
 	if (g_pPlayerManager->FindPlayerWithCharID(GetCharID()) == NULL)
 	{
 		ERR_LOG(LOG_USER, "Player %u not found in player map", GetCharID());
+		return;
+	}
+
+	if (results.size() > 0 && results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "Player %u mute_log query failed", GetCharID());
 		return;
 	}
 

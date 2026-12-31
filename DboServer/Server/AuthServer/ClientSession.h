@@ -4,6 +4,7 @@
 #include "NtlSharedType.h"
 #include "NtlSharedDef.h"
 #include "NtlLoginProof.h"
+#include "NtlCharWheel.h"
 
 //#include "NtlPacketEncoder_RandKeyNew.h"
 
@@ -52,19 +53,30 @@ public:
 	void						SendLoginDcReq(CNtlPacket * pPacket, CAuthServer * app);
 	void						RecvLoginChallengeReq(CNtlPacket * pPacket, CAuthServer * app);
 	void						RecvLoginProofReq(CNtlPacket * pPacket, CAuthServer * app);
+	void						RecvCharWheelLoginProofReq(CNtlPacket * pPacket, CAuthServer * app);
 
 	const BYTE*					GetServerProof() const { return m_challenge.abyServerProof; }
+	bool						IsWheelSecondary() const { return m_bWheelSecondary; }
+	CHARACTERID					GetWheelSecondaryCharId() const { return m_wheelSecondaryCharId; }
+	CHARACTERID					GetWheelPrincipalCharId() const { return m_wheelPrincipalCharId; }
+	const BYTE*					GetWheelToken() const { return m_abyWheelToken; }
+	ACCOUNTID					GetAccountID() const { return AccountID; }
 
 private:
 
 	WORD						CheckLogin(const char* username, WORD wLVersion, WORD wRVersion, CAuthServer * app, sDBO_SERVER_INFO*& rpCharServer);
 	WORD						EnterAccount(Field* fields, const WCHAR* awchUserId, const char* username, sDBO_SERVER_INFO* pCharServer, CAuthServer * app);
+	WORD						EnterWheelAccount(Field* fields, const WCHAR* awchUserId, const char* username, sDBO_SERVER_INFO* pCharServer, CAuthServer * app, CHARACTERID secondaryCharId, const BYTE* pToken);
 	void						SendLoginFail(const char* username, WORD resultcode, CAuthServer * app);
 
 private:
 //	CNtlPacketEncoder_RandKeyNew	m_packetEncoder;
 
 	ACCOUNTID		AccountID;
+	bool						m_bWheelSecondary;
+	CHARACTERID					m_wheelSecondaryCharId;
+	CHARACTERID					m_wheelPrincipalCharId;
+	BYTE						m_abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
 
 	BYTE						m_byLoginTrys;
 

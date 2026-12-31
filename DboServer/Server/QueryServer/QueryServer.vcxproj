@@ -118,6 +118,7 @@
     <ClInclude Include="ItemManager.h" />
     <ClInclude Include="MasterServerSession.h" />
     <ClInclude Include="PlayerCache.h" />
+    <ClInclude Include="QueryDispatchLock.h" />
     <ClInclude Include="QueryServer.h" />
     <ClInclude Include="Repository\AccountRepository.h" />
     <ClInclude Include="Repository\AuctionHouseRepository.h" />

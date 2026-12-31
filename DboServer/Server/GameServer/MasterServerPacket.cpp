@@ -11,6 +11,9 @@
 #include "GameMain.h"
 #include "SummonPet.h"
 #include "freebattle.h"
+#include "CharWheelGame.h"
+#include "ClientSession.h"
+#include "NtlCharWheel.h"
 
 
 
@@ -128,11 +131,27 @@ void CMasterServerSession::RecvUserLogin(CNtlPacket * pPacket)
 
 	sMG_LOGIN_RES * req = (sMG_LOGIN_RES*)pPacket->GetPacketData();
 
-	CPlayer* player = g_pObjectManager->FindByAccount(req->accountId);
+	CPlayer* player = g_pCharWheelGame->FindPendingLogin(req->accountId);
+	if (player == NULL)
+		player = g_pObjectManager->FindByAccount(req->accountId);
 	if(player && player->GetClientSession())
 	{
 		if(req->wResultCode == GAME_SUCCESS)
 		{
+			if (player->IsCharWheelSecondary())
+			{
+				ACCOUNTID accountId = 0;
+				CHARACTERID principalCharId = 0;
+				CHARACTERID secondaryCharId = 0;
+				BYTE abyAuthProof[NTL_MAX_SIZE_AUTH_KEY] = { 0 };
+				g_pCharWheelGame->TakeSecondaryEnter(player->GetID(), accountId, principalCharId, secondaryCharId, abyAuthProof);
+				g_pCharWheelGame->SendEnterSecondaryRes(player->GetClientSession(), player, GAME_SUCCESS, req->abyServerProof);
+				player->SendLoadPcDataReq();
+				g_pCharWheelGame->NotifyMasterSecondaryEnter(player->GetAccountID(), player->GetCharWheelPrincipalId(), player->GetCharID());
+				g_pCharWheelGame->ClearPendingLogin(req->accountId);
+				return;
+			}
+
 			CNtlPacket packet(sizeof(sGU_GAME_ENTER_RES));
 			sGU_GAME_ENTER_RES * res = (sGU_GAME_ENTER_RES *)packet.GetPacketData();
 			res->wOpCode = GU_GAME_ENTER_RES;
@@ -144,12 +163,18 @@ void CMasterServerSession::RecvUserLogin(CNtlPacket * pPacket)
 			if (app->Send(player->GetClientSessionID(), &packet) == NTL_SUCCESS)
 			{
 				player->SendLoadPcDataReq();
+				g_pCharWheelGame->ClearPendingLogin(req->accountId);
 				return;
 			}
 		}
 		else
 		{
+			if (player->IsCharWheelSecondary())
+				g_pCharWheelGame->SendEnterSecondaryRes(player->GetClientSession(), player, req->wResultCode, NULL);
 			player->GetClientSession()->Disconnect(false);
+			g_pCharWheelGame->ClearPendingLogin(req->accountId);
+			if (player->IsCharWheelSecondary())
+				return;
 		}
 	}
 
@@ -301,4 +326,81 @@ void CMasterServerSession::RecvCharServerTeleportRes(CNtlPacket * pPacket)
 			player->CancelServerTeleport();
 		}
 	}
+}
+
+void CMasterServerSession::RecvCharWheelTokenRes(CNtlPacket * pPacket)
+{
+	sMG_CHAR_WHEEL_TOKEN_RES* req = (sMG_CHAR_WHEEL_TOKEN_RES*)pPacket->GetPacketData();
+	CPlayer* player = g_pObjectManager->GetPC(req->gameHandle);
+	if (player == NULL)
+		player = g_pObjectManager->FindPrincipalByAccount(req->accountId);
+	if (player == NULL || player->IsCharWheelSecondary())
+		return;
+
+	WORD wCode = req->wResultCode;
+	if (wCode == AUTH_CHAR_WHEEL_NO_OTHER_CHAR)
+		wCode = GAME_CHAR_WHEEL_NO_OTHER_CHAR;
+	else if (wCode == AUTH_CHAR_WHEEL_CHAR_NOT_OWNED)
+		wCode = GAME_CHAR_WHEEL_CHAR_NOT_OWNED;
+	g_pCharWheelGame->SendTokenRes(player, wCode, req->secondaryCharId, req->abyWheelToken);
+}
+
+void CMasterServerSession::RecvCharWheelValidateRes(CNtlPacket * pPacket)
+{
+	sMG_CHAR_WHEEL_VALIDATE_RES* req = (sMG_CHAR_WHEEL_VALIDATE_RES*)pPacket->GetPacketData();
+	CPlayer* player = g_pObjectManager->GetPC(req->gameHandle);
+	if (player == NULL || !player->IsCharWheelSecondary())
+		return;
+
+	if (req->wResultCode != GAME_SUCCESS && req->wResultCode != AUTH_SUCCESS && req->wResultCode != RESULT_SUCCESS)
+	{
+		WORD wGameCode = GAME_CHAR_WHEEL_TOKEN_INVALID;
+		if (req->wResultCode == AUTH_CHAR_WHEEL_SECONDARY_LIMIT || req->wResultCode == GAME_CHAR_WHEEL_SECONDARY_LIMIT)
+			wGameCode = GAME_CHAR_WHEEL_SECONDARY_LIMIT;
+		else if (req->wResultCode == AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE || req->wResultCode == GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE)
+			wGameCode = GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+		else if (req->wResultCode == AUTH_CHAR_WHEEL_NO_OTHER_CHAR)
+			wGameCode = GAME_CHAR_WHEEL_NO_OTHER_CHAR;
+		else if (req->wResultCode == AUTH_CHAR_WHEEL_CHAR_NOT_OWNED)
+			wGameCode = GAME_CHAR_WHEEL_CHAR_NOT_OWNED;
+		else if (req->wResultCode >= GAME_SUCCESS)
+			wGameCode = req->wResultCode;
+
+		g_pCharWheelGame->SendEnterSecondaryRes(player->GetClientSession(), player, wGameCode, NULL);
+		if (player->GetClientSession())
+			player->GetClientSession()->Disconnect(false);
+		g_pCharWheelGame->ClearPendingLogin(req->accountId);
+		return;
+	}
+
+	// rf1master: la auth key de la secundaria no vive en CheckAuthKey(accountId).
+	// El enter de Game se cierra con VALIDATE_RES, sin GM_LOGIN_REQ.
+	ACCOUNTID accountId = 0;
+	CHARACTERID principalCharId = 0;
+	CHARACTERID secondaryCharId = 0;
+	BYTE abyAuthProof[NTL_MAX_SIZE_AUTH_KEY] = { 0 };
+	g_pCharWheelGame->TakeSecondaryEnter(player->GetID(), accountId, principalCharId, secondaryCharId, abyAuthProof);
+
+	g_pCharWheelGame->SendEnterSecondaryRes(player->GetClientSession(), player, GAME_SUCCESS, req->abyServerProof);
+	player->SendLoadPcDataReq();
+	g_pCharWheelGame->NotifyMasterSecondaryEnter(player->GetAccountID(), player->GetCharWheelPrincipalId(), player->GetCharID());
+	g_pCharWheelGame->ClearPendingLogin(req->accountId);
+}
+
+void CMasterServerSession::RecvCharWheelKickSecondariesNfy(CNtlPacket * pPacket)
+{
+	sMG_CHAR_WHEEL_KICK_SECONDARIES_NFY* req = (sMG_CHAR_WHEEL_KICK_SECONDARIES_NFY*)pPacket->GetPacketData();
+	g_pCharWheelGame->KickSecondaries(req->accountId, req->principalCharId, req->byReason);
+}
+
+void CMasterServerSession::RecvCharWheelFreezeNfy(CNtlPacket * pPacket)
+{
+	sMG_CHAR_WHEEL_FREEZE_NFY* req = (sMG_CHAR_WHEEL_FREEZE_NFY*)pPacket->GetPacketData();
+	g_pCharWheelGame->FreezeAccount(req->accountId, req->principalCharId);
+}
+
+void CMasterServerSession::RecvCharWheelUnfreezeNfy(CNtlPacket * pPacket)
+{
+	sMG_CHAR_WHEEL_UNFREEZE_NFY* req = (sMG_CHAR_WHEEL_UNFREEZE_NFY*)pPacket->GetPacketData();
+	g_pCharWheelGame->UnfreezeAccount(req->accountId, req->principalCharId);
 }

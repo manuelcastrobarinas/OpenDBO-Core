@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "DatabaseTaskRun.h"
 #include "QueryServer.h"
+#include "QueryDispatchLock.h"
 
 static CNtlMutex* taskRunMutex;
 
@@ -28,12 +29,15 @@ void CDatabaseTaskRun::Run()
 {
 	while (IsRunnable())
 	{
-		taskRunMutex->Lock();
+		{
+			CQueryDispatchGuard dispatchGuard;
+			taskRunMutex->Lock();
 
-		GetCharDB.QueryTaskRun();
-		GetAccDB.QueryTaskRun();
+			GetCharDB.QueryTaskRun();
+			GetAccDB.QueryTaskRun();
 
-		taskRunMutex->Unlock();
+			taskRunMutex->Unlock();
+		}
 
 		Wait(1);
 

@@ -2,6 +2,8 @@
 #include "RankBattle.h"
 #include "NtlPacketTU.h"
 #include "ChatServer.h"
+#include "NtlLog.h"
+#include "NtlResultCode.h"
 
 
 CRankBattle::CRankBattle()
@@ -47,7 +49,11 @@ void CRankBattle::OnLoadRankBattleList(QueryResultVector & results, HSESSION hSe
 	sData.Init(1023);
 
 
-	if (results[0].result)
+	if (results.size() > 0 && results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "rank battle list query failed");
+	}
+	else if (results[0].result)
 	{
 		do
 		{
@@ -77,7 +83,7 @@ void CRankBattle::OnLoadRankBattleList(QueryResultVector & results, HSESSION hSe
 	CNtlPacket packet(wPacketSize);
 	sTU_RANKBATTLE_RANK_LIST_RES * res = (sTU_RANKBATTLE_RANK_LIST_RES *)packet.GetPacketData();
 	res->wOpCode = TU_RANKBATTLE_RANK_LIST_RES;
-	res->wResultCode = CHAT_SUCCESS;
+	res->wResultCode = (results.size() > 0 && results[0].failed) ? COMMUNITY_FAIL : CHAT_SUCCESS;
 	res->dwPage = dwPage;
 	res->byCompareDay = byCompareDay;
 	res->byRankInfoCount = byListNum;
@@ -139,7 +145,11 @@ void CRankBattle::OnLoadRankBattleListFindName(QueryResultVector & results, HSES
 			Field* f = results[0].result->Fetch();
 
 			smart_ptr<QueryResult> pPlayer = GetCharDB.Query("SELECT char_name, level, class, guild_name FROM characters WHERE id=%u LIMIT 1", f[0].GetUInt32());
-			if (pPlayer)
+			if (GetCharDB.LastQueryFailed())
+			{
+				ERR_LOG(LOG_USER, "rank battle character lookup query failed");
+			}
+			else if (pPlayer)
 			{
 				Field* i = pPlayer->Fetch();
 				if (i)

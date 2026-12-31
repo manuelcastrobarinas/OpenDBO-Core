@@ -18,7 +18,7 @@ int CBotAiCondition_PetFollow_Teleport::OnUpdate(DWORD dwTickDiff, float fMultip
 	if (!GetBot()->IsMoveAble())
 		return m_status;
 
-	if (GetBot()->GetObjType() != OBJTYPE_SUMMON_PET)
+	if (GetBot()->GetObjType() != OBJTYPE_SUMMON_PET && GetBot()->GetObjType() != OBJTYPE_DEFAULT_ALLY)
 	{
 		m_status = FAILED;
 		return m_status;
@@ -39,7 +39,7 @@ int CBotAiCondition_PetFollow_Teleport::OnUpdate(DWORD dwTickDiff, float fMultip
 		return m_status;
 	}
 
-	if (pPet->IsInRange(pOwner, (float)CSummonPet::TELEPORT_BEGIN_DISTANCE_IN_METERS))
+	if (pPet->IsInRange(pOwner, pPet->GetTeleportFollowDistance()))
 		return m_status;
 
 	if (GetBot()->GetBotController()->ChangeControlState_Teleporting(pOwner->GetWorldID(), pOwner->GetWorldTblidx(), pOwner->GetCurLoc(), pOwner->GetCurDir()))

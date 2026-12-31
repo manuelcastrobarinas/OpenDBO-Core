@@ -49,6 +49,7 @@
 #include "ItemChangeBattleAttributeGui.h"
 #include "ItemUpgradeGui.h"
 #include "SmithyGui.h"
+#include "MaterialDisassembleGui.h"
 #include "WareHouseGui.h"
 #include "CautionNotifyGui.h"
 #include "TerritoryNotifyGui.h"
@@ -159,6 +160,7 @@
 #include "EventRewardMainGui.h"
 #include "ChipFusionGui.h"
 #include "EventRewardSubGui.h"
+#include "CharWheelGui.h"
 #include "DwcBackGroundGui.h"
 #include "UltimateDungeonGui.h"
 #include "HoiPoiMixCraftGui.h"
@@ -263,6 +265,7 @@ CGameGuiGroup::CGameGuiGroup()
 , m_pItemChangeBattleAttribute(NULL)
 , m_pItemUpgrade(NULL)
 , m_pSmithy(NULL)
+, m_pMaterialDisassemble(NULL)
 , m_pWarehouseBar(NULL)
 , m_pWarehouse_1(NULL)
 , m_pWarehouse_2(NULL)
@@ -362,6 +365,7 @@ CGameGuiGroup::CGameGuiGroup()
 , m_pEventRewardMainGui(NULL)
 , m_pChipFusionGui(NULL)
 , m_pEventRewardSubGui(NULL)
+, m_pCharWheelGui(NULL)
 
 // Mascot
 , m_pMascotGui(NULL)
@@ -543,6 +547,9 @@ RwBool CGameGuiGroup::Create(void)
 
 	// Smithy of the upgrade npc (item disassemble)
 	AddDialog(m_pSmithy, CSmithyGui, "Smithy", DIALOG_SMITHY);
+
+	// Material disassemble window (original frm/srf; no original trigger)
+	AddDialog(m_pMaterialDisassemble, CMaterialDisassembleGui, "MaterialDisassemble", DIALOG_MATERIAL_DISASSEMBLE);
 
 	// Quest Group
 	m_pQuest = NTL_NEW CQuestGui();
@@ -865,6 +872,7 @@ RwBool CGameGuiGroup::Create(void)
 	AddDialog(m_pEventRewardMainGui, CEventRewardMainGui, "EventRewardMainGui", DIALOG_EVENTREWARD_MAIN);
 	AddDialog(m_pChipFusionGui, CChipFusionGui, "ChipFusionGui", DIALOG_CHIP_FUSION);
 	AddDialog(m_pEventRewardSubGui, CEventRewardSubGui, "EventRewardSubGui", DIALOG_EVENTREWARD_SUB);
+	AddDialog(m_pCharWheelGui, CCharWheelGui, "CharWheelGui", DIALOG_CHAR_WHEEL);
 
 
 
@@ -970,6 +978,7 @@ void CGameGuiGroup::Destroy(void)
     RemoveDialog(m_pItemChangeBattleAttribute);
 	RemoveDialog(m_pItemUpgrade);
 	RemoveDialog(m_pSmithy);
+	RemoveDialog(m_pMaterialDisassemble);
 
 	if( m_pQuest )
 	{
@@ -1070,6 +1079,7 @@ void CGameGuiGroup::Destroy(void)
 	RemoveDialog(m_pEventRewardMainGui);
 	RemoveDialog(m_pChipFusionGui);
 	RemoveDialog(m_pEventRewardSubGui);
+	RemoveDialog(m_pCharWheelGui);
 
 	// Mascot
 	RemoveDialog(m_pMascotGui);
