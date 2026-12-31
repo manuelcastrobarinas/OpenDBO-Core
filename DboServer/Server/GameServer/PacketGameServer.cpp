@@ -274,6 +274,7 @@ void CClientSession::RecvCharWheelEnterSecondaryReq(CNtlPacket *pPacket)
 	player->SetAccountID(req->accountId);
 	player->SetCharWheelSecondary(true);
 	player->SetCharWheelPrincipalId(req->principalCharId);
+	player->SetCharWheelSlot((g_pObjectManager->CountSecondariesByAccount(req->accountId) <= 1) ? (BYTE)1 : (BYTE)2);
 	player->SetClientSession(this);
 	player->SetClientSessionID(this->GetHandle());
 	this->SetPlayer(player);
@@ -317,6 +318,12 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 			return;
 		}
 		return;
+	}
+
+	if (cPlayer->IsCharWheelSecondary())
+	{
+		// D53: re-place beside the principal in case the owner moved between load and enter.
+		g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
 	}
 
 	bool bSendAvatarWorldInfo = true;

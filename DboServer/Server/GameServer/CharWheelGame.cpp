@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include "CharWheelGame.h"
 #include "GameServer.h"
+#include "GameMain.h"
+#include "World.h"
 #include "ObjectManager.h"
 #include "CPlayer.h"
 #include "ClientSession.h"
@@ -8,6 +10,8 @@
 #include "NtlPacketGM.h"
 #include "NtlPacketGQ.h"
 #include "NtlResultCode.h"
+#include "NtlCharacter.h"
+#include <math.h>
 
 CCharWheelGame::CCharWheelGame()
 {
@@ -442,4 +446,97 @@ void CCharWheelGame::NotifyMasterSecondaryLeave(ACCOUNTID accountId, CHARACTERID
 bool CCharWheelGame::IsAccountFrozen(ACCOUNTID accountId) const
 {
 	return m_mapFreeze.find(accountId) != m_mapFreeze.end();
+}
+
+bool CCharWheelGame::PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pPcData)
+{
+	if (pSecondary == NULL || !pSecondary->IsCharWheelSecondary())
+		return false;
+
+	CPlayer* pOwner = NULL;
+	if (pSecondary->GetCharWheelPrincipalId() != INVALID_CHARACTERID)
+		pOwner = g_pObjectManager->FindByChar(pSecondary->GetCharWheelPrincipalId());
+	if (pOwner == NULL)
+		pOwner = g_pObjectManager->FindPrincipalByAccount(pSecondary->GetAccountID());
+
+	if (pOwner == NULL)
+	{
+		ERR_LOG(LOG_USER, "Wheel secondary char %u: principal %u not found on this GameServer; keeping saved position",
+			pSecondary->GetCharID(), pSecondary->GetCharWheelPrincipalId());
+		return false;
+	}
+
+	if (pOwner->GetAccountID() != pSecondary->GetAccountID() || pOwner->IsCharWheelSecondary())
+	{
+		ERR_LOG(LOG_USER, "Wheel secondary char %u: principal %u is not a valid owner (account %u vs %u, secondary=%d)",
+			pSecondary->GetCharID(), pOwner->GetCharID(), pSecondary->GetAccountID(), pOwner->GetAccountID(),
+			pOwner->IsCharWheelSecondary() ? 1 : 0);
+		return false;
+	}
+
+	CWorld* pWorld = pOwner->GetCurWorld();
+	if (pWorld == NULL)
+	{
+		ERR_LOG(LOG_USER, "Wheel secondary char %u: principal %u has no valid world; keeping saved position",
+			pSecondary->GetCharID(), pOwner->GetCharID());
+		return false;
+	}
+
+	BYTE bySlot = pSecondary->GetCharWheelSlot();
+	if (bySlot != 1 && bySlot != 2)
+		bySlot = 1;
+
+	CNtlVector vOwner = pOwner->GetCurLoc();
+	CNtlVector vDir = pOwner->GetCurDir();
+	float fLen = sqrtf(vDir.x * vDir.x + vDir.z * vDir.z);
+	if (fLen < 0.001f)
+	{
+		vDir.x = 0.0f;
+		vDir.y = 0.0f;
+		vDir.z = 1.0f;
+		fLen = 1.0f;
+	}
+	vDir.x /= fLen;
+	vDir.y = 0.0f;
+	vDir.z /= fLen;
+
+	const float fSide = 2.5f;
+	const float fBack = 1.0f;
+	const float fSideSign = (bySlot == 1) ? -1.0f : 1.0f;
+	CNtlVector vSpawn;
+	vSpawn.x = vOwner.x + (-vDir.z) * (fSide * fSideSign) - vDir.x * fBack;
+	vSpawn.y = vOwner.y;
+	vSpawn.z = vOwner.z + (vDir.x) * (fSide * fSideSign) - vDir.z * fBack;
+
+	if (!pWorld->IsInBoundary(vSpawn))
+	{
+		ERR_LOG(LOG_USER, "Wheel secondary char %u: spawn offset (%.2f, %.2f, %.2f) outside world %u; using principal loc",
+			pSecondary->GetCharID(), vSpawn.x, vSpawn.y, vSpawn.z, pWorld->GetID());
+		vSpawn = vOwner;
+	}
+
+	pSecondary->SetWorldID(pOwner->GetWorldID());
+	pSecondary->SetCurLoc(vSpawn, pSecondary->GetCurWorld());
+	pSecondary->SetCurDir(vDir);
+	pSecondary->SetMapNameTblidx(pOwner->GetMapNameTblidx());
+	pSecondary->SetAirState(pOwner->GetAirState());
+
+	if (pPcData)
+	{
+		pPcData->worldId = pOwner->GetWorldID();
+		pPcData->worldTblidx = pWorld->GetIdx();
+		pPcData->fPositionX = vSpawn.x;
+		pPcData->fPositionY = vSpawn.y;
+		pPcData->fPositionZ = vSpawn.z;
+		pPcData->fDirX = vDir.x;
+		pPcData->fDirY = vDir.y;
+		pPcData->fDirZ = vDir.z;
+		pPcData->eAirState = pOwner->GetAirState();
+		pPcData->dwMapInfoIndex = pOwner->GetMapNameTblidx();
+	}
+
+	ERR_LOG(LOG_USER, "Wheel secondary char %u placed beside principal %u slot %u worldId %u worldTblidx %u loc (%.2f, %.2f, %.2f)",
+		pSecondary->GetCharID(), pOwner->GetCharID(), bySlot, pOwner->GetWorldID(), pWorld->GetIdx(),
+		vSpawn.x, vSpawn.y, vSpawn.z);
+	return true;
 }

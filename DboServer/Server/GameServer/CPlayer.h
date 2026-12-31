@@ -63,6 +63,8 @@ public:
 	bool					IsCharWheelSecondary() const { return m_bCharWheelSecondary; }
 	void					SetCharWheelPrincipalId(CHARACTERID id) { m_charWheelPrincipalId = id; }
 	CHARACTERID				GetCharWheelPrincipalId() const { return m_charWheelPrincipalId; }
+	void					SetCharWheelSlot(BYTE bySlot) { m_byCharWheelSlot = bySlot; }
+	BYTE					GetCharWheelSlot() const { return m_byCharWheelSlot; }
 	void					SetCharWheelFrozen(bool bFrozen) { m_bCharWheelFrozen = bFrozen; }
 	bool					IsCharWheelFrozen() const { return m_bCharWheelFrozen; }
 	void					SetPendingWheelEnterWorld(bool bPending) { m_bPendingWheelEnterWorld = bPending; }
@@ -86,6 +88,7 @@ private:
 	bool					m_bCharWheelFrozen;
 	bool					m_bPendingWheelEnterWorld;
 	CHARACTERID				m_charWheelPrincipalId;
+	BYTE					m_byCharWheelSlot;
 
 	bool					m_bGtUserLeaveGameSent;
 

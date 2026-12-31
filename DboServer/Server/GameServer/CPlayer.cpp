@@ -18,6 +18,7 @@
 #include "SummonPet.h"
 #include "ObjectManager.h"
 #include "DefaultAllyGame.h"
+#include "CharWheelGame.h"
 #include "NtlPacketGU.h"
 #include "item.h"
 #include "NtlRandom.h"
@@ -518,6 +519,7 @@ void CPlayer::Initialize()
 	m_bCharWheelFrozen = false;
 	m_bPendingWheelEnterWorld = false;
 	m_charWheelPrincipalId = INVALID_CHARACTERID;
+	m_byCharWheelSlot = 0;
 
 	this->pQuest = new CQuest;
 	this->pQuest->Create(this);
@@ -1079,6 +1081,11 @@ void CPlayer::RecvLoadPcDataRes(sPC_DATA * pPcData, sDBO_SERVER_CHANGE_INFO * ps
 		}
 	}
 
+	if (IsCharWheelSecondary())
+	{
+		// D53: overwrite saved BD world/position so GU_AVATAR_CHAR_INFO and Create() spawn beside the principal.
+		g_pCharWheelGame->PlaceSecondaryBesideOwner(this, pPcData);
+	}
 
 	sPC_TBLDAT* pPcTbldar = (sPC_TBLDAT*)g_pTableContainer->GetPcTable()->GetPcTbldat(pPcData->byRace, pPcData->byClass, pPcData->byGender);
 	sEXP_TBLDAT* pExpTbldat = (sEXP_TBLDAT*)g_pTableContainer->GetExpTable()->FindData(pPcData->byLevel);

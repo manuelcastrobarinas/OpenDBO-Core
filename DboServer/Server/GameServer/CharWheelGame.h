@@ -9,6 +9,7 @@
 class CPlayer;
 class CClientSession;
 class CNtlPacket;
+struct sPC_DATA;
 
 // GameServer side of the character wheel (phase 1).
 // Secondaries do not count toward MaxConnection 330, Master 95% = 313, or MAX_PC 3000.
@@ -51,6 +52,10 @@ public:
 	void			NotifyMasterSecondaryLeave(ACCOUNTID accountId, CHARACTERID secondaryCharId);
 
 	bool			IsAccountFrozen(ACCOUNTID accountId) const;
+
+	// D53: place a wheel secondary beside its principal (same world/instance).
+	// pPcData is optional: when loading, overwrite saved BD position/world before GU_AVATAR_CHAR_INFO.
+	bool			PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pPcData);
 
 private:
 	struct sFREEZE
