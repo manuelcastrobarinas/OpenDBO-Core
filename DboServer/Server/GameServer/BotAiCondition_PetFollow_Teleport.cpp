@@ -13,8 +13,6 @@ CBotAiCondition_PetFollow_Teleport::CBotAiCondition_PetFollow_Teleport(CNpc* pBo
 
 CBotAiCondition_PetFollow_Teleport::~CBotAiCondition_PetFollow_Teleport()
 {
-	if (GetBot() && GetBot()->GetObjType() == OBJTYPE_DEFAULT_ALLY)
-		RuedaSrvTrace::Log("teleport_condicion_destruida handle=%u en_lista=0 estado=%u", (unsigned)GetBot()->GetID(), (unsigned)GetBot()->GetCharStateID());
 }
 
 
