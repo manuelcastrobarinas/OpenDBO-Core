@@ -4278,6 +4278,9 @@ void CPlayer::StartTeleport(CNtlVector& destLoc, CNtlVector& destDir, WORLDID wo
 	m_bTeleportAnotherServer = bTeleportAnotherServer;
 
 	CCharacter::StartTeleport(destLoc, destDir, worldid, byTeleType);
+
+	if (!IsCharWheelSecondary())
+		g_pCharWheelGame->TeleportSecondariesWithPrincipal(this, destLoc, destDir, worldid, byTeleType);
 }
 
 void CPlayer::TeleportAnotherServer(CNtlVector & destLoc, CNtlVector & destDir, TBLIDX worldIdx, WORLDID worldid, BYTE byTeleType, BYTE byChannel, WORD wTime, bool bProposal/* = true*/)
@@ -4351,6 +4354,8 @@ void CPlayer::TeleportAnotherServer(CNtlVector & destLoc, CNtlVector & destDir, 
 	else
 	{
 		CCharacter::StartTeleport(destLoc, destDir, worldid, byTeleType);
+		if (!IsCharWheelSecondary())
+			g_pCharWheelGame->TeleportSecondariesWithPrincipal(this, destLoc, destDir, worldid, byTeleType);
 	}
 }
 

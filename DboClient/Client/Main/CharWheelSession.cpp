@@ -22,6 +22,7 @@
 #include "NtlSobPlayer.h"
 #include "NtlSLGlobal.h"
 #include "NtlTimer.h"
+#include "NtlCharacter.h"
 
 #include "DboGlobal.h"
 #include "DboPacketGenerator.h"
@@ -150,6 +151,7 @@ void CCharWheelSession::ResetSlot(sCHAR_WHEEL_SLOT& slot)
 	slot.hAuth = INVALID_HSERVER;
 	slot.hChar = INVALID_HSERVER;
 	slot.hGame = INVALID_HSERVER;
+	slot.hObject = INVALID_HOBJECT;
 	CopyStatus(slot.awchStatus, 128, L"Vacio");
 }
 
@@ -688,6 +690,14 @@ bool CCharWheelSession::SendCharReadyToSpawn(sCHAR_WHEEL_SLOT& slot)
 	return slot.pGameSender && slot.pGameSender->SendPacket(sizeof(sPacket), &sPacket);
 }
 
+bool CCharWheelSession::SendCharTeleportReq(sCHAR_WHEEL_SLOT& slot)
+{
+	sUG_CHAR_TELEPORT_REQ sPacket;
+	memset(&sPacket, 0, sizeof(sPacket));
+	sPacket.wOpCode = UG_CHAR_TELEPORT_REQ;
+	return slot.pGameSender && slot.pGameSender->SendPacket(sizeof(sPacket), &sPacket);
+}
+
 bool CCharWheelSession::SendSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot)
 {
 	sUG_CLIENT_INFO_NFY sPacket;
@@ -1002,6 +1012,54 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 				pSlot->dwLastClientInfoTick = GetTickCount();
 			return true;
 		}
+		if (wOpCode == GU_CHAR_TELEPORT_RES)
+		{
+			sGU_CHAR_TELEPORT_RES* pTp = (sGU_CHAR_TELEPORT_RES*)pData;
+			RuedaTrace::Log("sec_recv slot=%d GU_CHAR_TELEPORT_RES result=%u loc=(%.2f,%.2f,%.2f) otherServer=%d",
+				(int)(pSlot - &m_aSlot[0]), (unsigned)pTp->wResultCode, pTp->vNewLoc.x, pTp->vNewLoc.y, pTp->vNewLoc.z, pTp->bIsToMoveAnotherServer ? 1 : 0);
+			if (pTp->wResultCode != GAME_SUCCESS)
+			{
+				FailSlot(*pSlot, pTp->wResultCode, L"GU_CHAR_TELEPORT_RES fallo");
+				return true;
+			}
+			if (pTp->bIsToMoveAnotherServer)
+			{
+				FailSlot(*pSlot, GAME_FAIL, L"Teletransporte a otro servidor no soportado en secundaria");
+				return true;
+			}
+			if (!SendEnterWorld(*pSlot))
+			{
+				FailSlot(*pSlot, GAME_FAIL, L"No envia UG_ENTER_WORLD tras teletransporte");
+				return true;
+			}
+			pSlot->eState = CHAR_WHEEL_SLOT_ENTERING_WORLD;
+			pSlot->dwDeadline = GetTickCount() + WHEEL_WORLD_TIMEOUT_MS;
+			CopyStatus(pSlot->awchStatus, 128, L"Teletransporte");
+			return true;
+		}
+		if (wOpCode == GU_UPDATE_CHAR_STATE &&
+			(pSlot->eState == CHAR_WHEEL_SLOT_IN_WORLD || pSlot->eState == CHAR_WHEEL_SLOT_FROZEN))
+		{
+			sGU_UPDATE_CHAR_STATE* pUpd = (sGU_UPDATE_CHAR_STATE*)pData;
+			if (pSlot->hObject != INVALID_HOBJECT && pUpd->handle == pSlot->hObject &&
+				pUpd->sCharState.sCharStateBase.byStateID == CHARSTATE_DESPAWNING)
+			{
+				if (!SendCharTeleportReq(*pSlot))
+				{
+					FailSlot(*pSlot, GAME_FAIL, L"No envia UG_CHAR_TELEPORT_REQ");
+					return true;
+				}
+				CopyStatus(pSlot->awchStatus, 128, L"Teletransporte");
+				RuedaTrace::Log("sec_teleport slot=%d charId=%u handle=%u UG_CHAR_TELEPORT_REQ",
+					(int)(pSlot - &m_aSlot[0]), (unsigned)pSlot->secondaryCharId, (unsigned)pSlot->hObject);
+				return true;
+			}
+		}
+		if (wOpCode == GU_AVATAR_CHAR_INFO)
+		{
+			sGU_AVATAR_CHAR_INFO* pInfo = (sGU_AVATAR_CHAR_INFO*)pData;
+			pSlot->hObject = pInfo->handle;
+		}
 		// Traza: paquetes que recibe la sesion secundaria y que no se procesan como los del principal.
 		if (RuedaTrace::Active())
 		{
@@ -1171,12 +1229,11 @@ void CCharWheelSession::TickFollow(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
 
 	if (fDist >= TELEPORT_METERS)
 	{
-		// Client-side backup: ask the secondary session to move next to the leader.
-		// Authoritative StartTeleport remains a later server phase.
-		const bool bSentTp = SendSecondaryDestMove(slot, vCur, vDest);
-		RuedaTrace::Log("follow slot=%d charId=%u handle=%u encontrada=1 dist=%.2f visible=%d principal=(%.2f,%.2f,%.2f) secundaria_vista=(%.2f,%.2f,%.2f) rama=35m accion=UG_CHAR_DEST_MOVE enviado=%d destino=(%.2f,%.2f,%.2f) sender=%d",
+		// No mandar UG_CHAR_DEST_MOVE: si el principal cambio de mapa, ese destino
+		// pertenece a otro mundo. El teletransporte real lo inicia el servidor.
+		RuedaTrace::Log("follow slot=%d charId=%u handle=%u encontrada=1 dist=%.2f visible=%d principal=(%.2f,%.2f,%.2f) secundaria_vista=(%.2f,%.2f,%.2f) rama=35m accion=esperar_teletransporte no_se_envia_nada",
 			nTraceSlot, (unsigned)slot.secondaryCharId, (unsigned)pSecondary->GetSerialID(), fDist, pSecondary->IsVisible() ? 1 : 0,
-			vLeader.x, vLeader.y, vLeader.z, vCur.x, vCur.y, vCur.z, bSentTp ? 1 : 0, vDest.x, vDest.y, vDest.z, slot.pGameSender ? 1 : 0);
+			vLeader.x, vLeader.y, vLeader.z, vCur.x, vCur.y, vCur.z);
 		CopyStatus(slot.awchStatus, 128, L"Teletransporte 35 m");
 		return;
 	}

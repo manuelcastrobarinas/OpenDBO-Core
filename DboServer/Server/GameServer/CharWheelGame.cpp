@@ -542,3 +542,58 @@ bool CCharWheelGame::PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pP
 		vSpawn.x, vSpawn.y, vSpawn.z);
 	return true;
 }
+
+void CCharWheelGame::TeleportSecondariesWithPrincipal(CPlayer* pPrincipal, CNtlVector& destLoc, CNtlVector& destDir, WORLDID worldid, BYTE byTeleType)
+{
+	if (pPrincipal == NULL || pPrincipal->IsCharWheelSecondary())
+		return;
+
+	CWorld* pWorld = NULL;
+	if (CGameServer* app = (CGameServer*)g_pApp)
+		pWorld = app->GetGameMain()->GetWorldManager()->FindWorld(worldid);
+
+	CNtlVector vDir = destDir;
+	float fLen = sqrtf(vDir.x * vDir.x + vDir.z * vDir.z);
+	if (fLen < 0.001f)
+	{
+		vDir.x = 0.0f;
+		vDir.y = 0.0f;
+		vDir.z = 1.0f;
+		fLen = 1.0f;
+	}
+	vDir.x /= fLen;
+	vDir.y = 0.0f;
+	vDir.z /= fLen;
+
+	CPlayer* apSecondary[NTL_CHAR_WHEEL_MAX_SECONDARY] = { 0 };
+	const int nCount = g_pObjectManager->CollectSecondariesByAccount(pPrincipal->GetAccountID(), apSecondary, NTL_CHAR_WHEEL_MAX_SECONDARY);
+	for (int i = 0; i < nCount; ++i)
+	{
+		CPlayer* pSecondary = apSecondary[i];
+		if (pSecondary == NULL || !pSecondary->IsInitialized())
+			continue;
+		if (pSecondary->GetCharWheelPrincipalId() != INVALID_CHARACTERID &&
+			pSecondary->GetCharWheelPrincipalId() != pPrincipal->GetCharID())
+			continue;
+		if (pSecondary->IsFainting())
+			continue;
+
+		BYTE bySlot = pSecondary->GetCharWheelSlot();
+		if (bySlot != 1 && bySlot != 2)
+			bySlot = 1;
+
+		const float fSide = 2.5f;
+		const float fBack = 1.0f;
+		const float fSideSign = (bySlot == 1) ? -1.0f : 1.0f;
+		CNtlVector vSpawn;
+		vSpawn.x = destLoc.x + (-vDir.z) * (fSide * fSideSign) - vDir.x * fBack;
+		vSpawn.y = destLoc.y;
+		vSpawn.z = destLoc.z + (vDir.x) * (fSide * fSideSign) - vDir.z * fBack;
+		if (pWorld && !pWorld->IsInBoundary(vSpawn))
+			vSpawn = destLoc;
+
+		pSecondary->StartTeleport(vSpawn, vDir, worldid, byTeleType);
+		ERR_LOG(LOG_USER, "Wheel secondary char %u teleport with principal %u slot %u worldId %u loc (%.2f, %.2f, %.2f)",
+			pSecondary->GetCharID(), pPrincipal->GetCharID(), bySlot, worldid, vSpawn.x, vSpawn.y, vSpawn.z);
+	}
+}

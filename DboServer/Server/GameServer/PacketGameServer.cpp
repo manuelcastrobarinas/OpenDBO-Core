@@ -323,7 +323,20 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 	if (cPlayer->IsCharWheelSecondary())
 	{
 		// D53: re-place beside the principal in case the owner moved between load and enter.
-		g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
+		// En un teletransporte, solo recolocar si el principal ya esta en el mundo destino.
+		// Si aun no llego, se conserva el destino fijado en StartTeleport.
+		bool bPlaceBesideOwner = true;
+		if (cPlayer->GetCharStateID() == CHARSTATE_TELEPORTING)
+		{
+			CPlayer* pOwner = NULL;
+			if (cPlayer->GetCharWheelPrincipalId() != INVALID_CHARACTERID)
+				pOwner = g_pObjectManager->FindByChar(cPlayer->GetCharWheelPrincipalId());
+			if (pOwner == NULL)
+				pOwner = g_pObjectManager->FindPrincipalByAccount(cPlayer->GetAccountID());
+			bPlaceBesideOwner = (pOwner != NULL && pOwner->GetWorldID() == cPlayer->GetTeleportWorldID());
+		}
+		if (bPlaceBesideOwner)
+			g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
 	}
 
 	bool bSendAvatarWorldInfo = true;

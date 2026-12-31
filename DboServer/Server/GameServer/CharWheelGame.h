@@ -57,6 +57,9 @@ public:
 	// pPcData is optional: when loading, overwrite saved BD position/world before GU_AVATAR_CHAR_INFO.
 	bool			PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pPcData);
 
+	// El principal cambia de mapa: cada secundaria real inicia el mismo teletransporte.
+	void			TeleportSecondariesWithPrincipal(CPlayer* pPrincipal, CNtlVector& destLoc, CNtlVector& destDir, WORLDID worldid, BYTE byTeleType);
+
 private:
 	struct sFREEZE
 	{

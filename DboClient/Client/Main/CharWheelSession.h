@@ -63,6 +63,7 @@ struct sCHAR_WHEEL_SLOT
 	DWORD					dwDeadline;
 	DWORD					dwLastFollowTick;
 	DWORD					dwLastClientInfoTick;
+	HOBJECT					hObject;
 	WCHAR					awchStatus[128];
 };
 
@@ -130,6 +131,7 @@ private:
 	bool	SendGameEnter(sCHAR_WHEEL_SLOT& slot);
 	bool	SendEnterWorld(sCHAR_WHEEL_SLOT& slot);
 	bool	SendCharReadyToSpawn(sCHAR_WHEEL_SLOT& slot);
+	bool	SendCharTeleportReq(sCHAR_WHEEL_SLOT& slot);
 	bool	SendSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot);
 	void	TickSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot, DWORD dwNow);
 	bool	ProveKeyOnSender(CNtlNetSender* pSender, const BYTE* pAuthKey, BYTE (&rClientProof)[NTL_MAX_SIZE_AUTH_KEY], BYTE (&rServerProof)[NTL_MAX_SIZE_AUTH_KEY]);
