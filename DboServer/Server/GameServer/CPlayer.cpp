@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CPlayer.h"
+#include "ClientSession.h"
 #include "GameServer.h"
 #include "freebattle.h"
 #include "privateshop.h"
@@ -515,6 +516,7 @@ void CPlayer::Initialize()
 	m_bIsLoggedOut = false;
 	m_bCharWheelSecondary = false;
 	m_bCharWheelFrozen = false;
+	m_bPendingWheelEnterWorld = false;
 	m_charWheelPrincipalId = INVALID_CHARACTERID;
 
 	this->pQuest = new CQuest;
@@ -1818,6 +1820,21 @@ void CPlayer::SendAvatarInfoEnd()
 	resEnd->wOpCode = GU_AVATAR_INFO_END;
 	packetEnd.SetPacketLen(sizeof(sGU_AVATAR_INFO_END));
 	g_pApp->Send(GetClientSessionID(), &packetEnd);
+
+	if (m_bPendingWheelEnterWorld)
+	{
+		m_bPendingWheelEnterWorld = false;
+		if (IsCharWheelSecondary() && IsInitialized() && GetClientSession())
+		{
+			ERR_LOG(LOG_USER, "Wheel secondary char %u: executing queued UG_ENTER_WORLD after GU_AVATAR_INFO_END", GetCharID());
+			GetClientSession()->RecvEnterWorld(NULL);
+		}
+		else
+		{
+			ERR_LOG(LOG_USER, "Wheel secondary char %u: queued UG_ENTER_WORLD FAILED after load (secondary=%d initialized=%d session=%d)",
+				GetCharID(), IsCharWheelSecondary() ? 1 : 0, IsInitialized() ? 1 : 0, GetClientSession() ? 1 : 0);
+		}
+	}
 }
 
 void CPlayer::SendQueryTutorialUpdate(bool bFlag)

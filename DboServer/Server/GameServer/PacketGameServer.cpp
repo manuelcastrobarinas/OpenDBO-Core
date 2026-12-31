@@ -302,8 +302,22 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 {
 	CGameServer* app = (CGameServer*)g_pApp;
 
-	if (!cPlayer || !cPlayer->IsInitialized())
+	if (!cPlayer)
+	{
+		ERR_LOG(LOG_USER, "RecvEnterWorld: no player on session, packet ignored");
 		return;
+	}
+
+	if (!cPlayer->IsInitialized())
+	{
+		if (cPlayer->IsCharWheelSecondary())
+		{
+			cPlayer->SetPendingWheelEnterWorld(true);
+			ERR_LOG(LOG_USER, "RecvEnterWorld: wheel secondary char %u not initialized yet; UG_ENTER_WORLD queued", cPlayer->GetCharID());
+			return;
+		}
+		return;
+	}
 
 	bool bSendAvatarWorldInfo = true;
 	WORLDID preWorldID = cPlayer->GetWorldID();
