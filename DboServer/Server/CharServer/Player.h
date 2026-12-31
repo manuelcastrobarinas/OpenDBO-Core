@@ -50,6 +50,24 @@ public:
 
 	BYTE						GetCharCount() { return m_byCharCount; }
 
+	bool						IsSecondary() { return m_bIsSecondary; }
+	void						SetSecondary(bool bFlag) { m_bIsSecondary = bFlag; }
+
+	CHARACTERID					GetSecondaryCharId() { return m_secondaryCharId; }
+	void						SetSecondaryCharId(CHARACTERID id) { m_secondaryCharId = id; }
+
+	// Contrato: 0 = principal; si no, secondaryCharId. Sirve para CM_MOVE_REQ / CM_CHARACTER_EXIT_REQ.
+	CHARACTERID					GetWheelCharId() { return m_bIsSecondary ? m_secondaryCharId : 0; }
+
+	CHARACTERID					GetPrincipalCharId() { return m_principalCharId; }
+	void						SetPrincipalCharId(CHARACTERID id) { m_principalCharId = id; }
+
+	bool						IsFrozen() { return m_bFrozen; }
+	void						SetFrozen(bool bFlag) { m_bFrozen = bFlag; }
+
+	bool						IsMovingToGame() { return m_bMovingToGame; }
+	void						SetMovingToGame(bool bFlag) { m_bMovingToGame = bFlag; }
+
 
 public:
 
@@ -91,6 +109,12 @@ private:
 	bool						m_bIsLoggedIn;
 
 	CHARACTERID					m_characterSelectId;
+
+	bool						m_bIsSecondary;
+	CHARACTERID					m_secondaryCharId;
+	CHARACTERID					m_principalCharId;
+	bool						m_bFrozen;
+	bool						m_bMovingToGame;
 
 	BYTE						m_byPremiumSlotCount;
 

@@ -26,7 +26,9 @@ void CQueueManager::TickProcess(DWORD dwTickTime)
 
 		sCHAR_LOGIN_QUEUE* pQueue = &it->second;
 
-		CPlayer* pPlayer = g_PlrMgr->GetPlayer(pQueue->accountId);
+		CPlayer* pPlayer = g_PlrMgr->GetPrincipal(pQueue->accountId);
+		if (pPlayer == NULL)
+			pPlayer = g_PlrMgr->GetPlayer(pQueue->accountId);
 		if (pPlayer == NULL || pPlayer->GetSession() == NULL)
 		{
 			it = m_mapQueue.erase(it);

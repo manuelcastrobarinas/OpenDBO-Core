@@ -41,4 +41,10 @@ public:
 	void						RecvUserMove(CNtlPacket * pPacket);
 	void						RecvPlayerSwitchChannel(CNtlPacket * pPacket);
 	void						RecvCharServerTeleportRes(CNtlPacket * pPacket);
+
+	void						RecvCharWheelTokenRes(CNtlPacket * pPacket);
+	void						RecvCharWheelValidateRes(CNtlPacket * pPacket);
+	void						RecvCharWheelKickSecondariesNfy(CNtlPacket * pPacket);
+	void						RecvCharWheelFreezeNfy(CNtlPacket * pPacket);
+	void						RecvCharWheelUnfreezeNfy(CNtlPacket * pPacket);
 };

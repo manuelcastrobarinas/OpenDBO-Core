@@ -1,6 +1,11 @@
 #include "stdafx.h"
 #include "MasterServer.h"
 #include "PacketHead.h"
+#include "NtlSecureChannel.h"
+#include "NtlLoginProof.h"
+#include <vector>
+
+static const DWORD MASTER_AUTH_KEY_EXPIRE_MS = 1000 * 60 * 15; // same 15 min as NeighborServerInfoManager
 
 
 CSubNeighborServerInfoManager::CSubNeighborServerInfoManager()
@@ -12,12 +17,20 @@ CSubNeighborServerInfoManager::CSubNeighborServerInfoManager()
 
 	m_map_CharServerPlayers.clear();
 	m_map_GameServerPlayers.clear();
+	m_map_WheelAccounts.clear();
+	m_map_SecondaryAuthKeys.clear();
+	m_map_PendingToken.clear();
+	m_map_PendingValidate.clear();
 
 	m_pEventHolder = new EventableObjectHolder(-1);
 }
 
 CSubNeighborServerInfoManager::~CSubNeighborServerInfoManager()
 {
+	for (std::map<std::pair<ACCOUNTID, CHARACTERID>, sAUTHINFO*>::iterator it = m_map_SecondaryAuthKeys.begin(); it != m_map_SecondaryAuthKeys.end(); ++it)
+		SAFE_DELETE(it->second);
+	m_map_SecondaryAuthKeys.clear();
+
 	SAFE_DELETE(m_pEventHolder);
 }
 
@@ -26,6 +39,7 @@ CSubNeighborServerInfoManager::~CSubNeighborServerInfoManager()
 void CSubNeighborServerInfoManager::TickProcess(DWORD dwTickDiff)
 {
 	m_pEventHolder->Update(dwTickDiff);
+	ProcessWheelFreezeTimeouts();
 }
 
 void CSubNeighborServerInfoManager::UpdateScrambleChannel(BYTE byServerType, SERVERFARMID serverFarmId, SERVERCHANNELID byServerChannelIndex, bool bIsScrambleChannel)
@@ -141,6 +155,7 @@ void CSubNeighborServerInfoManager::OnEvent_ServerLoadUpdate()
 void CSubNeighborServerInfoManager::AddPlayerCharServer(ACCOUNTID AccID, SERVERINDEX serverIndex)
 {
 	m_map_CharServerPlayers.insert(std::make_pair(AccID, serverIndex));
+	GetOrCreateWheelAccount(AccID);
 }
 
 
@@ -152,6 +167,13 @@ bool CSubNeighborServerInfoManager::RemovePlayerCharServer(ACCOUNTID AccID, SERV
 		return false;
 
 	m_map_CharServerPlayers.erase(it);
+	if (m_map_GameServerPlayers.find(AccID) == m_map_GameServerPlayers.end())
+	{
+		if (GetSecondaryOnlineCount(AccID) > 0)
+			RevokeWheelAccount(AccID, INVALID_CHARACTERID, CHAR_WHEEL_REVOKE_PRINCIPAL_LOGOUT);
+		else
+			m_map_WheelAccounts.erase(AccID);
+	}
 	return true;
 }
 
@@ -169,6 +191,8 @@ void CSubNeighborServerInfoManager::AddPlayerGameServer(ACCOUNTID AccID, SERVERF
 	{
 		m_map_GameServerPlayers.insert(std::make_pair(AccID, _SERVER_PAIR_ID(serverfarm, channel)));
 	}
+
+	GetOrCreateWheelAccount(AccID);
 }
 
 
@@ -179,9 +203,24 @@ void CSubNeighborServerInfoManager::RemoveAllPlayerFromCharServer(SERVERINDEX se
 	{
 		if (it->second == serverIndex)
 		{
+			ACCOUNTID accId = it->first;
 			it = m_map_CharServerPlayers.erase(it);
+			if (m_map_GameServerPlayers.find(accId) == m_map_GameServerPlayers.end())
+				RevokeWheelAccount(accId, INVALID_CHARACTERID, CHAR_WHEEL_REVOKE_CLIENT_CLOSE);
 		}
 		else ++it;
+	}
+
+	for (auto accIt = m_map_WheelAccounts.begin(); accIt != m_map_WheelAccounts.end(); ++accIt)
+	{
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		{
+			if (accIt->second.secondary[i].bOnChar && accIt->second.secondary[i].charServerIndex == serverIndex)
+			{
+				accIt->second.secondary[i].bOnChar = false;
+				accIt->second.secondary[i].charServerIndex = INVALID_SERVERINDEX;
+			}
+		}
 	}
 }
 
@@ -193,9 +232,25 @@ void CSubNeighborServerInfoManager::RemoveAllPlayerFromGameServer(_SERVER_PAIR_I
 	{
 		if (it->second == serverPairID)
 		{
+			ACCOUNTID accId = it->first;
 			it = m_map_GameServerPlayers.erase(it);
+			RevokeWheelAccount(accId, INVALID_CHARACTERID, CHAR_WHEEL_REVOKE_CLIENT_CLOSE);
 		}
 		else ++it;
+	}
+
+	for (auto accIt = m_map_WheelAccounts.begin(); accIt != m_map_WheelAccounts.end(); ++accIt)
+	{
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		{
+			sMASTER_WHEEL_SECONDARY& slot = accIt->second.secondary[i];
+			if (slot.bOnGame && slot.serverFarmId == serverPairID.serverFarmId && slot.serverChannelId == serverPairID.serverChannelId)
+			{
+				slot.bOnGame = false;
+				slot.serverFarmId = INVALID_SERVERFARMID;
+				slot.serverChannelId = INVALID_SERVERCHANNELID;
+			}
+		}
 	}
 }
 
@@ -207,6 +262,8 @@ void CSubNeighborServerInfoManager::DelPlayer(ACCOUNTID AccID, bool bIsGameServe
 	if(bIsGameServer == false)
 	{
 		m_map_CharServerPlayers.erase(AccID);
+		if (m_map_GameServerPlayers.find(AccID) == m_map_GameServerPlayers.end())
+			RevokeWheelAccount(AccID, INVALID_CHARACTERID, CHAR_WHEEL_REVOKE_PRINCIPAL_LOGOUT);
 	}
 	else
 	{
@@ -214,7 +271,11 @@ void CSubNeighborServerInfoManager::DelPlayer(ACCOUNTID AccID, bool bIsGameServe
 		if (it != m_map_GameServerPlayers.end())
 		{
 			if(it->second.serverFarmId == serverfarmId && it->second.serverChannelId == channelId)
+			{
 				m_map_GameServerPlayers.erase(AccID);
+				// cierre o salida del principal: las secundarias caen al momento; nadie hereda el rol
+				RevokeWheelAccount(AccID, INVALID_CHARACTERID, CHAR_WHEEL_REVOKE_PRINCIPAL_LOGOUT);
+			}
 			else
 			{
 				//this happen when player switch channel
@@ -240,16 +301,57 @@ bool CSubNeighborServerInfoManager::IsPlayerOnline(ACCOUNTID AccID)
 		return true;
 	}
 
+	if (GetSecondaryOnlineCount(AccID) > 0)
+	{
+		ERR_LOG(LOG_USER, "USER %u HAS %d SECONDARY WHEEL SESSION(S) ONLINE", AccID, GetSecondaryOnlineCount(AccID));
+		return true;
+	}
+
 	return false;
+}
+
+BYTE CSubNeighborServerInfoManager::QueryAccountOnlineState(ACCOUNTID AccID)
+{
+	const bool bPrincipal = (m_map_CharServerPlayers.find(AccID) != m_map_CharServerPlayers.end())
+		|| (m_map_GameServerPlayers.find(AccID) != m_map_GameServerPlayers.end());
+	const bool bSecondary = GetSecondaryOnlineCount(AccID) > 0;
+
+	if (bPrincipal && bSecondary)
+		return MASTER_ACCOUNT_PRINCIPAL_AND_SECONDARY;
+	if (bPrincipal)
+		return MASTER_ACCOUNT_PRINCIPAL;
+	if (bSecondary)
+		return MASTER_ACCOUNT_SECONDARY_ONLY;
+	return MASTER_ACCOUNT_OFFLINE;
+}
+
+bool CSubNeighborServerInfoManager::IsPrincipalOnline(ACCOUNTID AccID)
+{
+	return (m_map_CharServerPlayers.find(AccID) != m_map_CharServerPlayers.end())
+		|| (m_map_GameServerPlayers.find(AccID) != m_map_GameServerPlayers.end());
 }
 
 void CSubNeighborServerInfoManager::PrintOnlinePlayers()
 {
-	ERR_LOG(LOG_GENERAL, "PRINT %llu ONLINE PLAYERS - BEGIN", m_map_GameServerPlayers.size());
+	ERR_LOG(LOG_GENERAL, "PRINT %llu ONLINE PRINCIPAL PLAYERS, %d SECONDARY - BEGIN", m_map_GameServerPlayers.size(), GetSecondaryOnlineCountTotal());
 
 	for (auto it = m_map_GameServerPlayers.begin(); it != m_map_GameServerPlayers.end(); it++)
 	{
-		ERR_LOG(LOG_GENERAL, "Account: %u, Server-Farm: %u, Server-Channel: %u", it->first, it->second.serverFarmId, it->second.serverChannelId);
+		ERR_LOG(LOG_GENERAL, "Account: %u, Server-Farm: %u, Server-Channel: %u, Role: principal, Secondaries: %d",
+			it->first, it->second.serverFarmId, it->second.serverChannelId, GetSecondaryOnlineCount(it->first));
+	}
+
+	for (auto accIt = m_map_WheelAccounts.begin(); accIt != m_map_WheelAccounts.end(); ++accIt)
+	{
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		{
+			const sMASTER_WHEEL_SECONDARY& slot = accIt->second.secondary[i];
+			if (slot.charId != INVALID_CHARACTERID && (slot.bOnChar || slot.bOnGame))
+			{
+				ERR_LOG(LOG_GENERAL, "Account: %u, SecondaryChar: %u, CharOn: %d, GameOn: %d, Farm: %u, Channel: %u",
+					accIt->first, slot.charId, slot.bOnChar ? 1 : 0, slot.bOnGame ? 1 : 0, slot.serverFarmId, slot.serverChannelId);
+			}
+		}
 	}
 
 	ERR_LOG(LOG_GENERAL, "PRINT ONLINE PLAYERS - END");
@@ -258,7 +360,7 @@ void CSubNeighborServerInfoManager::PrintOnlinePlayers()
 int CSubNeighborServerInfoManager::GetPlayerInCharServer(SERVERINDEX serverIndex)
 {
 	if (serverIndex == INVALID_SERVERINDEX)
-		return (int)m_map_CharServerPlayers.size();
+		return (int)m_map_CharServerPlayers.size(); // solo principales
 
 	return 0;
 }
@@ -266,7 +368,7 @@ int CSubNeighborServerInfoManager::GetPlayerInCharServer(SERVERINDEX serverIndex
 int CSubNeighborServerInfoManager::GetPlayerInGameServer(SERVERCHANNELID byChannel)
 {
 	if (byChannel == INVALID_SERVERCHANNELID)
-		return (int)m_map_GameServerPlayers.size();
+		return (int)m_map_GameServerPlayers.size(); // solo principales; secundarias fuera de 313 y MAX_PC
 
 	return 0;
 }
@@ -900,6 +1002,536 @@ void CSubNeighborServerInfoManager::UpdatePlayerCount(BYTE byServerType, SERVERI
 		break;
 
 		default: printf("UpdatePlayerCount: byServerType %u not set. Index %u farm %u channel %u", byServerType, serverIndex, serverFarmID, serverChannelID); break;
+	}
+}
+
+
+//--------------------------------------------------------------------------------------//
+//		RUEDA FASE 1: hasta 3 sesiones por cuenta
+//--------------------------------------------------------------------------------------//
+sMASTER_WHEEL_ACCOUNT* CSubNeighborServerInfoManager::FindWheelAccount(ACCOUNTID AccID)
+{
+	auto it = m_map_WheelAccounts.find(AccID);
+	if (it == m_map_WheelAccounts.end())
+		return NULL;
+	return &it->second;
+}
+
+sMASTER_WHEEL_ACCOUNT* CSubNeighborServerInfoManager::GetOrCreateWheelAccount(ACCOUNTID AccID)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	if (pAccount)
+		return pAccount;
+
+	sMASTER_WHEEL_ACCOUNT account;
+	account.accountId = AccID;
+	m_map_WheelAccounts.insert(std::make_pair(AccID, account));
+	return &m_map_WheelAccounts[AccID];
+}
+
+sMASTER_WHEEL_SECONDARY* CSubNeighborServerInfoManager::FindSecondarySlot(sMASTER_WHEEL_ACCOUNT* pAccount, CHARACTERID secondaryCharId)
+{
+	if (!pAccount || secondaryCharId == INVALID_CHARACTERID || secondaryCharId == 0)
+		return NULL;
+
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (pAccount->secondary[i].charId == secondaryCharId)
+			return &pAccount->secondary[i];
+	}
+	return NULL;
+}
+
+sMASTER_WHEEL_SECONDARY* CSubNeighborServerInfoManager::FindFreeSecondarySlot(sMASTER_WHEEL_ACCOUNT* pAccount)
+{
+	if (!pAccount)
+		return NULL;
+
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (pAccount->secondary[i].charId == INVALID_CHARACTERID)
+			return &pAccount->secondary[i];
+	}
+	return NULL;
+}
+
+int CSubNeighborServerInfoManager::CountOnlineSecondaries(const sMASTER_WHEEL_ACCOUNT* pAccount) const
+{
+	if (!pAccount)
+		return 0;
+
+	int nCount = 0;
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (pAccount->secondary[i].charId != INVALID_CHARACTERID && (pAccount->secondary[i].bOnChar || pAccount->secondary[i].bOnGame))
+			++nCount;
+	}
+	return nCount;
+}
+
+void CSubNeighborServerInfoManager::ClearSecondarySlot(sMASTER_WHEEL_SECONDARY* pSlot)
+{
+	if (!pSlot)
+		return;
+
+	pSlot->charId = INVALID_CHARACTERID;
+	pSlot->charServerIndex = INVALID_SERVERINDEX;
+	pSlot->serverFarmId = INVALID_SERVERFARMID;
+	pSlot->serverChannelId = INVALID_SERVERCHANNELID;
+	pSlot->bOnChar = false;
+	pSlot->bOnGame = false;
+}
+
+void CSubNeighborServerInfoManager::ClearSecondaryAuthKeys(ACCOUNTID AccID)
+{
+	for (auto it = m_map_SecondaryAuthKeys.begin(); it != m_map_SecondaryAuthKeys.end(); )
+	{
+		if (it->first.first == AccID)
+		{
+			SAFE_DELETE(it->second);
+			it = m_map_SecondaryAuthKeys.erase(it);
+		}
+		else ++it;
+	}
+}
+
+int CSubNeighborServerInfoManager::GetSecondaryOnlineCount(ACCOUNTID AccID)
+{
+	return CountOnlineSecondaries(FindWheelAccount(AccID));
+}
+
+int CSubNeighborServerInfoManager::GetSecondaryOnlineCountTotal()
+{
+	int nTotal = 0;
+	for (auto it = m_map_WheelAccounts.begin(); it != m_map_WheelAccounts.end(); ++it)
+		nTotal += CountOnlineSecondaries(&it->second);
+	return nTotal;
+}
+
+bool CSubNeighborServerInfoManager::IsSecondaryOnline(ACCOUNTID AccID, CHARACTERID secondaryCharId)
+{
+	sMASTER_WHEEL_SECONDARY* pSlot = FindSecondarySlot(FindWheelAccount(AccID), secondaryCharId);
+	return pSlot && (pSlot->bOnChar || pSlot->bOnGame);
+}
+
+void CSubNeighborServerInfoManager::SetPrincipalCharId(ACCOUNTID AccID, CHARACTERID principalCharId)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = GetOrCreateWheelAccount(AccID);
+	if (pAccount && principalCharId != INVALID_CHARACTERID && principalCharId != 0)
+		pAccount->principalCharId = principalCharId;
+}
+
+CHARACTERID CSubNeighborServerInfoManager::GetPrincipalCharId(ACCOUNTID AccID)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	if (!pAccount)
+		return INVALID_CHARACTERID;
+	return pAccount->principalCharId;
+}
+
+bool CSubNeighborServerInfoManager::GenerateSecondaryAuthKey(ACCOUNTID AccID, CHARACTERID secondaryCharId, BYTE* pvAuthKey)
+{
+	if (!pvAuthKey || secondaryCharId == INVALID_CHARACTERID || secondaryCharId == 0)
+		return false;
+
+	std::pair<ACCOUNTID, CHARACTERID> key(AccID, secondaryCharId);
+	auto it = m_map_SecondaryAuthKeys.find(key);
+	if (it != m_map_SecondaryAuthKeys.end())
+	{
+		SAFE_DELETE(it->second);
+		m_map_SecondaryAuthKeys.erase(it);
+	}
+
+	GenerateAuthKey(pvAuthKey);
+
+	sAUTHINFO* auth = new sAUTHINFO;
+	auth->dwTimeRegistered = GetTickCount();
+	memcpy(auth->byAuthKey, pvAuthKey, NTL_MAX_SIZE_AUTH_KEY);
+	m_map_SecondaryAuthKeys.insert(std::make_pair(key, auth));
+	return true;
+}
+
+bool CSubNeighborServerInfoManager::CheckSecondaryAuthKey(const BYTE (&proof)[NTL_MAX_SIZE_AUTH_KEY], ACCOUNTID AccID, CHARACTERID secondaryCharId, const BYTE (&channel)[NTL_SIZE_CHANNEL_BINDING], BYTE (&rabyServerProof)[NTL_MAX_SIZE_AUTH_KEY])
+{
+	static_assert(NTL_MAX_SIZE_AUTH_KEY == NtlSecureChannel::KEY_PROOF_SIZE && NTL_SIZE_CHANNEL_BINDING == NtlSecureChannel::BINDING_SIZE,
+		"the packets carry the sizes of NtlSecureChannel.h");
+
+	bool bFlag = false;
+	std::pair<ACCOUNTID, CHARACTERID> key(AccID, secondaryCharId);
+	auto it = m_map_SecondaryAuthKeys.find(key);
+	if (it == m_map_SecondaryAuthKeys.end())
+	{
+		ERR_LOG(LOG_USER, "Wheel secondary Account: %u Char: %u no auth key found", AccID, secondaryCharId);
+		return false;
+	}
+
+	sAUTHINFO* auth = it->second;
+	if (GetTickCount() - auth->dwTimeRegistered > MASTER_AUTH_KEY_EXPIRE_MS)
+	{
+		ERR_LOG(LOG_GENERAL, "Wheel secondary Account: %u Char: %u auth key expired", AccID, secondaryCharId);
+	}
+	else
+	{
+		BYTE abyExpected[NTL_MAX_SIZE_AUTH_KEY];
+		NtlSecureChannel::ProveKey(auth->byAuthKey, channel, false, abyExpected);
+		if (NtlLoginProof::SameBytes(abyExpected, proof, sizeof(abyExpected)))
+		{
+			NtlSecureChannel::ProveKey(auth->byAuthKey, channel, true, rabyServerProof);
+			bFlag = true;
+		}
+		else
+		{
+			ERR_LOG(LOG_USER, "Wheel secondary Account: %u Char: %u auth key proof is wrong", AccID, secondaryCharId);
+		}
+	}
+
+	SAFE_DELETE(auth);
+	m_map_SecondaryAuthKeys.erase(it);
+	return bFlag;
+}
+
+WORD CSubNeighborServerInfoManager::AdmitSecondaryLogin(ACCOUNTID AccID, CHARACTERID principalCharId, CHARACTERID secondaryCharId, const BYTE* pWheelToken)
+{
+	if (CharWheelTokenIsZero(pWheelToken))
+		return AUTH_CHAR_WHEEL_TOKEN_INVALID;
+
+	if (secondaryCharId == 0 || secondaryCharId == INVALID_CHARACTERID || secondaryCharId == principalCharId)
+		return AUTH_CHAR_WHEEL_CHARID_INVALID;
+
+	if (!IsPrincipalOnline(AccID))
+		return AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+
+	sMASTER_WHEEL_ACCOUNT* pAccount = GetOrCreateWheelAccount(AccID);
+	if (pAccount->bFrozen)
+		return AUTH_CHAR_WHEEL_PRINCIPAL_OFFLINE;
+
+	if (pAccount->principalCharId != INVALID_CHARACTERID && principalCharId != INVALID_CHARACTERID
+		&& pAccount->principalCharId != 0 && principalCharId != 0
+		&& pAccount->principalCharId != principalCharId)
+		return AUTH_CHAR_WHEEL_CHARID_INVALID;
+
+	if (principalCharId != INVALID_CHARACTERID && principalCharId != 0)
+		pAccount->principalCharId = principalCharId;
+
+	sMASTER_WHEEL_SECONDARY* pExisting = FindSecondarySlot(pAccount, secondaryCharId);
+	if (pExisting)
+	{
+		if (pExisting->bOnChar || pExisting->bOnGame)
+			return AUTH_CHAR_WHEEL_SECONDARY_LIMIT;
+		return AUTH_SUCCESS;
+	}
+
+	int nBound = 0;
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (pAccount->secondary[i].charId != INVALID_CHARACTERID)
+			++nBound;
+	}
+	if (nBound >= NTL_CHAR_WHEEL_MAX_SECONDARY)
+		return AUTH_CHAR_WHEEL_SECONDARY_LIMIT;
+
+	sMASTER_WHEEL_SECONDARY* pFree = FindFreeSecondarySlot(pAccount);
+	if (!pFree)
+		return AUTH_CHAR_WHEEL_SECONDARY_LIMIT;
+
+	pFree->charId = secondaryCharId;
+	return AUTH_SUCCESS;
+}
+
+bool CSubNeighborServerInfoManager::AddSecondaryCharServer(ACCOUNTID AccID, CHARACTERID secondaryCharId, SERVERINDEX serverIndex)
+{
+	if (!IsPrincipalOnline(AccID))
+		return false;
+
+	sMASTER_WHEEL_ACCOUNT* pAccount = GetOrCreateWheelAccount(AccID);
+	sMASTER_WHEEL_SECONDARY* pSlot = FindSecondarySlot(pAccount, secondaryCharId);
+	if (!pSlot)
+	{
+		int nBound = 0;
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		{
+			if (pAccount->secondary[i].charId != INVALID_CHARACTERID)
+				++nBound;
+		}
+		if (nBound >= NTL_CHAR_WHEEL_MAX_SECONDARY)
+			return false;
+		pSlot = FindFreeSecondarySlot(pAccount);
+		if (!pSlot)
+			return false;
+		pSlot->charId = secondaryCharId;
+	}
+
+	pSlot->bOnChar = true;
+	pSlot->charServerIndex = serverIndex;
+	return true;
+}
+
+bool CSubNeighborServerInfoManager::RemoveSecondaryCharServer(ACCOUNTID AccID, CHARACTERID secondaryCharId, SERVERINDEX serverIndex)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	sMASTER_WHEEL_SECONDARY* pSlot = FindSecondarySlot(pAccount, secondaryCharId);
+	if (!pSlot)
+		return false;
+	if (pSlot->bOnChar && pSlot->charServerIndex != serverIndex)
+		return false;
+
+	pSlot->bOnChar = false;
+	pSlot->charServerIndex = INVALID_SERVERINDEX;
+	if (!pSlot->bOnGame)
+		ClearSecondarySlot(pSlot);
+	return true;
+}
+
+bool CSubNeighborServerInfoManager::AddSecondaryGameServer(ACCOUNTID AccID, CHARACTERID principalCharId, CHARACTERID secondaryCharId, SERVERFARMID serverfarm, SERVERCHANNELID channel)
+{
+	if (!IsPrincipalOnline(AccID))
+		return false;
+
+	sMASTER_WHEEL_ACCOUNT* pAccount = GetOrCreateWheelAccount(AccID);
+	if (pAccount->bFrozen)
+		return false;
+
+	if (principalCharId != INVALID_CHARACTERID && principalCharId != 0)
+		pAccount->principalCharId = principalCharId;
+
+	sMASTER_WHEEL_SECONDARY* pSlot = FindSecondarySlot(pAccount, secondaryCharId);
+	if (!pSlot)
+	{
+		if (secondaryCharId == 0 || secondaryCharId == INVALID_CHARACTERID || secondaryCharId == principalCharId)
+			return false;
+
+		int nBound = 0;
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		{
+			if (pAccount->secondary[i].charId != INVALID_CHARACTERID)
+				++nBound;
+		}
+		if (nBound >= NTL_CHAR_WHEEL_MAX_SECONDARY)
+			return false;
+
+		pSlot = FindFreeSecondarySlot(pAccount);
+		if (!pSlot)
+			return false;
+		pSlot->charId = secondaryCharId;
+	}
+
+	pSlot->bOnGame = true;
+	pSlot->serverFarmId = serverfarm;
+	pSlot->serverChannelId = channel;
+	return true;
+}
+
+bool CSubNeighborServerInfoManager::RemoveSecondaryGameServer(ACCOUNTID AccID, CHARACTERID secondaryCharId)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	sMASTER_WHEEL_SECONDARY* pSlot = FindSecondarySlot(pAccount, secondaryCharId);
+	if (!pSlot)
+		return false;
+
+	pSlot->bOnGame = false;
+	pSlot->serverFarmId = INVALID_SERVERFARMID;
+	pSlot->serverChannelId = INVALID_SERVERCHANNELID;
+	if (!pSlot->bOnChar)
+		ClearSecondarySlot(pSlot);
+	return true;
+}
+
+void CSubNeighborServerInfoManager::RememberPendingToken(const sMASTER_WHEEL_PENDING& pending)
+{
+	m_map_PendingToken[std::make_pair(pending.accountId, pending.secondaryCharId)] = pending;
+}
+
+bool CSubNeighborServerInfoManager::TakePendingToken(ACCOUNTID AccID, CHARACTERID secondaryCharId, sMASTER_WHEEL_PENDING& outPending)
+{
+	auto it = m_map_PendingToken.find(std::make_pair(AccID, secondaryCharId));
+	if (it == m_map_PendingToken.end())
+		return false;
+	outPending = it->second;
+	m_map_PendingToken.erase(it);
+	return true;
+}
+
+void CSubNeighborServerInfoManager::RememberPendingValidate(const sMASTER_WHEEL_PENDING& pending)
+{
+	m_map_PendingValidate[std::make_pair(pending.accountId, pending.secondaryCharId)] = pending;
+}
+
+bool CSubNeighborServerInfoManager::TakePendingValidate(ACCOUNTID AccID, CHARACTERID secondaryCharId, sMASTER_WHEEL_PENDING& outPending)
+{
+	auto it = m_map_PendingValidate.find(std::make_pair(AccID, secondaryCharId));
+	if (it == m_map_PendingValidate.end())
+		return false;
+	outPending = it->second;
+	m_map_PendingValidate.erase(it);
+	return true;
+}
+
+void CSubNeighborServerInfoManager::BroadcastWheelKick(ACCOUNTID AccID, CHARACTERID principalCharId, BYTE byReason)
+{
+	CNtlPacket packetChar(sizeof(sMC_CHAR_WHEEL_KICK_SECONDARIES_NFY));
+	sMC_CHAR_WHEEL_KICK_SECONDARIES_NFY* pChar = (sMC_CHAR_WHEEL_KICK_SECONDARIES_NFY*)packetChar.GetPacketData();
+	pChar->wOpCode = MC_CHAR_WHEEL_KICK_SECONDARIES_NFY;
+	pChar->accountId = AccID;
+	pChar->principalCharId = principalCharId;
+	pChar->byReason = byReason;
+	packetChar.SetPacketLen(sizeof(sMC_CHAR_WHEEL_KICK_SECONDARIES_NFY));
+	BroadcastServer(NTL_SERVER_TYPE_CHARACTER, &packetChar);
+
+	CNtlPacket packetGame(sizeof(sMG_CHAR_WHEEL_KICK_SECONDARIES_NFY));
+	sMG_CHAR_WHEEL_KICK_SECONDARIES_NFY* pGame = (sMG_CHAR_WHEEL_KICK_SECONDARIES_NFY*)packetGame.GetPacketData();
+	pGame->wOpCode = MG_CHAR_WHEEL_KICK_SECONDARIES_NFY;
+	pGame->accountId = AccID;
+	pGame->principalCharId = principalCharId;
+	pGame->byReason = byReason;
+	packetGame.SetPacketLen(sizeof(sMG_CHAR_WHEEL_KICK_SECONDARIES_NFY));
+	BroadcastServer(NTL_SERVER_TYPE_GAME, &packetGame);
+
+	CNtlPacket packetAuth(sizeof(sMA_CHAR_WHEEL_REVOKE_NFY));
+	sMA_CHAR_WHEEL_REVOKE_NFY* pAuth = (sMA_CHAR_WHEEL_REVOKE_NFY*)packetAuth.GetPacketData();
+	pAuth->wOpCode = MA_CHAR_WHEEL_REVOKE_NFY;
+	pAuth->accountId = AccID;
+	pAuth->principalCharId = principalCharId;
+	pAuth->byReason = byReason;
+	packetAuth.SetPacketLen(sizeof(sMA_CHAR_WHEEL_REVOKE_NFY));
+	BroadcastServer(NTL_SERVER_TYPE_AUTH, &packetAuth);
+}
+
+void CSubNeighborServerInfoManager::BroadcastWheelFreeze(ACCOUNTID AccID, CHARACTERID principalCharId, bool bFreeze)
+{
+	if (bFreeze)
+	{
+		CNtlPacket packetChar(sizeof(sMC_CHAR_WHEEL_FREEZE_NFY));
+		sMC_CHAR_WHEEL_FREEZE_NFY* pChar = (sMC_CHAR_WHEEL_FREEZE_NFY*)packetChar.GetPacketData();
+		pChar->wOpCode = MC_CHAR_WHEEL_FREEZE_NFY;
+		pChar->accountId = AccID;
+		pChar->principalCharId = principalCharId;
+		packetChar.SetPacketLen(sizeof(sMC_CHAR_WHEEL_FREEZE_NFY));
+		BroadcastServer(NTL_SERVER_TYPE_CHARACTER, &packetChar);
+
+		CNtlPacket packetGame(sizeof(sMG_CHAR_WHEEL_FREEZE_NFY));
+		sMG_CHAR_WHEEL_FREEZE_NFY* pGame = (sMG_CHAR_WHEEL_FREEZE_NFY*)packetGame.GetPacketData();
+		pGame->wOpCode = MG_CHAR_WHEEL_FREEZE_NFY;
+		pGame->accountId = AccID;
+		pGame->principalCharId = principalCharId;
+		packetGame.SetPacketLen(sizeof(sMG_CHAR_WHEEL_FREEZE_NFY));
+		BroadcastServer(NTL_SERVER_TYPE_GAME, &packetGame);
+
+		CNtlPacket packetAuth(sizeof(sMA_CHAR_WHEEL_FREEZE_NFY));
+		sMA_CHAR_WHEEL_FREEZE_NFY* pAuth = (sMA_CHAR_WHEEL_FREEZE_NFY*)packetAuth.GetPacketData();
+		pAuth->wOpCode = MA_CHAR_WHEEL_FREEZE_NFY;
+		pAuth->accountId = AccID;
+		pAuth->principalCharId = principalCharId;
+		packetAuth.SetPacketLen(sizeof(sMA_CHAR_WHEEL_FREEZE_NFY));
+		BroadcastServer(NTL_SERVER_TYPE_AUTH, &packetAuth);
+	}
+	else
+	{
+		CNtlPacket packetChar(sizeof(sMC_CHAR_WHEEL_UNFREEZE_NFY));
+		sMC_CHAR_WHEEL_UNFREEZE_NFY* pChar = (sMC_CHAR_WHEEL_UNFREEZE_NFY*)packetChar.GetPacketData();
+		pChar->wOpCode = MC_CHAR_WHEEL_UNFREEZE_NFY;
+		pChar->accountId = AccID;
+		pChar->principalCharId = principalCharId;
+		packetChar.SetPacketLen(sizeof(sMC_CHAR_WHEEL_UNFREEZE_NFY));
+		BroadcastServer(NTL_SERVER_TYPE_CHARACTER, &packetChar);
+
+		CNtlPacket packetGame(sizeof(sMG_CHAR_WHEEL_UNFREEZE_NFY));
+		sMG_CHAR_WHEEL_UNFREEZE_NFY* pGame = (sMG_CHAR_WHEEL_UNFREEZE_NFY*)packetGame.GetPacketData();
+		pGame->wOpCode = MG_CHAR_WHEEL_UNFREEZE_NFY;
+		pGame->accountId = AccID;
+		pGame->principalCharId = principalCharId;
+		packetGame.SetPacketLen(sizeof(sMG_CHAR_WHEEL_UNFREEZE_NFY));
+		BroadcastServer(NTL_SERVER_TYPE_GAME, &packetGame);
+
+		CNtlPacket packetAuth(sizeof(sMA_CHAR_WHEEL_UNFREEZE_NFY));
+		sMA_CHAR_WHEEL_UNFREEZE_NFY* pAuth = (sMA_CHAR_WHEEL_UNFREEZE_NFY*)packetAuth.GetPacketData();
+		pAuth->wOpCode = MA_CHAR_WHEEL_UNFREEZE_NFY;
+		pAuth->accountId = AccID;
+		pAuth->principalCharId = principalCharId;
+		packetAuth.SetPacketLen(sizeof(sMA_CHAR_WHEEL_UNFREEZE_NFY));
+		BroadcastServer(NTL_SERVER_TYPE_AUTH, &packetAuth);
+	}
+}
+
+void CSubNeighborServerInfoManager::FreezeWheelAccount(ACCOUNTID AccID, CHARACTERID principalCharId)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	if (!pAccount)
+		pAccount = GetOrCreateWheelAccount(AccID);
+
+	if (principalCharId != INVALID_CHARACTERID && principalCharId != 0)
+		pAccount->principalCharId = principalCharId;
+
+	if (!pAccount->bFrozen)
+	{
+		pAccount->bFrozen = true;
+		pAccount->dwFreezeTick = GetTickCount();
+	}
+
+	BroadcastWheelFreeze(AccID, pAccount->principalCharId, true);
+}
+
+void CSubNeighborServerInfoManager::UnfreezeWheelAccount(ACCOUNTID AccID, CHARACTERID principalCharId)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	if (!pAccount || !pAccount->bFrozen)
+		return;
+
+	pAccount->bFrozen = false;
+	pAccount->dwFreezeTick = 0;
+	if (principalCharId != INVALID_CHARACTERID && principalCharId != 0)
+		pAccount->principalCharId = principalCharId;
+
+	BroadcastWheelFreeze(AccID, pAccount->principalCharId, false);
+}
+
+void CSubNeighborServerInfoManager::RevokeWheelAccount(ACCOUNTID AccID, CHARACTERID principalCharId, BYTE byReason)
+{
+	sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(AccID);
+	CHARACTERID principal = principalCharId;
+	if (pAccount)
+	{
+		if (principal == INVALID_CHARACTERID || principal == 0)
+			principal = pAccount->principalCharId;
+		BroadcastWheelKick(AccID, principal, byReason);
+
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+			ClearSecondarySlot(&pAccount->secondary[i]);
+
+		pAccount->bFrozen = false;
+		pAccount->dwFreezeTick = 0;
+		ClearSecondaryAuthKeys(AccID);
+
+		if (!IsPrincipalOnline(AccID))
+			m_map_WheelAccounts.erase(AccID);
+	}
+	else if (GetSecondaryOnlineCount(AccID) > 0)
+	{
+		BroadcastWheelKick(AccID, principal, byReason);
+		ClearSecondaryAuthKeys(AccID);
+	}
+}
+
+void CSubNeighborServerInfoManager::ProcessWheelFreezeTimeouts()
+{
+	const DWORD dwNow = GetTickCount();
+	std::vector<ACCOUNTID> expired;
+
+	for (auto it = m_map_WheelAccounts.begin(); it != m_map_WheelAccounts.end(); ++it)
+	{
+		if (it->second.bFrozen && (dwNow - it->second.dwFreezeTick >= NTL_CHAR_WHEEL_FREEZE_MS))
+			expired.push_back(it->first);
+	}
+
+	for (size_t i = 0; i < expired.size(); ++i)
+	{
+		sMASTER_WHEEL_ACCOUNT* pAccount = FindWheelAccount(expired[i]);
+		CHARACTERID principal = pAccount ? pAccount->principalCharId : INVALID_CHARACTERID;
+		ACCOUNTID accId = expired[i];
+
+		// el principal no volvio en 30 s: se cierra como si hubiera caido
+		m_map_GameServerPlayers.erase(accId);
+		m_map_CharServerPlayers.erase(accId);
+		RevokeWheelAccount(accId, principal, CHAR_WHEEL_REVOKE_FREEZE_TIMEOUT);
 	}
 }
 

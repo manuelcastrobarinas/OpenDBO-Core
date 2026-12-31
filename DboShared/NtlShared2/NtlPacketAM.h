@@ -2,6 +2,7 @@
 
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
+#include "NtlCharWheel.h"
 
 enum eOPCODE_AM
 {
@@ -20,6 +21,11 @@ enum eOPCODE_AM
 	AM_PING_RES, // by itzrnb 08/05/2009
 
 	AM_ON_PLAYER_CHECK_REQ,
+
+	AM_CHAR_WHEEL_TOKEN_ISSUE_RES,		// Auth -> Master: token issued or rejected
+	AM_CHAR_WHEEL_SECONDARY_CHECK_REQ,	// Auth -> Master: secondary login, principal must be online
+	AM_CHAR_WHEEL_VALIDATE_RES,			// Auth -> Master: token/session still valid
+	AM_CHAR_WHEEL_REVOKE_NFY,			// Auth -> Master: principal session ended, drop secondaries
 
 	AM_OPCODE_DUMMY,
 	AM_OPCODE_END = AM_OPCODE_DUMMY - 1
@@ -92,6 +98,42 @@ BEGIN_PROTOCOL(AM_ON_PLAYER_CHECK_REQ)
 	SERVERFARMID		lastServerFarmId;
 	DWORD				dwAllowedFunctionForDeveloper;
 	bool				bIsGM;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(AM_CHAR_WHEEL_TOKEN_ISSUE_RES)
+	WORD			wResultCode;
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(AM_CHAR_WHEEL_SECONDARY_CHECK_REQ)
+	ACCOUNTID		accountId;
+	WCHAR			awchUserId[NTL_MAX_SIZE_USERID + 1];
+	SERVERFARMID	lastServerFarmId;
+	DWORD			dwAllowedFunctionForDeveloper;
+	bool			bIsGM;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(AM_CHAR_WHEEL_VALIDATE_RES)
+	WORD			wResultCode;
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+	BYTE			byFromGame;		// 1 = answer a Game validate, 0 = answer a Char validate
+	BYTE			abyServerProof[NTL_MAX_SIZE_AUTH_KEY];	// proof de la secundaria; ceros si no hay login
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(AM_CHAR_WHEEL_REVOKE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	BYTE			byReason;		// eCHAR_WHEEL_REVOKE_REASON
 END_PROTOCOL()
 //------------------------------------------------------------------
 

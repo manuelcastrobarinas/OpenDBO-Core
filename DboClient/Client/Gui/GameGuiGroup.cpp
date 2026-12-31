@@ -160,6 +160,7 @@
 #include "EventRewardMainGui.h"
 #include "ChipFusionGui.h"
 #include "EventRewardSubGui.h"
+#include "CharWheelGui.h"
 #include "DwcBackGroundGui.h"
 #include "UltimateDungeonGui.h"
 #include "HoiPoiMixCraftGui.h"
@@ -364,6 +365,7 @@ CGameGuiGroup::CGameGuiGroup()
 , m_pEventRewardMainGui(NULL)
 , m_pChipFusionGui(NULL)
 , m_pEventRewardSubGui(NULL)
+, m_pCharWheelGui(NULL)
 
 // Mascot
 , m_pMascotGui(NULL)
@@ -870,6 +872,7 @@ RwBool CGameGuiGroup::Create(void)
 	AddDialog(m_pEventRewardMainGui, CEventRewardMainGui, "EventRewardMainGui", DIALOG_EVENTREWARD_MAIN);
 	AddDialog(m_pChipFusionGui, CChipFusionGui, "ChipFusionGui", DIALOG_CHIP_FUSION);
 	AddDialog(m_pEventRewardSubGui, CEventRewardSubGui, "EventRewardSubGui", DIALOG_EVENTREWARD_SUB);
+	AddDialog(m_pCharWheelGui, CCharWheelGui, "CharWheelGui", DIALOG_CHAR_WHEEL);
 
 
 
@@ -1076,6 +1079,7 @@ void CGameGuiGroup::Destroy(void)
 	RemoveDialog(m_pEventRewardMainGui);
 	RemoveDialog(m_pChipFusionGui);
 	RemoveDialog(m_pEventRewardSubGui);
+	RemoveDialog(m_pCharWheelGui);
 
 	// Mascot
 	RemoveDialog(m_pMascotGui);

@@ -15,6 +15,10 @@ CClientSession::~CClientSession()
 int CClientSession::OnAccept()
 {
 	this->AccountID = NULL;
+	m_bWheelSecondary = false;
+	m_wheelSecondaryCharId = INVALID_CHARACTERID;
+	m_wheelPrincipalCharId = INVALID_CHARACTERID;
+	memset(m_abyWheelToken, 0, sizeof(m_abyWheelToken));
 	m_byLoginTrys = 0;
 	m_byChallenges = 0;
 	m_challenge.bOpen = false;
@@ -32,7 +36,12 @@ void CClientSession::OnClose()
 	CAuthServer * app = (CAuthServer*) NtlSfxGetApp();
 
 	if(this->AccountID != NULL)
-		app->DelPlayer(this->AccountID);
+	{
+		if (m_bWheelSecondary)
+			app->DelWheelPlayer(this->AccountID, this);
+		else
+			app->DelPlayer(this->AccountID);
+	}
 }
 
 int CClientSession::OnDispatch(CNtlPacket * pPacket)
@@ -48,6 +57,7 @@ int CClientSession::OnDispatch(CNtlPacket * pPacket)
 		case UA_LOGIN_DISCONNECT_REQ:	SendLoginDcReq(pPacket, app);	break;
 		case UA_LOGIN_CHALLENGE_REQ:	RecvLoginChallengeReq(pPacket, app);	break;
 		case UA_LOGIN_PROOF_REQ:		RecvLoginProofReq(pPacket, app);	break;
+		case UA_CHAR_WHEEL_LOGIN_PROOF_REQ:	RecvCharWheelLoginProofReq(pPacket, app);	break;
 
 		default:	return CNtlSession::OnDispatch(pPacket);			break;
 	}

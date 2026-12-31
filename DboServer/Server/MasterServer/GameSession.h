@@ -42,6 +42,14 @@ public:
 
 	void						RecvDragonballScrambleSeasonStateNfy(CNtlPacket * pPacket, CMasterServer* app);
 
+	void						Gm_CharWheelTokenReq(CNtlPacket * pPacket, CMasterServer* app);
+	void						Gm_CharWheelValidateReq(CNtlPacket * pPacket, CMasterServer* app);
+	void						Gm_CharWheelRevokeNfy(CNtlPacket * pPacket, CMasterServer* app);
+	void						Gm_CharWheelFreezeNfy(CNtlPacket * pPacket, CMasterServer* app);
+	void						Gm_CharWheelUnfreezeNfy(CNtlPacket * pPacket, CMasterServer* app);
+	void						Gm_CharWheelSecondaryEnterNfy(CNtlPacket * pPacket, CMasterServer* app);
+	void						Gm_CharWheelSecondaryLeaveNfy(CNtlPacket * pPacket, CMasterServer* app);
+
 private:
 
 	SERVERFARMID				serverFarmID;

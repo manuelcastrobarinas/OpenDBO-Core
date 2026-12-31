@@ -30,6 +30,10 @@ void CMC_Opcodes::BuildOpcodeList()
 	StoreOpcode(MC_LOGIN_RES, "MC_LOGIN_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvUserLoginRes);
 	StoreOpcode(MC_CHARACTER_EXIT_RES, "MC_CHARACTER_EXIT_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharExit);
 	StoreOpcode(MC_MOVE_RES, "MC_MOVE_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvUserMove);
+	StoreOpcode(MC_CHAR_WHEEL_SECONDARY_LOGIN_RES, "MC_CHAR_WHEEL_SECONDARY_LOGIN_RES", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelSecondaryLoginRes);
+	StoreOpcode(MC_CHAR_WHEEL_KICK_SECONDARIES_NFY, "MC_CHAR_WHEEL_KICK_SECONDARIES_NFY", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelKickSecondariesNfy);
+	StoreOpcode(MC_CHAR_WHEEL_FREEZE_NFY, "MC_CHAR_WHEEL_FREEZE_NFY", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelFreezeNfy);
+	StoreOpcode(MC_CHAR_WHEEL_UNFREEZE_NFY, "MC_CHAR_WHEEL_UNFREEZE_NFY", PROCESS_THREADUNSAFE, &CMasterServerSession::RecvCharWheelUnfreezeNfy);
 }
 
 

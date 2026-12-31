@@ -3,6 +3,7 @@
 #include "NtlServerApp.h"
 #include "NtlLog.h"
 #include "NtlSession.h"
+#include "NtlTickNetStats.h"
 
 
 CPacketEvent::CPacketEvent()
@@ -18,6 +19,30 @@ CPacketEvent::~CPacketEvent()
 
 void CPacketEvent::Init()
 {
+	m_nQueueMax = 0;
+	m_nProcessed = 0;
+	m_nSlow = 0;
+}
+
+unsigned int CPacketEvent::GetAndResetQueueMax()
+{
+	unsigned int n = m_nQueueMax;
+	m_nQueueMax = 0;
+	return n;
+}
+
+unsigned int CPacketEvent::GetAndResetProcessed()
+{
+	unsigned int n = m_nProcessed;
+	m_nProcessed = 0;
+	return n;
+}
+
+unsigned int CPacketEvent::GetAndResetSlow()
+{
+	unsigned int n = m_nSlow;
+	m_nSlow = 0;
+	return n;
 }
 
 
@@ -57,6 +82,11 @@ void CPacketEvent::PostEvent(CPacketEventObj* pEvent)
 {
 	m_eventQueueMutex.Lock();
 	m_eventQueue.PushBack(pEvent);
+	{
+		unsigned int nQ = (unsigned int)m_eventQueue.GetCount();
+		if (nQ > m_nQueueMax)
+			m_nQueueMax = nQ;
+	}
 	m_eventQueueMutex.Unlock();
 }
 
@@ -80,15 +110,20 @@ void CPacketEvent::ProcessEvent()
 		//	sNTLPACKETHEADER * pHeader = (sNTLPACKETHEADER *)pEvent->GetPacket()->GetPacketData();
 		//	printf("pEvent->GetUniqueSessionID() %u, %s, wOpCode %u \n", pEvent->GetUniqueSessionID(), NtlGetPacketName(pHeader->wOpCode), pHeader->wOpCode);
 			pEvent->Call();
+			NtlTickNetStatsAddRecvPacket();
 		}
 
 		m_processQueue.PopFront();
 		SAFE_DELETE(pEvent);
+		++m_nProcessed;
 	}
 
 	QueryPerformanceCounter(&end);
 
 	float fTimeDif = ((float)(end.QuadPart - start.QuadPart)) * 1000.f / ((float)freq.QuadPart);
 	if (fTimeDif > 50.0f)
+	{
+		++m_nSlow;
 		ERR_LOG(LOG_SYSTEM, "INFO: Processing session packets took longer than 50 ms. Duration (ms) required: %f, packets %u", fTimeDif, nPackets);
+	}
 }

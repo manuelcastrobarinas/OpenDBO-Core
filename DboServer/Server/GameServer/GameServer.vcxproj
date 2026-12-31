@@ -350,6 +350,7 @@
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameProcessor.cpp" />
+    <ClCompile Include="TickStats.cpp" />
     <ClCompile Include="gm.cpp" />
     <ClCompile Include="HelpMeListManager.cpp" />
     <ClCompile Include="HitBySkillContainer.cpp" />
@@ -372,6 +373,7 @@
     <ClCompile Include="ObjectManager.cpp" />
     <ClCompile Include="ClientSession.cpp" />
     <ClCompile Include="ChipFusion.cpp" />
+    <ClCompile Include="CharWheelGame.cpp" />
     <ClCompile Include="CPlayer.cpp" />
     <ClCompile Include="PlayScriptControlFactoy.cpp" />
     <ClCompile Include="PlayScriptManager.cpp" />
@@ -1021,6 +1023,7 @@
     <ClInclude Include="GameData.h" />
     <ClInclude Include="GameMain.h" />
     <ClInclude Include="GameProcessor.h" />
+    <ClInclude Include="TickStats.h" />
     <ClInclude Include="HelpMeListManager.h" />
     <ClInclude Include="HitBySkillContainer.h" />
     <ClInclude Include="MeHaterManager.h" />
@@ -1033,6 +1036,7 @@
     <ClInclude Include="ContainerActionPatternSet.h" />
     <ClInclude Include="ContainerActionPatternUnit.h" />
     <ClInclude Include="CPlayer.h" />
+    <ClInclude Include="CharWheelGame.h" />
     <ClInclude Include="DojoManager.h" />
     <ClInclude Include="EndCondition.h" />
     <ClInclude Include="EndCondition_HimSelf_LPCheck.h" />

@@ -61,6 +61,7 @@
     <ClInclude Include="NtlPacketSYS.h" />
     <ClInclude Include="NtlAcceptor.h" />
     <ClInclude Include="NtlConnection.h" />
+    <ClInclude Include="NtlTickNetStats.h" />
     <ClInclude Include="NtlConnector.h" />
     <ClInclude Include="NtlIOCP.h" />
     <ClInclude Include="NtlNetwork.h" />
@@ -84,6 +85,7 @@
     <ClCompile Include="NtlPacketEncoder.cpp" />
     <ClCompile Include="NtlAcceptor.cpp" />
     <ClCompile Include="NtlConnection.cpp" />
+    <ClCompile Include="NtlTickNetStats.cpp" />
     <ClCompile Include="NtlConnector.cpp" />
     <ClCompile Include="NtlIOCP.cpp" />
     <ClCompile Include="NtlNetwork.cpp" />

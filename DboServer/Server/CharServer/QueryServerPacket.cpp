@@ -24,7 +24,7 @@ void CQueryServerSession::RecvCreateCharRes(CNtlPacket * pPacket)
 {
 	sQC_CHARACTER_ADD_RES * req = (sQC_CHARACTER_ADD_RES*)pPacket->GetPacketData();
 
-	CPlayer* pPlayer = g_PlrMgr->GetPlayer(req->accountId);
+	CPlayer* pPlayer = g_PlrMgr->PopPendingAdd(req->accountId);
 	if (pPlayer && pPlayer->GetSession())
 	{
 		if (req->wResultCode == 200) // CHARACTER_SUCCESS
@@ -44,7 +44,7 @@ void CQueryServerSession::RecvCharacterLoadRes(CNtlPacket * pPacket)
 {
 	sQC_CHARACTER_LOAD_RES * req = (sQC_CHARACTER_LOAD_RES*)pPacket->GetPacketData();
 
-	CPlayer* pPlayer = g_PlrMgr->GetPlayer(req->accountId);
+	CPlayer* pPlayer = g_PlrMgr->PopPendingLoad(req->accountId);
 	if (pPlayer && pPlayer->GetSession())
 	{
 		if (req->wResultCode != 0 && req->wResultCode != CHARACTER_SUCCESS)

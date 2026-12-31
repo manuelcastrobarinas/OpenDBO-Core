@@ -14,6 +14,7 @@
 #include "NtlQuest.h"
 #include "NtlMascot.h"
 #include "NewUnknownStructs.h"
+#include "NtlCharWheel.h"
 
 
 enum eOPCODE_UG
@@ -350,6 +351,9 @@ enum eOPCODE_UG
 	UG_CLIENT_INFO_NFY,
 
 	UG_CHIP_FUSION_REQ, // appended: existing opcode numbers are unchanged
+
+	UG_CHAR_WHEEL_TOKEN_REQ,			// rueda: principal asks Game for a secondary token
+	UG_CHAR_WHEEL_ENTER_SECONDARY_REQ,	// rueda: secondary enters the game server
 
 	UG_OPCODE_DUMMY,
 	UG_OPCODE_END = UG_OPCODE_DUMMY - 1
@@ -1998,6 +2002,19 @@ BEGIN_PROTOCOL(UG_CHIP_FUSION_REQ)
 HOBJECT		hNpcHandle;
 BYTE		abyPlace[3];
 BYTE		abyPos[3];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(UG_CHAR_WHEEL_TOKEN_REQ)
+CHARACTERID		secondaryCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(UG_CHAR_WHEEL_ENTER_SECONDARY_REQ)
+ACCOUNTID		accountId;
+CHARACTERID		charId;
+CHARACTERID		principalCharId;
+BYTE			abyAuthProof[NTL_MAX_SIZE_AUTH_KEY];
+BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+bool			bTutorialMode;
 END_PROTOCOL()
 	
 #pragma pack()

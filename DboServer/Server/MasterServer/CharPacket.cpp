@@ -75,6 +75,7 @@ void CCharServerPassiveSession::Cm_CharExit(CNtlPacket * pPacket, CMasterServer 
 	res->accountId = req->accountId;
 	res->byMoveType = req->byMoveType;
 	res->wResultCode = CHARACTER_SUCCESS;
+	res->charId = req->charId;
 	packet.SetPacketLen( sizeof(sMC_CHARACTER_EXIT_RES) );
 	app->Send(GetHandle(), &packet);
 }
@@ -85,8 +86,17 @@ void CCharServerPassiveSession::Cm_UserMove(CNtlPacket * pPacket, CMasterServer 
 {
 	sCM_MOVE_REQ * req = (sCM_MOVE_REQ*)pPacket->GetPacketData();
 	WORD resultcode = CHARACTER_SUCCESS;
-	
-	if (g_pSrvMgr->GenerateAuthKey(req->abyAuthKey, req->accountId) == false) 
+
+	// charId 0 = principal (auth key de cuenta). Otro valor = secundaria: clave propia, sin pisar m_mapAuthKeys.
+	if (req->charId != 0 && req->charId != INVALID_CHARACTERID)
+	{
+		if (g_pSrvMgr->GenerateSecondaryAuthKey(req->accountId, req->charId, req->abyAuthKey) == false)
+		{
+			resultcode = CHARACTER_AUTHKEY_CREATE_FAIL;
+			ERR_LOG(LOG_USER, "Account %u secondary %u failed to generate auth key", req->accountId, req->charId);
+		}
+	}
+	else if (g_pSrvMgr->GenerateAuthKey(req->abyAuthKey, req->accountId) == false)
 	{
 		resultcode = CHARACTER_AUTHKEY_CREATE_FAIL;
 		ERR_LOG(LOG_USER,"Account %d failed to generate auth key", req->accountId);
@@ -98,6 +108,51 @@ void CCharServerPassiveSession::Cm_UserMove(CNtlPacket * pPacket, CMasterServer 
 	res->accountId = req->accountId;
 	memcpy(res->abyAuthKey, req->abyAuthKey, sizeof(res->abyAuthKey));
 	res->wResultCode = resultcode;
+	res->charId = req->charId;
 	packet.SetPacketLen( sizeof(sMC_MOVE_RES) );
 	app->Send(GetHandle(), &packet);
+}
+
+//--------------------------------------------------------------------------------------//
+//		RUEDA: login de secundaria en Char; no cuenta en dwLoad
+//--------------------------------------------------------------------------------------//
+void CCharServerPassiveSession::Cm_CharWheelSecondaryLogin(CNtlPacket * pPacket, CMasterServer * app)
+{
+	sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ * req = (sCM_CHAR_WHEEL_SECONDARY_LOGIN_REQ*)pPacket->GetPacketData();
+
+	WORD resultcode = CHARACTER_SUCCESS;
+	BYTE abyNextAuthKey[NTL_MAX_SIZE_AUTH_KEY] = { 0, };
+	BYTE abyServerProof[NTL_MAX_SIZE_AUTH_KEY] = { 0, };
+
+	if (!g_pSrvMgr->IsPrincipalOnline(req->accountId))
+		resultcode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+	else if (CharWheelTokenIsZero(req->abyWheelToken))
+		resultcode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+	else if (g_pSrvMgr->CheckSecondaryAuthKey(req->abyAuthProof, req->accountId, req->secondaryCharId, req->abyChannel, abyServerProof) == false)
+		resultcode = CHARACTER_AUTHKEY_FAIL;
+	else if (!g_pSrvMgr->AddSecondaryCharServer(req->accountId, req->secondaryCharId, serverIndex))
+		resultcode = CHARACTER_CHAR_WHEEL_SECONDARY_LIMIT;
+	else if (!g_pSrvMgr->GenerateSecondaryAuthKey(req->accountId, req->secondaryCharId, abyNextAuthKey))
+		resultcode = CHARACTER_AUTHKEY_CREATE_FAIL;
+
+	CNtlPacket packet(sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
+	sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES * res = (sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES *)packet.GetPacketData();
+	memset(res, 0, sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
+	res->wOpCode = MC_CHAR_WHEEL_SECONDARY_LOGIN_RES;
+	res->wResultCode = resultcode;
+	res->accountId = req->accountId;
+	res->secondaryCharId = req->secondaryCharId;
+	res->principalCharId = g_pSrvMgr->GetPrincipalCharId(req->accountId);
+	memcpy(res->abyAuthKey, abyNextAuthKey, sizeof(res->abyAuthKey));
+	memcpy(res->abyServerProof, abyServerProof, sizeof(res->abyServerProof));
+	packet.SetPacketLen(sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
+	app->Send(GetHandle(), &packet);
+}
+
+void CCharServerPassiveSession::Cm_CharWheelSecondaryLogout(CNtlPacket * pPacket, CMasterServer * app)
+{
+	UNREFERENCED_PARAMETER(app);
+
+	sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY * req = (sCM_CHAR_WHEEL_SECONDARY_LOGOUT_NFY*)pPacket->GetPacketData();
+	g_pSrvMgr->RemoveSecondaryCharServer(req->accountId, req->secondaryCharId, serverIndex);
 }
