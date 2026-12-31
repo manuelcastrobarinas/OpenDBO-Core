@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "CPlayer.h"
+#include "SummonPet.h"
+#include "RuedaSrvTrace.h"
 #include "NtlPacketGU.h"
 #include "NtlStringW.h"
 
@@ -44,6 +46,11 @@ void CSpawnObject::EncodeInsertPacket(CPlayer* pPlayer)
 		CopyToObjectInfo(&res->sObjectInfo, pPlayer->GetCharID());
 		packet.SetPacketLen(sizeof(sGU_OBJECT_CREATE));
 		pPlayer->SendPacket(&packet);
+		if (pPlayer && (GetObjType() == OBJTYPE_DEFAULT_ALLY || (IsPC() && ((CPlayer*)this)->IsCharWheelSecondary())))
+			RuedaSrvTrace::Log("notify_enter GU_OBJECT_CREATE objeto=%u tipo=%u hacia_char=%u loc=(%.2f,%.2f,%.2f) destino=(%.2f,%.2f,%.2f)",
+				(unsigned)GetID(), (unsigned)GetObjType(), (unsigned)pPlayer->GetCharID(),
+				GetCurLoc().x, GetCurLoc().y, GetCurLoc().z,
+				pPlayer->GetCurLoc().x, pPlayer->GetCurLoc().y, pPlayer->GetCurLoc().z);
 	}
 }
 
@@ -65,6 +72,11 @@ void CSpawnObject::EncodeRemovePacket(CPlayer* pPlayer)
 		sPacket->wOpCode = GU_OBJECT_DESTROY;
 		packet.SetPacketLen(sizeof(sGU_OBJECT_DESTROY));
 		pPlayer->SendPacket(&packet);
+		if (pPlayer && (GetObjType() == OBJTYPE_DEFAULT_ALLY || (IsPC() && ((CPlayer*)this)->IsCharWheelSecondary())))
+			RuedaSrvTrace::Log("notify_leave GU_OBJECT_DESTROY objeto=%u tipo=%u hacia_char=%u loc=(%.2f,%.2f,%.2f) destino=(%.2f,%.2f,%.2f)",
+				(unsigned)GetID(), (unsigned)GetObjType(), (unsigned)pPlayer->GetCharID(),
+				GetCurLoc().x, GetCurLoc().y, GetCurLoc().z,
+				pPlayer->GetCurLoc().x, pPlayer->GetCurLoc().y, pPlayer->GetCurLoc().z);
 	}
 }
 
@@ -127,6 +139,9 @@ void CSpawnObject::OnEnterWorldCell(CWorldCell* pWorldCell)
 	{
 		m_pCurWorldCell = pWorldCell;
 		m_pCurWorldCell->AddObject(this);
+		if (GetObjType() == OBJTYPE_DEFAULT_ALLY || (IsPC() && ((CPlayer*)this)->IsCharWheelSecondary()))
+			RuedaSrvTrace::Log("cell_enter objeto=%u tipo=%u world=%u loc=(%.2f,%.2f,%.2f)",
+				(unsigned)GetID(), (unsigned)GetObjType(), (unsigned)GetWorldID(), GetCurLoc().x, GetCurLoc().y, GetCurLoc().z);
 		if (IsPC())
 			pWorldCell->UpdateNearbyPlayerCount_Enter();
 	}
@@ -136,6 +151,9 @@ void CSpawnObject::OnLeaveWorldCell(CWorldCell* pWorldCell)
 {
 	if (m_pCurWorldCell)
 	{
+		if (GetObjType() == OBJTYPE_DEFAULT_ALLY || (IsPC() && ((CPlayer*)this)->IsCharWheelSecondary()))
+			RuedaSrvTrace::Log("cell_leave objeto=%u tipo=%u world=%u loc=(%.2f,%.2f,%.2f)",
+				(unsigned)GetID(), (unsigned)GetObjType(), (unsigned)GetWorldID(), GetCurLoc().x, GetCurLoc().y, GetCurLoc().z);
 		if (IsPC())
 		{
 			if (m_pCurWorldCell == pWorldCell)

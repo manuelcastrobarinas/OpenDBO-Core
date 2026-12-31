@@ -1,5 +1,6 @@
 #include "precomp_ntlsimulation.h"
 #include "NtlFSMCharActState.h"
+#include "RuedaTrace.h"
 
 // shared
 #include "NtlSharedType.h"
@@ -102,6 +103,8 @@ void CNtlFSMCharActCreateState::Enter(void)
 		pSobProxy->SetBaseAnimation(NML_IDLE_LOOP);
 
 	m_pActor->EnableVisible(FALSE);
+	if (RuedaTrace::WatchedHandle((unsigned)m_pActor->GetSerialID()))
+		RuedaTrace::Log("fsm CREATE Enter handle=%u invisible_hasta_altura", (unsigned)m_pActor->GetSerialID());
 	
 	CNtlFSMCharActStateBase::Enter();
 }
@@ -127,6 +130,8 @@ void CNtlFSMCharActCreateState::Update(RwReal fElapsed)
 	{
 		Finish();
 		SetNextStateId(NTL_FSMSID_SPAWN);
+		if (RuedaTrace::WatchedHandle((unsigned)m_pActor->GetSerialID()))
+			RuedaTrace::Log("fsm CREATE altura_lista handle=%u pasa_a_SPAWN", (unsigned)m_pActor->GetSerialID());
 	}
 }
 
@@ -5440,6 +5445,8 @@ CNtlFSMCharActTeleportState::CNtlFSMCharActTeleportState()
 void CNtlFSMCharActTeleportState::Enter(void)
 {
 	m_pVisualSystemEffect = m_pActor->GetSobProxy()->AddVisualSystemEffectAlphaBlend( 0.f, 10000.f, TRUE );
+	if (RuedaTrace::WatchedHandle((unsigned)m_pActor->GetSerialID()))
+		RuedaTrace::Log("fsm TELEPORT Enter handle=%u alpha=0", (unsigned)m_pActor->GetSerialID());
 
 	GetFSMAgent()->RemoveAllEvents();
 
@@ -5464,6 +5471,8 @@ void CNtlFSMCharActTeleportState::Update(RwReal fElapsed)
 
 void CNtlFSMCharActTeleportState::Exit(void)
 {
+	if (RuedaTrace::WatchedHandle((unsigned)m_pActor->GetSerialID()))
+		RuedaTrace::Log("fsm TELEPORT Exit handle=%u", (unsigned)m_pActor->GetSerialID());
 	if ( m_pVisualSystemEffect )
 	{
 		m_pActor->GetSobProxy()->RemoveVisualSystemEffectAlpha( m_pVisualSystemEffect );

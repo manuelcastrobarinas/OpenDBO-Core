@@ -1,5 +1,6 @@
 #include "precomp_ntlsimulation.h"
 #include "NtlSobProxy.h"
+#include "RuedaTrace.h"
 
 // core
 #include "NtlDebug.h"
@@ -470,6 +471,9 @@ CNtlSobProxySystemEffect* CNtlSobProxy::AddVisualSystemEffectAlphaBlend(RwReal f
 
 	m_listProxySystemEffect.push_back(pAlphaBlend);
 
+	if (m_pSobObj && RuedaTrace::WatchedHandle((unsigned)m_pSobObj->GetSerialID()))
+		RuedaTrace::Log("sob alpha handle=%u weight=%.2f life=%.0f", (unsigned)m_pSobObj->GetSerialID(), fWeightAlpha, fLifeTime);
+
 	return pAlphaBlend;
 }
 
@@ -480,6 +484,9 @@ CNtlSobProxySystemEffect* CNtlSobProxy::AddVisualSystemEffectAlphaBlend(RwReal f
 	pAlphaBlend->Enter();
 
 	m_listProxySystemEffect.push_back(pAlphaBlend);
+
+	if (m_pSobObj && RuedaTrace::WatchedHandle((unsigned)m_pSobObj->GetSerialID()))
+		RuedaTrace::Log("sob alpha handle=%u start=%.2f end=%.2f", (unsigned)m_pSobObj->GetSerialID(), fStartWeightAlpha, fEndWeightAlpha);
 
 	return pAlphaBlend;
 }

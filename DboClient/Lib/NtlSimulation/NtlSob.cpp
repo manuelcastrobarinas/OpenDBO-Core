@@ -1,5 +1,7 @@
 #include "precomp_ntlsimulation.h"
 #include "NtlSob.h"
+#include "RuedaTrace.h"
+#include "NtlSobPlayer.h"
 
 // core
 #include "NtlDebug.h"
@@ -205,6 +207,21 @@ void CNtlSob::EnableInput(RwBool bEnable)
 
 void CNtlSob::EnableVisible(RwBool bEnable)
 {
+	if (RuedaTrace::Active())
+	{
+		bool bWatch = RuedaTrace::WatchedHandle((unsigned)GetSerialID());
+		if (!bWatch && GetClassID() == SLCLASS_PLAYER)
+		{
+			CNtlSobPlayer* pPl = dynamic_cast<CNtlSobPlayer*>(this);
+			if (pPl && RuedaTrace::WatchedChar((unsigned)pPl->GetCharID()))
+			{
+				bWatch = true;
+				RuedaTrace::RememberHandle((unsigned)pPl->GetCharID(), (unsigned)GetSerialID());
+			}
+		}
+		if (bWatch)
+			RuedaTrace::Log("sob EnableVisible handle=%u enable=%d visible_antes=%d", (unsigned)GetSerialID(), bEnable ? 1 : 0, IsVisible() ? 1 : 0);
+	}
 	if(IsVisible())
 	{
 		if(!bEnable)

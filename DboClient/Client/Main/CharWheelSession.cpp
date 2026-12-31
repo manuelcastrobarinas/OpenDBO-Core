@@ -26,6 +26,7 @@
 #include "DboPacketGenerator.h"
 #include "LobbyManager.h"
 #include "sha3.h"
+#include "RuedaTrace.h"
 
 #include <math.h>
 
@@ -965,6 +966,62 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			CopyStatus(pSlot->awchStatus, 128, L"En el mundo");
 			return true;
 		}
+		// Traza: paquetes que recibe la sesion secundaria y que no se procesan como los del principal.
+		if (RuedaTrace::Active())
+		{
+			const int nTraceSlot = (int)(pSlot - &m_aSlot[0]);
+			if (wOpCode == GU_AVATAR_CHAR_INFO)
+			{
+				sGU_AVATAR_CHAR_INFO* pInfo = (sGU_AVATAR_CHAR_INFO*)pData;
+				RuedaTrace::SetWatch(nTraceSlot, pSlot->secondaryCharId, (unsigned int)pInfo->handle, 1, true);
+				RuedaTrace::Log("sec_recv slot=%d charId=%u GU_AVATAR_CHAR_INFO handle=%u loc=(%.2f,%.2f,%.2f) state=%u",
+					nTraceSlot, (unsigned)pSlot->secondaryCharId, (unsigned)pInfo->handle,
+					pInfo->sCharState.sCharStateBase.vCurLoc.x, pInfo->sCharState.sCharStateBase.vCurLoc.y, pInfo->sCharState.sCharStateBase.vCurLoc.z,
+					(unsigned)pInfo->sCharState.sCharStateBase.byStateID);
+			}
+			else if (wOpCode == GU_AVATAR_WORLD_INFO)
+			{
+				sGU_AVATAR_WORLD_INFO* pWorld = (sGU_AVATAR_WORLD_INFO*)pData;
+				RuedaTrace::Log("sec_recv slot=%d charId=%u GU_AVATAR_WORLD_INFO loc=(%.2f,%.2f,%.2f) world=%u tblidx=%u",
+					nTraceSlot, (unsigned)pSlot->secondaryCharId, pWorld->vCurLoc.x, pWorld->vCurLoc.y, pWorld->vCurLoc.z,
+					(unsigned)pWorld->worldInfo.worldID, (unsigned)pWorld->worldInfo.tblidx);
+			}
+			else if (wOpCode == GU_UPDATE_CHAR_STATE)
+			{
+				sGU_UPDATE_CHAR_STATE* pUpd = (sGU_UPDATE_CHAR_STATE*)pData;
+				RuedaTrace::LogRate(0x1000u + (unsigned)pUpd->handle, "sec_recv slot=%d GU_UPDATE_CHAR_STATE handle=%u state=%u loc=(%.2f,%.2f,%.2f)",
+					nTraceSlot, (unsigned)pUpd->handle, (unsigned)pUpd->sCharState.sCharStateBase.byStateID,
+					pUpd->sCharState.sCharStateBase.vCurLoc.x, pUpd->sCharState.sCharStateBase.vCurLoc.y, pUpd->sCharState.sCharStateBase.vCurLoc.z);
+			}
+			else if (wOpCode == GU_CHAR_DEST_MOVE)
+			{
+				sGU_CHAR_DEST_MOVE* pDest = (sGU_CHAR_DEST_MOVE*)pData;
+				float cx, cy, cz, dx, dy, dz;
+				NtlLocationDecompress(&pDest->vCurLoc, &cx, &cy, &cz);
+				if (pDest->byDestLocCount > 0)
+					NtlLocationDecompress(&pDest->avDestLoc[0], &dx, &dy, &dz);
+				else { dx = dy = dz = 0.0f; }
+				RuedaTrace::LogRate(0x2000u + (unsigned)pDest->handle, "sec_recv slot=%d GU_CHAR_DEST_MOVE handle=%u cur=(%.2f,%.2f,%.2f) dest=(%.2f,%.2f,%.2f)",
+					nTraceSlot, (unsigned)pDest->handle, cx, cy, cz, dx, dy, dz);
+			}
+			else if (wOpCode == GU_OBJECT_CREATE)
+			{
+				sGU_OBJECT_CREATE* pCreate = (sGU_OBJECT_CREATE*)pData;
+				RuedaTrace::LogRate(0x3000u + (unsigned)pCreate->handle, "sec_recv slot=%d GU_OBJECT_CREATE handle=%u objType=%u",
+					nTraceSlot, (unsigned)pCreate->handle, (unsigned)pCreate->sObjectInfo.objType);
+			}
+			else if (wOpCode == GU_OBJECT_DESTROY)
+			{
+				sGU_OBJECT_DESTROY* pDestroy = (sGU_OBJECT_DESTROY*)pData;
+				RuedaTrace::Log("sec_recv slot=%d GU_OBJECT_DESTROY handle=%u", nTraceSlot, (unsigned)pDestroy->handle);
+			}
+			else if (wOpCode == GU_CHAR_TELEPORT_RES)
+			{
+				sGU_CHAR_TELEPORT_RES* pTp = (sGU_CHAR_TELEPORT_RES*)pData;
+				RuedaTrace::Log("sec_recv slot=%d GU_CHAR_TELEPORT_RES result=%u loc=(%.2f,%.2f,%.2f) otherServer=%d",
+					nTraceSlot, (unsigned)pTp->wResultCode, pTp->vNewLoc.x, pTp->vNewLoc.y, pTp->vNewLoc.z, pTp->bIsToMoveAnotherServer ? 1 : 0);
+			}
+		}
 		return true;
 	}
 
@@ -1016,26 +1073,45 @@ bool CCharWheelSession::SendSecondaryDestMove(sCHAR_WHEEL_SLOT& slot, const RwV3
 
 void CCharWheelSession::TickFollow(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
 {
+	const int nTraceSlot = (int)(&slot - &m_aSlot[0]);
 	if (slot.eState != CHAR_WHEEL_SLOT_IN_WORLD || m_bFrozen)
+	{
+		if (slot.eState != CHAR_WHEEL_SLOT_EMPTY)
+			RuedaTrace::LogRate(0x4000u + (unsigned)nTraceSlot, "follow slot=%d charId=%u descartado estado=%d frozen=%d",
+				nTraceSlot, (unsigned)slot.secondaryCharId, (int)slot.eState, m_bFrozen ? 1 : 0);
 		return;
+	}
 	if (dwNow - slot.dwLastFollowTick < WHEEL_FOLLOW_PERIOD_MS)
 		return;
 	slot.dwLastFollowTick = dwNow;
 
 	CNtlSobActor* pAvatar = Logic_GetAvatarActor();
 	if (!pAvatar)
+	{
+		RuedaTrace::Log("follow slot=%d charId=%u descartado sin_avatar_principal", nTraceSlot, (unsigned)slot.secondaryCharId);
 		return;
+	}
 
 	CNtlSob* pSecondary = FindPlayerByCharId(slot.secondaryCharId);
 	if (!pSecondary)
+	{
+		const RwV3d vLeaderMissing = pAvatar->GetPosition();
+		RuedaTrace::Log("follow slot=%d charId=%u encontrada=0 principal=(%.2f,%.2f,%.2f) descartado objeto_ausente no_se_envia_nada",
+			nTraceSlot, (unsigned)slot.secondaryCharId, vLeaderMissing.x, vLeaderMissing.y, vLeaderMissing.z);
 		return;
+	}
 
 	const RwV3d vLeader = pAvatar->GetPosition();
 	const RwV3d vCur = pSecondary->GetPosition();
 	const float fDist = Dist2D(vLeader, vCur);
 
 	if (fDist <= FOLLOW_METERS)
+	{
+		RuedaTrace::Log("follow slot=%d charId=%u handle=%u encontrada=1 dist=%.2f visible=%d principal=(%.2f,%.2f,%.2f) secundaria_vista=(%.2f,%.2f,%.2f) accion=quieta_dentro_de_4m",
+			nTraceSlot, (unsigned)slot.secondaryCharId, (unsigned)pSecondary->GetSerialID(), fDist, pSecondary->IsVisible() ? 1 : 0,
+			vLeader.x, vLeader.y, vLeader.z, vCur.x, vCur.y, vCur.z);
 		return;
+	}
 
 	// D59 (Manuel 2026-12-30 21:10): el punto de llegada es el hueco lateral de su casilla,
 	// 2 m a la izquierda (casilla 1) o a la derecha (casilla 2) de la orientacion actual del principal.
@@ -1061,12 +1137,18 @@ void CCharWheelSession::TickFollow(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
 	{
 		// Client-side backup: ask the secondary session to move next to the leader.
 		// Authoritative StartTeleport remains a later server phase.
-		SendSecondaryDestMove(slot, vCur, vDest);
+		const bool bSentTp = SendSecondaryDestMove(slot, vCur, vDest);
+		RuedaTrace::Log("follow slot=%d charId=%u handle=%u encontrada=1 dist=%.2f visible=%d principal=(%.2f,%.2f,%.2f) secundaria_vista=(%.2f,%.2f,%.2f) rama=35m accion=UG_CHAR_DEST_MOVE enviado=%d destino=(%.2f,%.2f,%.2f) sender=%d",
+			nTraceSlot, (unsigned)slot.secondaryCharId, (unsigned)pSecondary->GetSerialID(), fDist, pSecondary->IsVisible() ? 1 : 0,
+			vLeader.x, vLeader.y, vLeader.z, vCur.x, vCur.y, vCur.z, bSentTp ? 1 : 0, vDest.x, vDest.y, vDest.z, slot.pGameSender ? 1 : 0);
 		CopyStatus(slot.awchStatus, 128, L"Teletransporte 35 m");
 		return;
 	}
 
-	SendSecondaryDestMove(slot, vCur, vDest);
+	const bool bSentFollow = SendSecondaryDestMove(slot, vCur, vDest);
+	RuedaTrace::Log("follow slot=%d charId=%u handle=%u encontrada=1 dist=%.2f visible=%d principal=(%.2f,%.2f,%.2f) secundaria_vista=(%.2f,%.2f,%.2f) rama=seguir accion=UG_CHAR_DEST_MOVE enviado=%d destino=(%.2f,%.2f,%.2f) sender=%d",
+		nTraceSlot, (unsigned)slot.secondaryCharId, (unsigned)pSecondary->GetSerialID(), fDist, pSecondary->IsVisible() ? 1 : 0,
+		vLeader.x, vLeader.y, vLeader.z, vCur.x, vCur.y, vCur.z, bSentFollow ? 1 : 0, vDest.x, vDest.y, vDest.z, slot.pGameSender ? 1 : 0);
 }
 
 void CCharWheelSession::Update(RwReal fElapsed)
@@ -1076,6 +1158,34 @@ void CCharWheelSession::Update(RwReal fElapsed)
 
 	if (m_bFrozen && (dwNow - m_dwFreezeStart) >= NTL_CHAR_WHEEL_FREEZE_MS)
 		CloseAllSecondaries();
+
+	{
+		static int s_prevState[NTL_CHAR_WHEEL_MAX_SECONDARY] = { -1, -1 };
+		static bool s_prevDefault[NTL_CHAR_WHEEL_MAX_SECONDARY] = { false, false };
+		static bool s_prevFrozen = false;
+		for (int w = 0; w < NTL_CHAR_WHEEL_MAX_SECONDARY; ++w)
+		{
+			const bool bReal = m_aSlot[w].eState != CHAR_WHEEL_SLOT_EMPTY && m_aSlot[w].eState != CHAR_WHEEL_SLOT_FAILED && m_aSlot[w].secondaryCharId != 0;
+			RuedaTrace::SetWatch(w, (unsigned int)m_aSlot[w].secondaryCharId, 0, 1, bReal);
+			RuedaTrace::SetWatch(w, 0, (unsigned int)m_hDefaultAlly[w], 2, m_bDefaultSpawned[w] && m_hDefaultAlly[w] != INVALID_HOBJECT);
+			if (s_prevState[w] != (int)m_aSlot[w].eState)
+			{
+				if (RuedaTrace::Active() || s_prevState[w] > 0)
+					RuedaTrace::Log("slot_state slot=%d charId=%u %d -> %d", w, (unsigned)m_aSlot[w].secondaryCharId, s_prevState[w], (int)m_aSlot[w].eState);
+				s_prevState[w] = (int)m_aSlot[w].eState;
+			}
+			if (s_prevDefault[w] != m_bDefaultSpawned[w])
+			{
+				RuedaTrace::Log("default_ally slot=%d spawned=%d handle=%u", w, m_bDefaultSpawned[w] ? 1 : 0, (unsigned)m_hDefaultAlly[w]);
+				s_prevDefault[w] = m_bDefaultSpawned[w];
+			}
+		}
+		if (s_prevFrozen != m_bFrozen)
+		{
+			RuedaTrace::Log("principal frozen=%d", m_bFrozen ? 1 : 0);
+			s_prevFrozen = m_bFrozen;
+		}
+	}
 
 	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
 	{

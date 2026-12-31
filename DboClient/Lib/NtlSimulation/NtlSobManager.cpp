@@ -1,4 +1,6 @@
 #include "precomp_ntlsimulation.h"
+#include "RuedaTrace.h"
+#include "NtlSobPlayer.h"
 #include "NtlSobManager.h"
 
 // shared
@@ -773,6 +775,18 @@ CNtlSob* CNtlSobManager::CreateObject(RwUInt32 uiClassId, SERIAL_HANDLE hSerialI
 void CNtlSobManager::DeleteObject(CNtlSob *pObj)
 {
 	NTL_FUNCTION("CNtlSobManager::DeleteObject");
+	if (pObj && RuedaTrace::Active())
+	{
+		bool bWatch = RuedaTrace::WatchedHandle((unsigned)pObj->GetSerialID());
+		if (!bWatch && pObj->GetClassID() == SLCLASS_PLAYER)
+		{
+			CNtlSobPlayer* pPl = dynamic_cast<CNtlSobPlayer*>(pObj);
+			if (pPl && RuedaTrace::WatchedChar((unsigned)pPl->GetCharID()))
+				bWatch = true;
+		}
+		if (bWatch)
+			RuedaTrace::Log("sob delete handle=%u class=%u visible=%d", (unsigned)pObj->GetSerialID(), (unsigned)pObj->GetClassID(), pObj->IsVisible() ? 1 : 0);
+	}
 	
 	NTL_PRE(pObj);
 
@@ -951,6 +965,18 @@ void CNtlSobManager::AddObject(RwInt32 uiClassId, CNtlSob *pObj)
 	if (it != m_mapObject.end())
 	{
 		NTL_RETURNVOID(); // already in map, skip
+	}
+
+	if (RuedaTrace::Active() && pObj->GetClassID() == SLCLASS_PLAYER)
+	{
+		CNtlSobPlayer* pPl = dynamic_cast<CNtlSobPlayer*>(pObj);
+		if (pPl && RuedaTrace::WatchedChar((unsigned)pPl->GetCharID()))
+		{
+			RuedaTrace::RememberHandle((unsigned)pPl->GetCharID(), (unsigned)hSerialId);
+			RuedaTrace::Log("sob add handle=%u charId=%u visible=%d", (unsigned)hSerialId, (unsigned)pPl->GetCharID(), pObj->IsVisible() ? 1 : 0);
+		}
+		else if (RuedaTrace::WatchedHandle((unsigned)hSerialId))
+			RuedaTrace::Log("sob add handle=%u visible=%d", (unsigned)hSerialId, pObj->IsVisible() ? 1 : 0);
 	}
 
 	m_mapObject[hSerialId] = pObj;

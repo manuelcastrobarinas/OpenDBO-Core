@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "RuedaTrace.h"
 #include "DboPacketHandler.h"
 
 //framework
@@ -1006,6 +1007,10 @@ void PacketHandler_GSAvatarWorldInfo(void *pPacket)
 	}	
 
 	sGU_AVATAR_WORLD_INFO *pWorldInfo = (sGU_AVATAR_WORLD_INFO*)pPacket;
+	if (RuedaTrace::Active())
+		RuedaTrace::Log("net GU_AVATAR_WORLD_INFO principal loc=(%.2f,%.2f,%.2f) world=%u tblidx=%u",
+			pWorldInfo->vCurLoc.x, pWorldInfo->vCurLoc.y, pWorldInfo->vCurLoc.z,
+			(unsigned)pWorldInfo->worldInfo.worldID, (unsigned)pWorldInfo->worldInfo.tblidx);
 
 	// Shared weather of the previous world no longer applies.
 	NtlSharedWeather::ClientInbox().SetWorld(pWorldInfo->worldInfo.worldID);
