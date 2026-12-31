@@ -668,6 +668,8 @@ void CNtlSobCharEquipProxy::SobEquipCreateEventHandler(RWS::CMsg &pMsg)
 			
 			sITEM_TBLDAT *pItemTblData = reinterpret_cast<sITEM_TBLDAT*>( pItemTbl->FindData(pItemBrief[i].tblidx) );
 			NTL_ASSERT( pItemTblData, "CNtlSobCharProxy::SobEquipCreateEventHandler : pItemTblData Must be Present!" );
+			if (pItemTblData == NULL)
+				continue;
 				
 			bCostume = TRUE;
 			wCostumeBitFlags += pItemTblData->wCostumeHideBitFlag;
@@ -679,6 +681,8 @@ void CNtlSobCharEquipProxy::SobEquipCreateEventHandler(RWS::CMsg &pMsg)
 				continue;
 
 			sITEM_TBLDAT *pItemTblData = reinterpret_cast<sITEM_TBLDAT*>( pItemTbl->FindData(pItemBrief[i].tblidx) );
+			if (pItemTblData == NULL)
+				continue;
 
 			m_arrSlotItem[i].uiItemTblId	= pItemBrief[i].tblidx;
 			m_arrSlotItem[i].byGrade		= pItemBrief[i].byGrade;

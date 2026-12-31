@@ -141,6 +141,9 @@ void PacketHandler_GSObjectCreate(void *pPacket)
 		sDEFAULT_ALLY_BRIEF* pAlly = &(pObjCreate->sObjectInfo.defaultAllyBrief);
 		sPC_BRIEF sBrief;
 		memset(&sBrief, 0, sizeof(sBrief));
+		// Rueda: el aliado por defecto no trae equipo; ranura vacia = INVALID_TBLIDX, no 0.
+		for (int k = 0; k < EQUIP_SLOT_TYPE_COUNT; ++k)
+			sBrief.sItemBrief[k].tblidx = INVALID_TBLIDX;
 		sBrief.charId = pAlly->templateId;
 		sBrief.tblidx = pAlly->pcTblidx;
 		sBrief.bIsAdult = pAlly->bIsAdult;
