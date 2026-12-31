@@ -1,4 +1,4 @@
-﻿#include "stdafx.h"
+#include "stdafx.h"
 #include "TickStats.h"
 #include "GameServer.h"
 #include "NtlRandom.h"
@@ -40,6 +40,11 @@
 #include "scsManager.h"
 #include "HoneyBeeEvent.h"
 #include "FairyEvent.h"
+#include "MasterServerSession.h"
+#include "QueryServerSession.h"
+#include "NtlPacketGQ.h"
+#include "NtlPacketGM.h"
+#include "NtlPacketUtil.h"
 #include "CharWheelGame.h"
 #include "DefaultAllyGame.h"
 #include "NtlCharWheel.h"
@@ -265,11 +270,18 @@ void CGameServer::Run()
 {
 	DWORD dwNow, dwLastLoop = 0;
 
+	// The counter frequency is fixed while the system runs: read it once, not on every pass.
+	LARGE_INTEGER m_freq;
+	QueryPerformanceFrequency(&m_freq);
+
+	// [FEATURES] LoopEventWait: a packet posted to the game queue wakes this thread.
+	if (m_nLoopEventWait > 0)
+		m_pGameProcessor->SetWakeThread(GetThread());
+
 	while (true)
 	{
-		LARGE_INTEGER m_freq, rStart, rEnd, rLoadReport, rMemoryUsage;
+		LARGE_INTEGER rStart, rEnd, rLoadReport, rMemoryUsage;
 
-		QueryPerformanceFrequency(&m_freq);
 		QueryPerformanceCounter(&rStart);
 
 		dwNow = GetTickCount();
@@ -278,6 +290,7 @@ void CGameServer::Run()
 
 	//	DoUpdatePerformanceLog(dwNow); //requires too much time
 		DoReportLoad(dwNow);
+		DoQueryLinkWatch(dwNow);
 		QueryPerformanceCounter(&rLoadReport);
 
 		DoUpdateMemoryUseLog( dwNow);
@@ -293,7 +306,7 @@ void CGameServer::Run()
 
 		if (fDur > 200.f)
 		{
-			NTL_PRINT(PRINT_APP, "dwLastLoop %u - m_dwCurTickCount %u = %u > 200.", m_dwCurTickCount, dwLastLoop, dwLastLoop - m_dwCurTickCount);
+			NTL_PRINT(PRINT_APP, "dwLastLoop %u - m_dwCurTickCount %u = %u > 200.", dwLastLoop, m_dwCurTickCount, dwLastLoop - m_dwCurTickCount);
 			ERR_LOG(LOG_SYSTEM, "MainLoop: Total %f, LoadReport %f, MemoryUsage %f, GameProcess %f",
 				fDur,
 				((float)(rLoadReport.QuadPart - rStart.QuadPart)) * 1000.f / ((float)m_freq.QuadPart),
@@ -302,7 +315,12 @@ void CGameServer::Run()
 			);
 		}
 
-		Wait(1);
+		// [FEATURES] LoopEventWait. 0 = fixed 1 ms, as before. Otherwise sleep until the next tick or timed
+		// event, or until a packet arrives (CGameProcessor::GetLoopWaitMs).
+		if (m_nLoopEventWait <= 0)
+			Wait(1);
+		else
+			Wait(m_pGameProcessor->GetLoopWaitMs(m_nLoopEventWait, dwLastLoop));
 	}
 
 	ERR_LOG(LOG_SYSTEM, "CGameServer::Run(): IsRunnable() == false");
@@ -453,6 +471,10 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		int naviSelfTest = 0;
 		if (file.Read("Navigator", "SelfTest", naviSelfTest) && naviSelfTest > 0)
 			m_dwNaviSelfTest = (DWORD)naviSelfTest;
+		// Optional. Absent or 0 = the Detour navmesh loads on first use, as before.
+		int naviPreload = 0;
+		if (file.Read("Navigator", "Preload", naviPreload) && naviPreload > 0)
+			m_dwNaviPreload = (DWORD)naviPreload;
 	}
 
 	//GAME CONFIGS
@@ -553,6 +575,27 @@ int	CGameServer::OnConfiguration(const char * lpszConfigFile)
 		CTickStats::SetEnabled(nTickStats);
 		if (CTickStats::IsEnabled())
 			NTL_PRINT(PRINT_APP, "TickStats on: una linea cada 10 s en el log de archivo");
+
+		// Console trace of every packet received from a GM account. Absent or 1 = print, as before.
+		int nGmPacketTrace = 1;
+		file.Read("FEATURES", "GmPacketTrace", nGmPacketTrace);
+		m_bGmPacketTrace = nGmPacketTrace != 0;
+
+		// Main loop wait. Absent or 0 = fixed Wait(1), as before. 1 = wake on packet, 1 ms while timed events
+		// are pending. 2 = also sleep until the nearest timed event.
+		int nLoopEventWait = 0;
+		file.Read("FEATURES", "LoopEventWait", nLoopEventWait);
+		m_nLoopEventWait = nLoopEventWait < 0 ? 0 : (nLoopEventWait > 2 ? 2 : nLoopEventWait);
+
+		// QueryServer loss. Absent or 0 = as before (silent). 1 = visible, counted, new entries refused.
+		// 2 = also closes the channel in Master and disconnects the players.
+		int nQueryDownPolicy = 0;
+		file.Read("FEATURES", "QueryDownPolicy", nQueryDownPolicy);
+		m_nQueryDownPolicy = nQueryDownPolicy < 0 ? 0 : (nQueryDownPolicy > 2 ? 2 : nQueryDownPolicy);
+
+		// One line with every switch, to check a deployment against what was asked for.
+		NTL_PRINT(PRINT_APP, "[FEATURES] TickSleepSlices %d, TickStats %d, GmPacketTrace %d, LoopEventWait %d, QueryDownPolicy %d; [Navigator] Preload %u",
+			nTickSleepSlices, nTickStats, m_bGmPacketTrace ? 1 : 0, m_nLoopEventWait, m_nQueryDownPolicy, (unsigned int)m_dwNaviPreload);
 	}
 
 	return NTL_SUCCESS;
@@ -572,6 +615,7 @@ BOOL CGameServer::OnCommandInput(std::string& sCmd)
 		printf("\n");
 
 		printf("playercount - return amount of players online\n");
+		printf("querystatus - QueryServer link state and packets not stored\n");
 
 		printf("\n");
 
@@ -589,6 +633,10 @@ BOOL CGameServer::OnCommandInput(std::string& sCmd)
 	else if (sCmd == "playercount")
 	{
 		printf("Currently %zu players online \n", g_pObjectManager->GetPlayerCount());
+	}
+	else if (sCmd == "querystatus")
+	{
+		PrintQueryLinkStatus();
 	}
 	else if (sCmd == "logwpsscript")
 	{
@@ -712,6 +760,150 @@ void CGameServer::DoReportLoad(DWORD dwNow)
 
 		m_dwLastTimeLoadReported = dwNow;
 	}
+}
+
+
+//-----------------------------------------------------------------------------------
+// QueryServer link ([FEATURES] QueryDownPolicy).
+//
+// The Query connector is created without retry (OnAppStart), so once the link is lost, or if it was
+// never made, nothing this process sends to QueryServer is stored until the process is restarted.
+//   0: as before. The session pointer is NULL and every SendTo() to it fails without anybody looking.
+//   1: the loss is logged, what the game keeps trying to store is counted and summarized (one line
+//      every 10 s at most, and only while the count moves) and new players are refused
+//      (CClientSession::RecvGameEnterReq).
+//   2: also tells Master that this channel is closed and disconnects the players, because nothing
+//      they do from now on would be saved. The process stays up so the cause can be looked at.
+// OnQueryServerLost() runs on a network thread (CQueryServerSession::OnClose); everything that
+// touches players runs on the main loop (DoQueryLinkWatch).
+//-----------------------------------------------------------------------------------
+void CGameServer::OnQueryServerConnected()
+{
+	if (m_bQueryDown.load())
+	{
+		// Not reachable with today's connector. Kept so the state is right if it ever retries.
+		unsigned int nSecs = (unsigned int)(time(NULL) - m_tmQueryDownSince);
+		NTL_PRINT(PRINT_APP, "QUERY SERVER LINK RESTORED after %u s. Packets not stored meanwhile: %u", nSecs, m_nQueryDropTotal.load());
+		ERR_LOG(LOG_SYSTEM, "QUERY SERVER LINK RESTORED after %u s. Packets not stored meanwhile: %u", nSecs, m_nQueryDropTotal.load());
+		m_bQueryDownHandled = false;
+		m_bQueryDown = false;
+	}
+}
+
+
+void CGameServer::OnQueryServerLost(const char * pszReason)
+{
+	if (m_nQueryDownPolicy <= 0 || m_bQueryDown.load())
+		return;
+
+	m_tmQueryDownSince = time(NULL);
+	if (m_bQueryDown.exchange(true))
+		return;
+
+	NTL_PRINT(PRINT_APP, "QUERY SERVER DOWN (%s). QueryDownPolicy %d. Player Online: %u. Nothing is saved from now on: restart this channel once QueryServer is back.",
+		pszReason, m_nQueryDownPolicy, (unsigned int)g_pObjectManager->GetPlayerCount());
+	ERR_LOG(LOG_SYSTEM, "QUERY SERVER DOWN (%s). QueryDownPolicy %d. Player Online: %u. Nothing is saved from now on: restart this channel once QueryServer is back.",
+		pszReason, m_nQueryDownPolicy, (unsigned int)g_pObjectManager->GetPlayerCount());
+}
+
+
+void CGameServer::NoteQueryDrop(CNtlPacket * pPacket)
+{
+	if (pPacket == NULL || pPacket->GetPacketData() == NULL)
+		return;
+
+	sNTLPACKETHEADER * pHeader = (sNTLPACKETHEADER *)pPacket->GetPacketData();
+	if (pHeader->wOpCode < GQ_OPCODE_BEGIN || pHeader->wOpCode > GQ_OPCODE_END)
+		return;		// a missing Master or Chat session, not the QueryServer
+
+	m_nQueryDropLastOpCode = pHeader->wOpCode;
+	++m_nQueryDropTotal;
+}
+
+
+void CGameServer::DoQueryLinkWatch(DWORD dwNow)
+{
+	if (m_nQueryDownPolicy <= 0)
+		return;
+
+	if (!m_bQueryDown.load())
+	{
+		if (m_pQueryServerSession != NULL)
+		{
+			m_dwQueryNullSince = 0;
+			return;
+		}
+
+		// No session and no close seen: QueryServer was not reachable when this process started.
+		if (m_dwQueryNullSince == 0)
+		{
+			m_dwQueryNullSince = dwNow ? dwNow : 1;
+			return;
+		}
+		if (dwNow - m_dwQueryNullSince < 15000)
+			return;
+
+		OnQueryServerLost("never connected");
+	}
+
+	if (!m_bQueryDownHandled)
+	{
+		m_bQueryDownHandled = true;
+		m_dwQueryLastSummary = dwNow;
+
+		if (m_nQueryDownPolicy >= 2)
+		{
+			// Same notice as the "shutdown" console command: Master marks the channel down and sends nobody else here.
+			CNtlPacket packet(sizeof(sGM_SERVER_SHUT_DOWN));
+			sGM_SERVER_SHUT_DOWN * res = (sGM_SERVER_SHUT_DOWN *)packet.GetPacketData();
+			res->wOpCode = GM_SERVER_SHUT_DOWN;
+			packet.SetPacketLen(sizeof(sGM_SERVER_SHUT_DOWN));
+			SendTo(GetMasterServerSession(), &packet);
+
+			unsigned int nPlayers = (unsigned int)g_pObjectManager->GetPlayerCount();
+			g_pObjectManager->DisconnectAll();
+
+			NTL_PRINT(PRINT_APP, "QUERY SERVER DOWN: channel closed in Master, %u player(s) disconnected", nPlayers);
+			ERR_LOG(LOG_SYSTEM, "QUERY SERVER DOWN: channel closed in Master, %u player(s) disconnected", nPlayers);
+		}
+		return;
+	}
+
+	if (dwNow - m_dwQueryLastSummary < 10000)
+		return;
+	m_dwQueryLastSummary = dwNow;
+
+	// Anybody who was half way in when the link went.
+	if (m_nQueryDownPolicy >= 2 && g_pObjectManager->GetPlayerCount() > 0)
+		g_pObjectManager->DisconnectAll();
+
+	unsigned int nDropped = m_nQueryDropTotal.load();
+	unsigned int nRefused = m_nQueryRefusedEnters.load();
+	if (nDropped != m_nQueryDropReported || nRefused != m_nQueryRefusedReported)
+	{
+		unsigned int nLastOp = m_nQueryDropLastOpCode.load();
+		ERR_LOG(LOG_SYSTEM, "QUERY SERVER DOWN for %u s: %u packet(s) not stored since the last report (%u in total, last %u [%s]), %u entry request(s) refused (%u in total). Player Online: %u",
+			(unsigned int)(time(NULL) - m_tmQueryDownSince), nDropped - m_nQueryDropReported, nDropped, nLastOp, nLastOp ? NtlGetPacketName((WORD)nLastOp) : "-",
+			nRefused - m_nQueryRefusedReported, nRefused, (unsigned int)g_pObjectManager->GetPlayerCount());
+		NTL_PRINT(PRINT_APP, "QUERY SERVER DOWN for %u s: %u packet(s) not stored since the last report (%u in total), %u entry request(s) refused",
+			(unsigned int)(time(NULL) - m_tmQueryDownSince), nDropped - m_nQueryDropReported, nDropped, nRefused - m_nQueryRefusedReported);
+
+		m_nQueryDropReported = nDropped;
+		m_nQueryRefusedReported = nRefused;
+	}
+}
+
+
+void CGameServer::PrintQueryLinkStatus()
+{
+	printf("QueryDownPolicy %d. QueryServer link: %s\n", m_nQueryDownPolicy,
+		m_bQueryDown.load() ? "DOWN" : (m_pQueryServerSession ? "up" : "not connected"));
+	if (m_bQueryDown.load())
+		printf("Down for %u s\n", (unsigned int)(time(NULL) - m_tmQueryDownSince));
+	if (m_nQueryDownPolicy >= 1)
+		printf("Packets not stored: %u. Entry requests refused: %u\n", m_nQueryDropTotal.load(), m_nQueryRefusedEnters.load());
+	else
+		printf("Packets sent to a missing QueryServer are not counted with QueryDownPolicy 0\n");
 }
 
 

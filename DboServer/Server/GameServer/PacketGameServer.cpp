@@ -138,6 +138,14 @@ void CClientSession::RecvGameEnterReq(CNtlPacket *pPacket)
 		}
 	}
 
+	// [FEATURES] QueryDownPolicy >= 1: without QueryServer the character can neither be loaded nor saved.
+	// Counted and reported by CGameServer::DoQueryLinkWatch, not logged per request.
+	if (resultcode == GAME_SUCCESS && app->IsQueryDownRejecting())
+	{
+		app->NoteQueryRefusedEnter();
+		resultcode = GAME_SERVER_LOCKED;
+	}
+
 	if(resultcode == GAME_SUCCESS)
 	{
 		CPlayer* player = (CPlayer*)g_pObjectManager->CreateCharacter(OBJTYPE_PC, req->charId);
@@ -3750,7 +3758,7 @@ void CClientSession::RecvGuildBankMoveStackReq(CNtlPacket * pPacket)
 	if (resultcode == GAME_SUCCESS)
 	{
 		packet.SetPacketLen(sizeof(sGQ_GUILD_BANK_MOVE_STACK_REQ));
-		g_pApp->SendTo(app->GetQueryServerSession(), &packet);
+		app->SendTo(app->GetQueryServerSession(), &packet);
 	}
 	else
 	{
@@ -3859,7 +3867,7 @@ void CClientSession::RecvGuildBankZeniReq(CNtlPacket * pPacket)
 	//	resQry->byType = req->byt
 		resQry->charId = cPlayer->GetCharID();
 		packetQry.SetPacketLen(sizeof(sGQ_GUILD_BANK_ZENNY_REQ));
-		g_pApp->SendTo(app->GetQueryServerSession(), &packetQry);
+		app->SendTo(app->GetQueryServerSession(), &packetQry);
 
 		return;
 	}
@@ -5898,7 +5906,7 @@ void CClientSession::RecvItemStackReq(CNtlPacket * pPacket)
 	if (resultcode == GAME_SUCCESS)
 	{
 		packet.SetPacketLen(sizeof(sGQ_ITEM_MOVE_STACK_REQ));
-		g_pApp->SendTo(app->GetQueryServerSession(), &packet);
+		app->SendTo(app->GetQueryServerSession(), &packet);
 	}
 	else
 	{
@@ -9525,7 +9533,7 @@ void CClientSession::RecvBankStackReq(CNtlPacket * pPacket)
 	if (resultcode == GAME_SUCCESS)
 	{
 		packet.SetPacketLen(sizeof(sGQ_BANK_MOVE_STACK_REQ));
-		g_pApp->SendTo(app->GetQueryServerSession(), &packet);
+		app->SendTo(app->GetQueryServerSession(), &packet);
 	}
 	else
 	{

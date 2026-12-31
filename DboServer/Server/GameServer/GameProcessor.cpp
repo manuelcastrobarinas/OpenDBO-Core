@@ -44,6 +44,9 @@ void CGameProcessor::Init()
 	m_dwLastTimeGameMainUpdated = m_dwTickOld;
 	m_fMultiple = 0.0f;
 	m_dwLogTick = 0;
+	m_dwTickDiff = 0;
+	m_nSumEventTick = 0;
+	m_qpcFreq.QuadPart = 1;
 }
 
 
@@ -53,6 +56,7 @@ bool CGameProcessor::Create(DWORD dwTimeTick, CGameMain* pGameMain)
 	m_pEventHolder = new EventableObjectHolder(-1);
 	m_pGameMainRef = pGameMain;
 	m_pPacketEvent = new CPacketEvent;
+	QueryPerformanceFrequency(&m_qpcFreq);
 
 	return true;
 }
@@ -88,7 +92,7 @@ void CGameProcessor::Run(DWORD dwTickCount)
 
 		m_dwLastTimeGameMainUpdated = m_dwTickCount;
 
-		QueryPerformanceFrequency(&m_freq);
+		m_freq = m_qpcFreq;
 		QueryPerformanceCounter(&rStart);
 
 		QueryPerformanceCounter(&rEvent);
@@ -204,6 +208,41 @@ void CGameProcessor::Run(DWORD dwTickCount)
 		
 	}
 }
+
+void CGameProcessor::SetWakeThread(CNtlThread* pThread)
+{
+	m_pPacketEvent->SetWakeThread(pThread);
+}
+
+
+//-----------------------------------------------------------------------------------
+// [FEATURES] LoopEventWait: how long the main loop may sleep after a pass (dwNow = time when the pass ended).
+// A packet posted meanwhile wakes it (CPacketEvent::PostEvent), so only the clock bounds the wait:
+//   - the next game tick (m_dwTickTime), and
+//   - the timed events, which run with the precision of this loop. Mode 1 keeps the 1 ms of the fixed
+//     wait while any is pending; mode 2 sleeps until the nearest one.
+// Never less than 1 ms, the wait it replaces.
+//-----------------------------------------------------------------------------------
+DWORD CGameProcessor::GetLoopWaitMs(int nMode, DWORD dwNow)
+{
+	DWORD dwElapsed = dwNow - m_dwLastTimeGameMainUpdated;
+	DWORD dwWait = dwElapsed < m_dwTickTime ? m_dwTickTime - dwElapsed : 1;
+
+	if (m_pEventHolder->HasEvents())
+	{
+		if (nMode < 2)
+			return 1;
+
+		DWORD dwNextDue = m_pEventHolder->GetNextDue();		// counted from the Update() of this pass
+		DWORD dwSinceUpdate = dwNow - m_dwTickCount;
+		DWORD dwLeft = dwNextDue > dwSinceUpdate ? dwNextDue - dwSinceUpdate : 1;
+		if (dwLeft < dwWait)
+			dwWait = dwLeft;
+	}
+
+	return dwWait > 0 ? dwWait : 1;
+}
+
 
 void CGameProcessor::PostClientPacketEvent(CPacketEventObj * pEvent)
 {

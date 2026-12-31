@@ -30,6 +30,9 @@ public:
 	// Loads world info + properties from pszNaviRoot/<world>/ and opens the baked data of each world.
 	// Navmesh tiles themselves load lazily on first use.
 	virtual bool					LoadWorlds( const char* pszNaviRoot, const vecdef_WorldIDList& defWorlds, unsigned char byLoadFlags ) = 0;
+
+	// Reads every ground and radius navmesh of the world's baked data now (see NaviPreloadWorld). 1 / 0 / -1.
+	virtual int						PreloadWorld( unsigned int uiWorldID )						= 0;
 };
 
 // NULL when this build has no Recast/Detour

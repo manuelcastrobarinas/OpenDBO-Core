@@ -16,6 +16,7 @@ int CQueryServerSession::OnConnect()
 	CGameServer * app = (CGameServer*)g_pApp;
 
 	app->SetQueryServerSession(this);
+	app->OnQueryServerConnected();
 
 	CNtlPacket packet(sizeof(sGQ_NOTIFY_SERVER_BEGIN));
 	sGQ_NOTIFY_SERVER_BEGIN* res = (sGQ_NOTIFY_SERVER_BEGIN*)packet.GetPacketData();
@@ -35,6 +36,9 @@ void CQueryServerSession::OnClose()
 	CGameServer * app = (CGameServer*)g_pApp;
 
 	app->SetQueryServerSession(NULL);
+
+	// [FEATURES] QueryDownPolicy: with 0 nothing else happens, as before.
+	app->OnQueryServerLost("connection closed");
 }
 
 

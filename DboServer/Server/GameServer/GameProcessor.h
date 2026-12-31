@@ -9,6 +9,7 @@
 class CGameMain;
 class CPacketEvent;
 class CPacketEventObj;
+class CNtlThread;
 
 class CGameProcessor : public CNtlSingleton<CGameProcessor>, public EventableObject
 {
@@ -31,6 +32,10 @@ public:
 	DWORD					GetTickCount() { return m_dwTickCount; }
 
 	void					PostClientPacketEvent(CPacketEventObj* pEvent);
+
+	// [FEATURES] LoopEventWait (CGameServer::Run)
+	void					SetWakeThread(CNtlThread* pThread);
+	DWORD					GetLoopWaitMs(int nMode, DWORD dwNow);
 
 public:
 
@@ -58,6 +63,8 @@ private:
 	DWORD					m_dwLogTick;
 
 	UINT64					m_nSumEventTick;
+
+	LARGE_INTEGER			m_qpcFreq;		// counter frequency, read once in Create()
 };
 
 #define GetCGameProcessor()			CGameProcessor::GetInstance()

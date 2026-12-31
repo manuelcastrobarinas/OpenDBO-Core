@@ -131,6 +131,7 @@ void EventableObject::event_ModifyTimeLeft(unsigned int EventType, DWORD TimeLef
 			if(unconditioned)
 				itr->second->currTime = TimeLeft;
 			else itr->second->currTime = ((signed __int32)TimeLeft > itr->second->msTime) ? itr->second->msTime : (signed __int32)TimeLeft;
+			if (m_holder) m_holder->NoteTimeLeft(itr->second->currTime);
 			++itr;
 		} while(itr != m_events.upper_bound(EventType));
 	}
@@ -194,6 +195,7 @@ void EventableObject::event_ModifyTimeAndTimeLeft(unsigned int EventType, DWORD 
 		do 
 		{
 			itr->second->currTime = itr->second->msTime = Time;
+			if (m_holder) m_holder->NoteTimeLeft(itr->second->currTime);
 			++itr;
 		} while(itr != m_events.upper_bound(EventType));
 	}
@@ -259,7 +261,7 @@ DWORD EventableObject::event_GetRepeatLeft(unsigned int EventType)
 	return 0;
 }
 
-EventableObjectHolder::EventableObjectHolder(int instance_id) : m_InstanceId(instance_id)
+EventableObjectHolder::EventableObjectHolder(int instance_id) : m_InstanceId(instance_id), m_dwNextDue(0xFFFFFFFF)
 {
 	g_pEventMgr->AddEventHolder(this, instance_id);
 }
@@ -276,6 +278,13 @@ EventableObjectHolder::~EventableObjectHolder()
 
 void EventableObjectHolder::Update(DWORD time_difference)
 {
+	// Rebuilt by this pass. AddEvent() and NoteTimeLeft() lower it again for anything scheduled meanwhile.
+	m_dwNextDue = 0xFFFFFFFF;
+
+	// Nothing scheduled: nothing to walk.
+	if (m_events.empty())
+		return;
+
 
 	/* Insert any pending objects in the insert pool. */
 	//InsertableQueue::iterator iqi;
@@ -295,6 +304,7 @@ void EventableObjectHolder::Update(DWORD time_difference)
 	EventList::iterator itr = m_events.begin();
 	EventList::iterator it2;
 	TimedEvent * ev;
+	DWORD dwNextDue = 0xFFFFFFFF;	// nearest live event after this pass
 
 	while(itr != m_events.end())
 	{
@@ -340,8 +350,13 @@ void EventableObjectHolder::Update(DWORD time_difference)
 			// event is still "waiting", subtract time difference
 			ev->currTime -= time_difference;
 		}
+
+		if (ev->deleted == false && ev->currTime < dwNextDue)
+			dwNextDue = ev->currTime;
 	}
 
+	if (dwNextDue < m_dwNextDue)
+		m_dwNextDue = dwNextDue;
 }
 
 void EventableObject::event_Relocate()
@@ -389,6 +404,7 @@ void EventableObjectHolder::AddEvent(TimedEvent * ev)
 // 	else
 	{
 		m_events.push_back( ev );
+		NoteTimeLeft(ev->currTime);
 	}
 }
 

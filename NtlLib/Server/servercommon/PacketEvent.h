@@ -6,6 +6,8 @@
 #include "NtlMutex.h"
 
 
+class CNtlThread;
+
 class CPacketEvent
 {
 
@@ -28,6 +30,9 @@ public:
 	unsigned int				GetAndResetProcessed();
 	unsigned int				GetAndResetSlow();
 
+	// Thread woken when a packet enters an empty queue ([FEATURES] LoopEventWait). NULL = nobody, as before.
+	void						SetWakeThread(CNtlThread* pThread) { m_pWakeThread = pThread; }
+
 
 protected:
 
@@ -46,6 +51,10 @@ private:
 	unsigned int				m_nQueueMax;
 	unsigned int				m_nProcessed;
 	unsigned int				m_nSlow;
+
+	CNtlThread*					m_pWakeThread;
+
+	LARGE_INTEGER				m_qpcFreq;		// counter frequency, read once in Init()
 
 };
 

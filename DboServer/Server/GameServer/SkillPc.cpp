@@ -443,7 +443,7 @@ void CSkillPc::OnLearnSkill()
 	rQry->skillId = GetSkillId();
 	rQry->dwSP = m_pPlayerRef->GetSkillPoints(); // required skill points must be deducted before calling this function
 	pQry.SetPacketLen(sizeof(sGQ_SKILL_ADD_REQ));
-	g_pApp->SendTo(app->GetQueryServerSession(), &pQry);
+	app->SendTo(app->GetQueryServerSession(), &pQry);
 
 	if (GetOriginalTableData()->bySkill_Class == NTL_SKILL_CLASS_PASSIVE)
 		m_pPlayerRef->GetCharAtt()->CalculateAll();
