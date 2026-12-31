@@ -41,6 +41,8 @@ public:
 	void			SendEnterSecondaryRes(CClientSession* pSession, CPlayer* pSecondary, WORD wResultCode, const BYTE* pServerProof);
 
 	void			NotifyMasterTokenReq(CPlayer* pPrincipal, CHARACTERID secondaryCharId);
+	void			RequestOwnCheck(CPlayer* pPlayer, CHARACTERID secondaryCharId, BYTE byPurpose);
+	void			OnOwnCheckRes(HOBJECT hHandle, ACCOUNTID accountId, CHARACTERID principalCharId, CHARACTERID secondaryCharId, BYTE byPurpose, WORD wResultCode);
 	void			NotifyMasterValidateReq(CPlayer* pSecondary, const BYTE* pToken);
 	void			NotifyMasterRevoke(ACCOUNTID accountId, CHARACTERID principalCharId, BYTE byReason);
 	void			NotifyMasterFreeze(ACCOUNTID accountId, CHARACTERID principalCharId);

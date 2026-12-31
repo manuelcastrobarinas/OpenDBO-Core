@@ -33,6 +33,12 @@ struct sSERVERCONFIG
 	CNtlString		LogDatabasePassword;
 	CNtlString		LogDatabaseName;
 
+	CNtlString		CharDatabaseHost;
+	UINT			CharDatabasePort;
+	CNtlString		CharDatabaseUser;
+	CNtlString		CharDatabasePassword;
+	CNtlString		CharDatabaseName;
+
 	CNtlString		strMasterServerIP;
 	WORD			wMasterServerPort;
 
@@ -64,6 +70,12 @@ public:
 	CNtlString		GetLogDatabaseUser()		{ return m_config.LogDatabaseUser; }
 	CNtlString		GetLogDatabasePassword()	{ return m_config.LogDatabasePassword; }
 	CNtlString		GetLogDatabaseName()		{ return m_config.LogDatabaseName; }
+
+	CNtlString		GetCharDatabaseHost()		{ return m_config.CharDatabaseHost; }
+	UINT			GetCharDatabasePort()		{ return m_config.CharDatabasePort; }
+	CNtlString		GetCharDatabaseUser()		{ return m_config.CharDatabaseUser; }
+	CNtlString		GetCharDatabasePassword()	{ return m_config.CharDatabasePassword; }
+	CNtlString		GetCharDatabaseName()		{ return m_config.CharDatabaseName; }
 
 	BOOL			GetDisableConnection()	{ return m_config.bDisableConnection; }
 	BOOL			GetFounderConnection()	{ return m_config.bAllowFounderConnection; }
@@ -135,6 +147,28 @@ public:
 			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
 		}
 		if (!file.Read("DATABASE_LOG", "DbName", m_config.LogDatabaseName))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+
+		// DATABASE_CHARACTER: Auth comprueba que el aliado pertenece a la cuenta (HC-27)
+		if (!file.Read("DATABASE_CHARACTER", "Host", m_config.CharDatabaseHost))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "Port", m_config.CharDatabasePort))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "User", m_config.CharDatabaseUser))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "Password", m_config.CharDatabasePassword))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "DbName", m_config.CharDatabaseName))
 		{
 			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
 		}

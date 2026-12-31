@@ -28,6 +28,7 @@
 #include "Repository/AuditLogRepository.h"
 #include "Repository/FriendRepository.h"
 #include "Repository/AuctionHouseRepository.h"
+#include "NtlLog.h"
 
 
 void CGameServerSession::OnAccountCheck(QueryResultVector & results, CHARACTERID charId, ACCOUNTID accountId)
@@ -64,7 +65,11 @@ void CGameServerSession::OnLoadPcCheck(QueryResultVector & results, CHARACTERID 
 	CAccountCache* pAccountCache = g_pPlayerCache->GetAccount(accountId);
 
 	QueryResult* result = results[0].result;
-	if (result)
+	if (results[0].failed)
+	{
+		ERR_LOG(LOG_USER, "OnLoadPcCheck query failed charId=%u accountId=%u", charId, accountId);
+	}
+	else if (result)
 	{
 		Field* f = result->Fetch();
 		if (f[0].GetUInt32() == accountId)
@@ -2220,7 +2225,9 @@ void CGameServerSession::RecvMailReturnReq(CNtlPacket* pPacket, CQueryServer* ap
 						const char* chFromName = fGetFromName->GetString();
 
 						smart_ptr<QueryResult> result = g_pCharacterRepository->GetCharIdByNameUtf8(chFromName);
-						if (result)
+						if (GetCharDB.LastQueryFailed())
+							res->wResultCode = QUERY_FAIL;
+						else if (result)
 						{
 							Field* f = result->Fetch();
 							g_pMailRepository->UpdateReturnToSender(f[0].GetUInt32(), chFromName, pCache->GetCharName(), req->mailID);
@@ -2330,7 +2337,11 @@ void CGameServerSession::RecvMailItemReceiveReq(CNtlPacket* pPacket, CQueryServe
 									const char* chFromName = fGetFromName->GetString();
 
 									smart_ptr<QueryResult> receiver = g_pCharacterRepository->GetCharIdByNameUtf8(chFromName);
-									if (receiver)
+									if (GetCharDB.LastQueryFailed())
+									{
+										res->wResultCode = QUERY_FAIL;
+									}
+									else if (receiver)
 									{
 										Field* r = receiver->Fetch();
 										res->fromCharId = r[0].GetUInt32();
@@ -4045,7 +4056,11 @@ void CGameServerSession::RecvCashitemSendGiftReq(CNtlPacket* pPacket, CQueryServ
 		if (pSenderCache->GetCash() >= req->dwPrice)
 		{
 			smart_ptr<QueryResult> acc_check = g_pCharacterRepository->GetAccountIdByCharName(req->wchDestName); //Chck if account exist
-			if (acc_check)
+			if (GetCharDB.LastQueryFailed())
+			{
+				wResultcode = QUERY_FAIL;
+			}
+			else if (acc_check)
 			{
 				Field* f_acc_check = acc_check->Fetch();
 				if (f_acc_check[0].GetUInt32() != req->SenderAccountId)
@@ -4706,7 +4721,10 @@ void CGameServerSession::RecvCharacterRenameReq(CNtlPacket * pPacket, CQueryServ
 	CPlayerCache* pCache = g_pPlayerCache->GetCharacter(req->charId);
 	if (pCache)
 	{
-		if (smart_ptr<QueryResult> namecheck = g_pCharacterRepository->GetByNameTrailingSpace(req->wszCharName))
+		smart_ptr<QueryResult> namecheck = g_pCharacterRepository->GetByNameTrailingSpace(req->wszCharName);
+		if (GetCharDB.LastQueryFailed())
+			res->wResultCode = QUERY_FAIL;
+		else if (namecheck)
 			res->wResultCode = GAME_SAMENAME_EXIST;
 		else
 		{
@@ -5389,7 +5407,12 @@ void CGameServerSession::RecvEventRewardAddReq(CNtlPacket * pPacket, CQueryServe
 		if (accountId == INVALID_ACCOUNTID)
 		{
 			smart_ptr<QueryResult> result = g_pCharacterRepository->GetAccountIdByCharNameUtf8(ws2s(req->awchCharName));
-			if (result)
+			if (GetCharDB.LastQueryFailed())
+			{
+				res->wResultCode = QUERY_FAIL;
+				accountId = INVALID_ACCOUNTID;
+			}
+			else if (result)
 				accountId = result->Fetch()[0].GetUInt32();
 		}
 
@@ -5433,4 +5456,36 @@ void CGameServerSession::RecvMailEventSendReq(CNtlPacket * pPacket, CQueryServer
 	{
 		g_pMailRepository->InsertZennyMail(req->targetCharID, req->bySenderType, eMAIL_TYPE_ZENNY, (int)wcslen(req->wszText), req->wszText, req->dwZenny, createtime, endtime, req->byDay, ti.wYear, (BYTE)ti.wMonth, (BYTE)ti.wDay, (BYTE)ti.wHour, (BYTE)ti.wMinute, (BYTE)ti.wSecond);
 	}
+}
+
+void CGameServerSession::RecvCharWheelOwnReq(CNtlPacket * pPacket, CQueryServer * app)
+{
+	sGQ_CHAR_WHEEL_OWN_REQ * req = (sGQ_CHAR_WHEEL_OWN_REQ*)pPacket->GetPacketData();
+
+	CNtlPacket packet(sizeof(sQG_CHAR_WHEEL_OWN_RES));
+	sQG_CHAR_WHEEL_OWN_RES * res = (sQG_CHAR_WHEEL_OWN_RES *)packet.GetPacketData();
+	res->wOpCode = QG_CHAR_WHEEL_OWN_RES;
+	res->handle = req->handle;
+	res->accountId = req->accountId;
+	res->principalCharId = req->principalCharId;
+	res->secondaryCharId = req->secondaryCharId;
+	res->byPurpose = req->byPurpose;
+	res->wResultCode = GAME_CHAR_WHEEL_CHAR_NOT_OWNED;
+
+	smart_ptr<QueryResult> countRes = GetCharDB.Query("SELECT COUNT(*) FROM characters WHERE account_id=%u", req->accountId);
+	if (countRes)
+	{
+		Field* pCount = countRes->Fetch();
+		if (pCount && pCount[0].GetUInt32() < 2)
+			res->wResultCode = GAME_CHAR_WHEEL_NO_OTHER_CHAR;
+		else if (pCount)
+		{
+			smart_ptr<QueryResult> ownRes = GetCharDB.Query("SELECT id FROM characters WHERE id=%u AND account_id=%u LIMIT 1", req->secondaryCharId, req->accountId);
+			if (ownRes && ownRes->Fetch())
+				res->wResultCode = GAME_SUCCESS;
+		}
+	}
+
+	packet.SetPacketLen(sizeof(sQG_CHAR_WHEEL_OWN_RES));
+	app->Send(GetHandle(), &packet);
 }

@@ -173,4 +173,5 @@ public:
 	void						RecvMascotSealSetRes(CNtlPacket* pPacket);
 	void						RecvMascotSealClearRes(CNtlPacket* pPacket);
 	void						RecvInventorySortRes(CNtlPacket* pPacket);
+	void						RecvCharWheelOwnRes(CNtlPacket* pPacket);
 };

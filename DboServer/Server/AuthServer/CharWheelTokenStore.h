@@ -17,6 +17,7 @@ public:
 
 	CCharWheelTokenStore();
 
+	WORD	CheckAccountOwnsSecondary(ACCOUNTID accountId, CHARACTERID principalCharId, CHARACTERID secondaryCharId);
 	WORD	Issue(ACCOUNTID accountId, CHARACTERID principalCharId, CHARACTERID secondaryCharId, BYTE (&rabyToken)[NTL_CHAR_WHEEL_TOKEN_SIZE]);
 	WORD	ConsumeForLogin(ACCOUNTID accountId, CHARACTERID secondaryCharId, const BYTE* pToken, CHARACTERID& rPrincipalCharId);
 	void	StoreSecondaryServerProof(ACCOUNTID accountId, CHARACTERID secondaryCharId, const BYTE* pProof, size_t proofSize);

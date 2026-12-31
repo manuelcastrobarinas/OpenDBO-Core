@@ -86,8 +86,51 @@ void CClientSession::SendCharWheelLoginReq(CNtlPacket * pPacket)
 
 	if (CharWheelTokenIsZero(req->abyWheelToken) || req->secondaryCharId == 0 || req->secondaryCharId == INVALID_CHARACTERID)
 	{
+		CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+		sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+		res->wOpCode = CU_LOGIN_RES;
+		res->wResultCode = CHARACTER_CHAR_WHEEL_TOKEN_INVALID;
+		res->lastServerFarmId = req->serverID;
+		res->dwRaceAllowedFlag = 0;
+		res->wSlotBasic = 0;
+		res->wSlotPremium = 0;
+		memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+		packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+		app->Send(GetHandle(), &packet);
 		this->Disconnect(false);
 		return;
+	}
+
+	{
+		WORD ownCode = CHARACTER_SUCCESS;
+		smart_ptr<QueryResult> countRes = GetCharDB.Query("SELECT COUNT(*) FROM characters WHERE account_id=%u", req->accountId);
+		Field* pCount = countRes ? countRes->Fetch() : NULL;
+		if (pCount == NULL)
+			ownCode = CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED;
+		else if (pCount[0].GetUInt32() < 2)
+			ownCode = CHARACTER_CHAR_WHEEL_NO_OTHER_CHAR;
+		else
+		{
+			smart_ptr<QueryResult> ownRes = GetCharDB.Query("SELECT id FROM characters WHERE id=%u AND account_id=%u LIMIT 1", req->secondaryCharId, req->accountId);
+			if (!ownRes || ownRes->Fetch() == NULL)
+				ownCode = CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED;
+		}
+		if (ownCode != CHARACTER_SUCCESS)
+		{
+			CNtlPacket packet(sizeof(sCU_LOGIN_RES));
+			sCU_LOGIN_RES * res = (sCU_LOGIN_RES *)packet.GetPacketData();
+			res->wOpCode = CU_LOGIN_RES;
+			res->wResultCode = ownCode;
+			res->lastServerFarmId = req->serverID;
+			res->dwRaceAllowedFlag = 0;
+			res->wSlotBasic = 0;
+			res->wSlotPremium = 0;
+			memset(res->abyServerProof, 0, sizeof(res->abyServerProof));
+			packet.SetPacketLen(sizeof(sCU_LOGIN_RES));
+			app->Send(GetHandle(), &packet);
+			this->Disconnect(false);
+			return;
+		}
 	}
 
 	if (g_PlrMgr->GetSessionCount(req->accountId) >= NTL_CHAR_WHEEL_MAX_SESSIONS)
@@ -615,7 +658,11 @@ void CClientSession::SendCharRenameReq(CNtlPacket * pPacket)
 			{
 				//check name if available
 				smart_ptr<QueryResult> namecheck = GetCharDB.Query("SELECT id FROM characters WHERE char_name='%s' AND name_change=1 LIMIT 1", GetCharDB.EscapeString(charname).c_str());
-				if (!namecheck)
+				if (GetCharDB.LastQueryFailed())
+				{
+					res->wResultCode = CHARACTER_DB_QUERY_FAIL;
+				}
+				else if (!namecheck)
 				{
 					GetCharDB.Execute("UPDATE characters SET char_name='%s', name_change=0 WHERE id=%u LIMIT 1", GetCharDB.EscapeString(charname).c_str(), req->charId);
 
@@ -751,7 +798,7 @@ void CClientSession::SendCharSelectReq(CNtlPacket * pPacket)
 	if (GetPlayer()->HasCharacter(req->charId) == false)
 	{
 		ERR_LOG(LOG_USER, "Account: %u tried to select character %u that he dont own !!", GetPlayer()->GetAccountID(), req->charId);
-		resultcode = CHARACTER_FAIL;
+		resultcode = GetPlayer()->IsSecondary() ? CHARACTER_CHAR_WHEEL_CHAR_NOT_OWNED : CHARACTER_FAIL;
 	}
 	else if (GetPlayer()->IsSecondary() && g_PlrMgr->CanSecondarySelect(GetPlayer(), req->charId) == false)
 	{

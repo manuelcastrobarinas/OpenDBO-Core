@@ -295,7 +295,8 @@ void CCharacterRepository::LoadCharacterExtendedDataAsync(CPlayerCache* pPlayerC
 
 void CCharacterRepository::InsertCharacter(sPC_SUMMARY& sSum, ACCOUNTID accountId)
 {
-	GetCharDB.Execute("INSERT INTO characters (id,char_name,account_id,race,class,gender,face,hair,hair_color,skin_color,cur_loc_x,cur_loc_y,cur_loc_z,world_id,world_table,map_info_index,create_time)"
+	// WaitExecute: the next GetByName must see this row. Same rule as UpdateCharNameWait.
+	GetCharDB.WaitExecute("INSERT INTO characters (id,char_name,account_id,race,class,gender,face,hair,hair_color,skin_color,cur_loc_x,cur_loc_y,cur_loc_z,world_id,world_table,map_info_index,create_time)"
 		"VALUES (%u,'%s',%u,%u,%u,%u,%u,%u,%u,%u,%f,%f,%f,%u,%u,%u,%I64u)",
 		sSum.charId, GetCharDB.EscapeWideString(sSum.awchName).c_str(), accountId, sSum.byRace, sSum.byClass, sSum.byGender, sSum.byFace, sSum.byHair, sSum.byHairColor, sSum.bySkinColor,
 		sSum.fPositionX, sSum.fPositionY, sSum.fPositionZ,

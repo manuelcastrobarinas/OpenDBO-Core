@@ -349,6 +349,8 @@ enum eOPCODE_GQ
 
 	GQ_EVENT_REWARD_ADD_REQ,
 
+	GQ_CHAR_WHEEL_OWN_REQ,
+
 	GQ_OPCCODE_END_DUMMY,
 	GQ_OPCODE_END = GQ_OPCCODE_END_DUMMY - 1
 };
@@ -2429,6 +2431,14 @@ BYTE					byTarget;			// eEVENT_REWARD_ADD_TARGET
 TBLIDX					eventTblidx;
 ACCOUNTID				accountId;			// EVENT_REWARD_ADD_TARGET_CHAR: INVALID_ACCOUNTID looks awchCharName up
 WCHAR					awchCharName[NTL_MAX_SIZE_CHAR_NAME + 1];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(GQ_CHAR_WHEEL_OWN_REQ)
+HOBJECT					handle;
+ACCOUNTID				accountId;
+CHARACTERID				principalCharId;
+CHARACTERID				secondaryCharId;
+BYTE					byPurpose;			// 0 = token, 1 = enter secondary
 END_PROTOCOL()
 
 #pragma pack(pop)
