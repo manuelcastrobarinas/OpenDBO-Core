@@ -181,6 +181,7 @@ BEGIN_PROTOCOL(MC_CHAR_WHEEL_SECONDARY_LOGIN_RES)
 	CHARACTERID			principalCharId;
 	CHARACTERID			secondaryCharId;
 	BYTE				abyAuthKey[NTL_MAX_SIZE_AUTH_KEY];
+	BYTE				abyServerProof[NTL_MAX_SIZE_AUTH_KEY];	// ProveKey of the server; Char lo copia a CU_LOGIN_RES
 END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MC_CHAR_WHEEL_KICK_SECONDARIES_NFY)
