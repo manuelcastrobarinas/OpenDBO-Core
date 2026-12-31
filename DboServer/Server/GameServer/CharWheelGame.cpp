@@ -519,7 +519,9 @@ bool CCharWheelGame::PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pP
 	pSecondary->SetCurLoc(vSpawn, pSecondary->GetCurWorld());
 	pSecondary->SetCurDir(vDir);
 	pSecondary->SetMapNameTblidx(pOwner->GetMapNameTblidx());
-	pSecondary->SetAirState(pOwner->GetAirState());
+	const BYTE byOwnerAir = (pOwner->GetStateManager() != NULL) ? pOwner->GetAirState() : (BYTE)AIR_STATE_OFF;
+	if (pSecondary->GetStateManager() != NULL)
+		pSecondary->SetAirState(byOwnerAir);
 
 	if (pPcData)
 	{
@@ -531,7 +533,7 @@ bool CCharWheelGame::PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pP
 		pPcData->fDirX = vDir.x;
 		pPcData->fDirY = vDir.y;
 		pPcData->fDirZ = vDir.z;
-		pPcData->eAirState = pOwner->GetAirState();
+		pPcData->eAirState = byOwnerAir;
 		pPcData->dwMapInfoIndex = pOwner->GetMapNameTblidx();
 	}
 
