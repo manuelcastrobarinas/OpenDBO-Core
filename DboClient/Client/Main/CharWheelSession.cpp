@@ -152,6 +152,7 @@ void CCharWheelSession::ResetSlot(sCHAR_WHEEL_SLOT& slot)
 	slot.hChar = INVALID_HSERVER;
 	slot.hGame = INVALID_HSERVER;
 	slot.hObject = INVALID_HOBJECT;
+	slot.worldId = INVALID_WORLDID;
 	CopyStatus(slot.awchStatus, 128, L"Vacio");
 }
 
@@ -1060,6 +1061,11 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			sGU_AVATAR_CHAR_INFO* pInfo = (sGU_AVATAR_CHAR_INFO*)pData;
 			pSlot->hObject = pInfo->handle;
 		}
+		if (wOpCode == GU_AVATAR_WORLD_INFO)
+		{
+			sGU_AVATAR_WORLD_INFO* pWorld = (sGU_AVATAR_WORLD_INFO*)pData;
+			pSlot->worldId = pWorld->worldInfo.worldID;
+		}
 		// Traza: paquetes que recibe la sesion secundaria y que no se procesan como los del principal.
 		if (RuedaTrace::Active())
 		{
@@ -1198,6 +1204,17 @@ void CCharWheelSession::TickFollow(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
 	const RwV3d vLeader = pAvatar->GetPosition();
 	const RwV3d vCur = pSecondary->GetPosition();
 	const float fDist = Dist2D(vLeader, vCur);
+
+	WORLDID principalWorld = INVALID_WORLDID;
+	if (GetNtlSLGlobal() && GetNtlSLGlobal()->GetAvatarInfo())
+		principalWorld = GetNtlSLGlobal()->GetAvatarInfo()->sWorldInfo.worldID;
+	if (slot.worldId != INVALID_WORLDID && principalWorld != INVALID_WORLDID && slot.worldId != principalWorld)
+	{
+		RuedaTrace::Log("follow slot=%d charId=%u handle=%u encontrada=1 dist=%.2f principalWorld=%u secundariaWorld=%u accion=mundos_distintos no_se_envia_nada",
+			nTraceSlot, (unsigned)slot.secondaryCharId, (unsigned)pSecondary->GetSerialID(), fDist,
+			(unsigned)principalWorld, (unsigned)slot.worldId);
+		return;
+	}
 
 	if (fDist <= FOLLOW_METERS)
 	{

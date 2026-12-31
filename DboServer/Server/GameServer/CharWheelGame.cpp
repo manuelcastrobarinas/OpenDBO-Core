@@ -11,7 +11,53 @@
 #include "NtlPacketGQ.h"
 #include "NtlResultCode.h"
 #include "NtlCharacter.h"
+#include "NtlTeleport.h"
 #include <math.h>
+
+namespace
+{
+	const float WHEEL_FOLLOW_TELEPORT_METERS = 35.0f;
+	const float WHEEL_FOLLOW_SIDE_METERS = 2.0f;
+	const DWORD WHEEL_FOLLOW_TELEPORT_PAUSE_MS = 2000;
+
+	bool IsWheelTeleportBusy(CPlayer* pPlayer)
+	{
+		if (pPlayer == NULL || pPlayer->GetStateManager() == NULL)
+			return true;
+		const BYTE byState = pPlayer->GetCharStateID();
+		return byState == CHARSTATE_SPAWNING || byState == CHARSTATE_DESPAWNING || byState == CHARSTATE_TELEPORTING;
+	}
+
+	void ComputeSecondaryBesideLoc(CPlayer* pOwner, BYTE bySlot, CNtlVector& vDirOut, CNtlVector& vSpawnOut)
+	{
+		if (bySlot != 1 && bySlot != 2)
+			bySlot = 1;
+
+		CNtlVector vOwner = pOwner->GetCurLoc();
+		CNtlVector vDir = pOwner->GetCurDir();
+		float fLen = sqrtf(vDir.x * vDir.x + vDir.z * vDir.z);
+		if (fLen < 0.001f)
+		{
+			vDir.x = 0.0f;
+			vDir.y = 0.0f;
+			vDir.z = 1.0f;
+			fLen = 1.0f;
+		}
+		vDir.x /= fLen;
+		vDir.y = 0.0f;
+		vDir.z /= fLen;
+
+		const float fSideSign = (bySlot == 1) ? -1.0f : 1.0f;
+		vSpawnOut.x = vOwner.x + (-vDir.z) * (WHEEL_FOLLOW_SIDE_METERS * fSideSign);
+		vSpawnOut.y = vOwner.y;
+		vSpawnOut.z = vOwner.z + (vDir.x) * (WHEEL_FOLLOW_SIDE_METERS * fSideSign);
+		vDirOut = vDir;
+
+		CWorld* pWorld = pOwner->GetCurWorld();
+		if (pWorld && !pWorld->IsInBoundary(vSpawnOut))
+			vSpawnOut = vOwner;
+	}
+}
 
 CCharWheelGame::CCharWheelGame()
 {
@@ -54,6 +100,8 @@ void CCharWheelGame::TickProcess(DWORD dwNow)
 			pPrincipal->SetLoggedOut();
 		}
 	}
+
+	TickFollowSecondaries(dwNow);
 }
 
 void CCharWheelGame::OnPrincipalClosed(CPlayer* pPrincipal, CClientSession* pSession, bool bCleanLeave)
@@ -95,6 +143,7 @@ void CCharWheelGame::OnSecondaryClosed(CPlayer* pSecondary)
 		return;
 
 	NotifyMasterSecondaryLeave(pSecondary->GetAccountID(), pSecondary->GetCharID());
+	m_mapFollowTeleportTick.erase(pSecondary->GetCharID());
 	pSecondary->SetLoggedOut();
 }
 
@@ -487,27 +536,9 @@ bool CCharWheelGame::PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pP
 		bySlot = 1;
 
 	CNtlVector vOwner = pOwner->GetCurLoc();
-	CNtlVector vDir = pOwner->GetCurDir();
-	float fLen = sqrtf(vDir.x * vDir.x + vDir.z * vDir.z);
-	if (fLen < 0.001f)
-	{
-		vDir.x = 0.0f;
-		vDir.y = 0.0f;
-		vDir.z = 1.0f;
-		fLen = 1.0f;
-	}
-	vDir.x /= fLen;
-	vDir.y = 0.0f;
-	vDir.z /= fLen;
-
-	const float fSide = 2.5f;
-	const float fBack = 1.0f;
-	const float fSideSign = (bySlot == 1) ? -1.0f : 1.0f;
+	CNtlVector vDir;
 	CNtlVector vSpawn;
-	vSpawn.x = vOwner.x + (-vDir.z) * (fSide * fSideSign) - vDir.x * fBack;
-	vSpawn.y = vOwner.y;
-	vSpawn.z = vOwner.z + (vDir.x) * (fSide * fSideSign) - vDir.z * fBack;
-
+	ComputeSecondaryBesideLoc(pOwner, bySlot, vDir, vSpawn);
 	if (!pWorld->IsInBoundary(vSpawn))
 	{
 		ERR_LOG(LOG_USER, "Wheel secondary char %u: spawn offset (%.2f, %.2f, %.2f) outside world %u; using principal loc",
@@ -582,18 +613,71 @@ void CCharWheelGame::TeleportSecondariesWithPrincipal(CPlayer* pPrincipal, CNtlV
 		if (bySlot != 1 && bySlot != 2)
 			bySlot = 1;
 
-		const float fSide = 2.5f;
-		const float fBack = 1.0f;
 		const float fSideSign = (bySlot == 1) ? -1.0f : 1.0f;
 		CNtlVector vSpawn;
-		vSpawn.x = destLoc.x + (-vDir.z) * (fSide * fSideSign) - vDir.x * fBack;
+		vSpawn.x = destLoc.x + (-vDir.z) * (WHEEL_FOLLOW_SIDE_METERS * fSideSign);
 		vSpawn.y = destLoc.y;
-		vSpawn.z = destLoc.z + (vDir.x) * (fSide * fSideSign) - vDir.z * fBack;
+		vSpawn.z = destLoc.z + (vDir.x) * (WHEEL_FOLLOW_SIDE_METERS * fSideSign);
 		if (pWorld && !pWorld->IsInBoundary(vSpawn))
 			vSpawn = destLoc;
 
 		pSecondary->StartTeleport(vSpawn, vDir, worldid, byTeleType);
+		m_mapFollowTeleportTick[pSecondary->GetCharID()] = GetTickCount();
 		ERR_LOG(LOG_USER, "Wheel secondary char %u teleport with principal %u slot %u worldId %u loc (%.2f, %.2f, %.2f)",
 			pSecondary->GetCharID(), pPrincipal->GetCharID(), bySlot, worldid, vSpawn.x, vSpawn.y, vSpawn.z);
+	}
+}
+
+void CCharWheelGame::TickFollowSecondaries(DWORD dwNow)
+{
+	const std::unordered_map<CHARACTERID, CPlayer*>& rPlayers = g_pObjectManager->GetPlayerMap();
+	for (std::unordered_map<CHARACTERID, CPlayer*>::const_iterator it = rPlayers.begin(); it != rPlayers.end(); ++it)
+	{
+		CPlayer* pSecondary = it->second;
+		if (pSecondary == NULL || !pSecondary->IsCharWheelSecondary() || !pSecondary->IsInitialized())
+			continue;
+		if (pSecondary->IsCharWheelFrozen() || pSecondary->IsFainting())
+			continue;
+		if (pSecondary->GetCurWorld() == NULL || IsWheelTeleportBusy(pSecondary))
+			continue;
+		if (pSecondary->GetClientSession() == NULL)
+			continue;
+
+		CPlayer* pOwner = NULL;
+		if (pSecondary->GetCharWheelPrincipalId() != INVALID_CHARACTERID)
+			pOwner = g_pObjectManager->FindByChar(pSecondary->GetCharWheelPrincipalId());
+		if (pOwner == NULL)
+			pOwner = g_pObjectManager->FindPrincipalByAccount(pSecondary->GetAccountID());
+		if (pOwner == NULL || !pOwner->IsInitialized() || pOwner->IsCharWheelSecondary())
+			continue;
+		if (pOwner->GetCurWorld() == NULL || IsWheelTeleportBusy(pOwner))
+			continue;
+		if (pOwner->GetClientSession() && pOwner->GetClientSession()->GetUserState() != NTL_USER_STATE_IN_GAME)
+			continue;
+
+		std::map<CHARACTERID, DWORD>::iterator itPause = m_mapFollowTeleportTick.find(pSecondary->GetCharID());
+		if (itPause != m_mapFollowTeleportTick.end() && dwNow - itPause->second < WHEEL_FOLLOW_TELEPORT_PAUSE_MS)
+			continue;
+
+		const bool bSameWorld = (pSecondary->GetWorldID() == pOwner->GetWorldID());
+		if (bSameWorld)
+		{
+			const float dx = pOwner->GetCurLoc().x - pSecondary->GetCurLoc().x;
+			const float dz = pOwner->GetCurLoc().z - pSecondary->GetCurLoc().z;
+			const float fDist = sqrtf(dx * dx + dz * dz);
+			if (fDist < WHEEL_FOLLOW_TELEPORT_METERS)
+				continue;
+		}
+
+		BYTE bySlot = pSecondary->GetCharWheelSlot();
+		CNtlVector vDir;
+		CNtlVector vSpawn;
+		ComputeSecondaryBesideLoc(pOwner, bySlot, vDir, vSpawn);
+
+		pSecondary->StartTeleport(vSpawn, vDir, pOwner->GetWorldID(), TELEPORT_TYPE_DEFAULT);
+		m_mapFollowTeleportTick[pSecondary->GetCharID()] = dwNow;
+		ERR_LOG(LOG_USER, "Wheel secondary char %u follow-teleport to principal %u sameWorld=%d worldId %u loc (%.2f, %.2f, %.2f)",
+			pSecondary->GetCharID(), pOwner->GetCharID(), bSameWorld ? 1 : 0, pOwner->GetWorldID(),
+			vSpawn.x, vSpawn.y, vSpawn.z);
 	}
 }

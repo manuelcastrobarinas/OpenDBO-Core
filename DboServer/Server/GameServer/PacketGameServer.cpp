@@ -5,6 +5,7 @@
 #include "NtlPacketGM.h"
 #include "NtlCharWheel.h"
 #include "CharWheelGame.h"
+#include "World.h"
 #include "DefaultAllyGame.h"
 #include "ObjectManager.h"
 #include "NtlPacketGT.h"
@@ -1206,6 +1207,18 @@ void CClientSession::RecvCharDestMove(CNtlPacket * pPacket)
 	{
 		sVECTOR3 destloc;
 		NtlLocationDecompress(&req->vDestLoc, &destloc.x, &destloc.y, &destloc.z);
+
+		if (cPlayer->IsCharWheelSecondary())
+		{
+			CNtlVector vDest(destloc.x, destloc.y, destloc.z);
+			CWorld* pWorld = cPlayer->GetCurWorld();
+			if (pWorld == NULL || !pWorld->IsInBoundary(vDest))
+			{
+				ERR_LOG(LOG_USER, "Wheel secondary char %u rejected dest outside world %u dest=(%.2f, %.2f, %.2f)",
+					cPlayer->GetCharID(), cPlayer->GetWorldID(), destloc.x, destloc.y, destloc.z);
+				return;
+			}
+		}
 
 		CNtlPacket pStatePacket(sizeof(sGU_UPDATE_CHAR_STATE));
 		sGU_UPDATE_CHAR_STATE * res2 = (sGU_UPDATE_CHAR_STATE *)pStatePacket.GetPacketData();

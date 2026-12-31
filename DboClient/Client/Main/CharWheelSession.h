@@ -64,6 +64,7 @@ struct sCHAR_WHEEL_SLOT
 	DWORD					dwLastFollowTick;
 	DWORD					dwLastClientInfoTick;
 	HOBJECT					hObject;
+	WORLDID					worldId;
 	WCHAR					awchStatus[128];
 };
 

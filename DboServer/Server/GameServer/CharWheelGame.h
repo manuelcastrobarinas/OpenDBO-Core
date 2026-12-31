@@ -60,6 +60,9 @@ public:
 	// El principal cambia de mapa: cada secundaria real inicia el mismo teletransporte.
 	void			TeleportSecondariesWithPrincipal(CPlayer* pPrincipal, CNtlVector& destLoc, CNtlVector& destDir, WORLDID worldid, BYTE byTeleType);
 
+	// Seguimiento en el mismo mundo: a >= 35 m, teletransporte real al hueco de 2 m.
+	void			TickFollowSecondaries(DWORD dwNow);
+
 private:
 	struct sFREEZE
 	{
@@ -79,6 +82,7 @@ private:
 	std::map<ACCOUNTID, sFREEZE>			m_mapFreeze;
 	std::map<ACCOUNTID, HOBJECT>			m_mapPendingLogin;
 	std::map<HOBJECT, sPENDING_ENTER>		m_mapPendingEnter;
+	std::map<CHARACTERID, DWORD>			m_mapFollowTeleportTick;
 };
 
 #define GetCharWheelGame()		CCharWheelGame::GetInstance()
