@@ -321,23 +321,10 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 		return;
 	}
 
-	if (cPlayer->IsCharWheelSecondary())
+	if (cPlayer->IsCharWheelSecondary() && cPlayer->GetCharStateID() != CHARSTATE_TELEPORTING)
 	{
-		// D53: re-place beside the principal in case the owner moved between load and enter.
-		// En un teletransporte, solo recolocar si el principal ya esta en el mundo destino.
-		// Si aun no llego, se conserva el destino fijado en StartTeleport.
-		bool bPlaceBesideOwner = true;
-		if (cPlayer->GetCharStateID() == CHARSTATE_TELEPORTING)
-		{
-			CPlayer* pOwner = NULL;
-			if (cPlayer->GetCharWheelPrincipalId() != INVALID_CHARACTERID)
-				pOwner = g_pObjectManager->FindByChar(cPlayer->GetCharWheelPrincipalId());
-			if (pOwner == NULL)
-				pOwner = g_pObjectManager->FindPrincipalByAccount(cPlayer->GetAccountID());
-			bPlaceBesideOwner = (pOwner != NULL && pOwner->GetWorldID() == cPlayer->GetTeleportWorldID());
-		}
-		if (bPlaceBesideOwner)
-			g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
+		// D53: re-place beside the principal on login enter. During teleport, wait until ChangeWorld.
+		g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
 	}
 
 	bool bSendAvatarWorldInfo = true;
@@ -539,6 +526,17 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 				return;
 			}
 		}
+	}
+
+	if (cPlayer->IsCharWheelSecondary() && cPlayer->GetCharStateID() == CHARSTATE_TELEPORTING)
+	{
+		CPlayer* pOwner = NULL;
+		if (cPlayer->GetCharWheelPrincipalId() != INVALID_CHARACTERID)
+			pOwner = g_pObjectManager->FindByChar(cPlayer->GetCharWheelPrincipalId());
+		if (pOwner == NULL)
+			pOwner = g_pObjectManager->FindPrincipalByAccount(cPlayer->GetAccountID());
+		if (pOwner != NULL && pOwner->GetCurWorld() != NULL && pOwner->GetCurWorld() == cPlayer->GetCurWorld())
+			g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
 	}
 
 	//we have to do this after we entered world or issues when enter rank battle

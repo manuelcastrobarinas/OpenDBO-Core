@@ -546,8 +546,15 @@ bool CCharWheelGame::PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pP
 		vSpawn = vOwner;
 	}
 
+	if (pPcData == NULL && pSecondary->GetCurWorld() != NULL && pSecondary->GetCurWorld() != pWorld)
+	{
+		ERR_LOG(LOG_USER, "Wheel secondary char %u: refuse place beside principal %u; secondary world %u owner world %u",
+			pSecondary->GetCharID(), pOwner->GetCharID(), pSecondary->GetWorldID(), pOwner->GetWorldID());
+		return false;
+	}
+
 	pSecondary->SetWorldID(pOwner->GetWorldID());
-	pSecondary->SetCurLoc(vSpawn, pSecondary->GetCurWorld());
+	pSecondary->SetCurLoc(vSpawn, pWorld);
 	pSecondary->SetCurDir(vDir);
 	pSecondary->SetMapNameTblidx(pOwner->GetMapNameTblidx());
 	const BYTE byOwnerAir = (pOwner->GetStateManager() != NULL) ? pOwner->GetAirState() : (BYTE)AIR_STATE_OFF;
@@ -659,7 +666,7 @@ void CCharWheelGame::TickFollowSecondaries(DWORD dwNow)
 		if (itPause != m_mapFollowTeleportTick.end() && dwNow - itPause->second < WHEEL_FOLLOW_TELEPORT_PAUSE_MS)
 			continue;
 
-		const bool bSameWorld = (pSecondary->GetWorldID() == pOwner->GetWorldID());
+		const bool bSameWorld = (pSecondary->GetCurWorld() != NULL && pSecondary->GetCurWorld() == pOwner->GetCurWorld());
 		if (bSameWorld)
 		{
 			const float dx = pOwner->GetCurLoc().x - pSecondary->GetCurLoc().x;
