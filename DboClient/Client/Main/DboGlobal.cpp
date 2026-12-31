@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "DboLocalization.h"
 #include "DboGlobal.h"
 
 // shared
@@ -20,6 +21,7 @@
 #include "DboVirtualServer.h"
 #include "DumpCommand.h"
 #include "PacketProc.h"
+#include "CharWheelSession.h"
 
 CDboGlobal* CDboGlobal::m_pInstance = 0;
 
@@ -130,7 +132,16 @@ CDboGlobal::CDboGlobal()
 	m_pInstance = this;	
 
 	m_sUser.Init();
-	memset(&m_sConfig, 0, sizeof(SConfigData));
+	// No usar memset sobre SConfigData: contiene std::string ya construidos.
+	// memset pone su capacidad (_Myres) en 0; al asignar luego "spanish"/"english" (7 caracteres)
+	// MSVC reserva en heap, guarda el puntero en el objeto pero deja capacidad 15 (SSO),
+	// y c_str() devuelve los bytes del puntero en vez del texto. Ver Seguimiento Traduccion OpenDBO.
+	m_sConfig.strAddr.clear();
+	m_sConfig.dwPort = 0;
+	m_sConfig.strBugTrapServerIP.clear();
+	m_sConfig.dwBugTrapServerPort = 0;
+	m_sConfig.strBugTrapFolder = "DBOG Client";
+	m_sConfig.strLocalize.clear();
 	ZeroMemory(&m_sDBCSheduleInfo, sizeof(SNtlEventDBCSchedule_Info));
 	m_sDBScrambleInfo.Reset();
 	m_sConnect.Init();
@@ -164,6 +175,8 @@ RwBool CDboGlobal::Create(HWND hWnd)
 		DBO_FAIL("Fail create client network");
 		NTL_RETURN(FALSE);
 	}
+
+	CCharWheelSession::GetInstance()->Create();
 
 	if(!LoadConfigOptions("ConfigOptions.xml"))
 	{
@@ -212,6 +225,8 @@ void CDboGlobal::Destroy(void)
 	NTL_FUNCTION("CDboGlobal::Create");
 
 	NTL_DELETE(m_pDBOUIConfig);
+
+	CCharWheelSession::GetInstance()->Destroy();
 	
 	if(m_pNetwork)
 	{
@@ -411,6 +426,19 @@ void CDboGlobal::LoadingContractInfo()
 	m_pContractInfo->pwcContract = NTL_NEW wchar_t[iSize + 1];
 	ZeroMemory(m_pContractInfo->pwcContract, sizeof(wchar_t) * (iSize + 1));
 	::MultiByteToWideChar(GetACP(), 0, m_pContractInfo->pcContract, -1, m_pContractInfo->pwcContract, iSize);
+
+	// Localizacion: contrato traducido, si existe para el idioma activo.
+	{
+		std::string strLocContract = DboLoc_ResolveScriptPath(dCONTRACT_FILE);
+		std::wstring wstrLocContract;
+		if (strLocContract != dCONTRACT_FILE && DboLoc_ReadTextFile(strLocContract.c_str(), wstrLocContract))
+		{
+			NTL_ARRAY_DELETE(m_pContractInfo->pwcContract);
+			m_pContractInfo->pwcContract = NTL_NEW wchar_t[wstrLocContract.size() + 1];
+			memcpy(m_pContractInfo->pwcContract, wstrLocContract.c_str(), sizeof(wchar_t) * wstrLocContract.size());
+			m_pContractInfo->pwcContract[wstrLocContract.size()] = L'\0';
+		}
+	}
 
 	// The version information is a 4-digit number
 	WCHAR awcVersionBuffer[4];

@@ -19,6 +19,8 @@
 #include "DragonballScramble.h"
 #include "gm.h"
 #include "NtlStringW.h"
+#include "CharWheelGame.h"
+#include "ObjectManager.h"
 
 
 void CQueryServerSession::RecvCreateItemRes(CNtlPacket* pPacket)
@@ -2054,6 +2056,11 @@ void CQueryServerSession::RecvPcDataLoadRes(CNtlPacket * pPacket)
 	{
 		ERR_LOG(LOG_USER, "player %u does not exist on account %u \n", req->sPcData.charId, req->accountId);
 
+		if (pOwner->IsCharWheelSecondary())
+		{
+			g_pCharWheelGame->SendEnterSecondaryRes(pOwner->GetClientSession(), pOwner, GAME_CHAR_WHEEL_CHAR_NOT_OWNED, NULL);
+		}
+
 		if (pOwner->GetClientSession())
 			pOwner->GetClientSession()->Disconnect(false);
 
@@ -3435,4 +3442,10 @@ void CQueryServerSession::RecvInventorySortRes(CNtlPacket * pPacket)
 		return;
 
 	pOwner->GetPlayerItemContainer()->OnSortInventoryRes(req);
+}
+
+void CQueryServerSession::RecvCharWheelOwnRes(CNtlPacket * pPacket)
+{
+	sQG_CHAR_WHEEL_OWN_RES * req = (sQG_CHAR_WHEEL_OWN_RES*)pPacket->GetPacketData();
+	g_pCharWheelGame->OnOwnCheckRes(req->handle, req->accountId, req->principalCharId, req->secondaryCharId, req->byPurpose, req->wResultCode);
 }

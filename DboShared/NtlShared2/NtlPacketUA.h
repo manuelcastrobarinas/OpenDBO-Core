@@ -2,6 +2,7 @@
 
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
+#include "NtlCharWheel.h"
 
 enum eOPCODE_UA
 {
@@ -13,6 +14,8 @@ enum eOPCODE_UA
 	// login proof (docs/LOGIN-SECURITY.md)
 	UA_LOGIN_CHALLENGE_REQ,
 	UA_LOGIN_PROOF_REQ,
+
+	UA_CHAR_WHEEL_LOGIN_PROOF_REQ,	// rueda: secondary login, same challenge as UA_LOGIN_CHALLENGE_REQ
 
 	UA_OPCODE_DUMMY,
 	UA_OPCODE_END = UA_OPCODE_DUMMY - 1
@@ -51,6 +54,14 @@ BEGIN_PROTOCOL(UA_LOGIN_PROOF_REQ)		// answered by AU_LOGIN_RES
 BYTE		abyNonce[NTL_SIZE_LOGIN_NONCE];
 BYTE		abyProof[NTL_SIZE_LOGIN_PROOF];
 BYTE		abyMacAddress[DBO_MAX_ADAPTER_ADDRESS_LENGTH];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(UA_CHAR_WHEEL_LOGIN_PROOF_REQ)	// answered by AU_LOGIN_RES; does not trip AUTH_USER_EXIST_IN_CHARACTER_SERVER when the token is valid
+BYTE			abyNonce[NTL_SIZE_LOGIN_NONCE];
+BYTE			abyProof[NTL_SIZE_LOGIN_PROOF];
+BYTE			abyMacAddress[DBO_MAX_ADAPTER_ADDRESS_LENGTH];
+CHARACTERID		secondaryCharId;
+BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
 END_PROTOCOL()
 //------------------------------------------------------------------
 #pragma pack()

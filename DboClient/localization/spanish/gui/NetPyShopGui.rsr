@@ -1,0 +1,23 @@
+resource "rsrNetPyShop1"
+{
+	handle 	= 0;
+	file	= "wnd_netpy_shop1.png";
+}
+
+resource "rsrNetPyShop2"
+{
+	handle	= 0;
+	file	= "wnd_netpy_shop2.png";
+}
+
+resource "rsrNetPyDlgWide"
+{
+	handle 	= 0;
+	file	= "netpy_dlg.png";
+}
+
+resource "rsrNetPyPanelWide"
+{
+	handle	= 0;
+	file	= "netpy_panel.png";
+}

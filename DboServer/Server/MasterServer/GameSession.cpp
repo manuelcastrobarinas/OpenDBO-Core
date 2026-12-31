@@ -53,6 +53,14 @@ int CGameServerPassiveSession::OnDispatch(CNtlPacket * pPacket)
 
 		case GM_DRAGONBALL_SCRAMBLE_SEASON_STATE_NFY: RecvDragonballScrambleSeasonStateNfy(pPacket, app); break;
 
+		case GM_CHAR_WHEEL_TOKEN_REQ:			{	Gm_CharWheelTokenReq(pPacket, app);	} break;
+		case GM_CHAR_WHEEL_VALIDATE_REQ:		{	Gm_CharWheelValidateReq(pPacket, app);	} break;
+		case GM_CHAR_WHEEL_REVOKE_NFY:			{	Gm_CharWheelRevokeNfy(pPacket, app);	} break;
+		case GM_CHAR_WHEEL_FREEZE_NFY:			{	Gm_CharWheelFreezeNfy(pPacket, app);	} break;
+		case GM_CHAR_WHEEL_UNFREEZE_NFY:		{	Gm_CharWheelUnfreezeNfy(pPacket, app);	} break;
+		case GM_CHAR_WHEEL_SECONDARY_ENTER_NFY:	{	Gm_CharWheelSecondaryEnterNfy(pPacket, app);	} break;
+		case GM_CHAR_WHEEL_SECONDARY_LEAVE_NFY:	{	Gm_CharWheelSecondaryLeaveNfy(pPacket, app);	} break;
+
 		default: ERR_LOG(LOG_NETWORK, "Game: Undefined Packet. wOpCode = %u", pHeader->wOpCode); break;
 	}
 	

@@ -5,6 +5,7 @@
 
 //#include "toonmultiTex.h"
 #include "DboApplication.h"
+#include "DboLocalization.h"
 
 // core
 #include "NtlAtomic.h"
@@ -307,9 +308,9 @@ RwBool CDboApplication::CreateSubSystem(RwUInt32 iWidth, RwUInt32 iHeight, RwBoo
 //		GetNtlResourceManager()->SetTextureLoadLevel(CNtlPLResourceManager::RES_TEX_CHARACTER_DICT, 3);
 //		GetNtlResourceManager()->SetTextureLoadLevel(CNtlPLResourceManager::RES_TEX_EFFECT_DICT, 2);
 
-		LinkTextureLoad(ResourcPackTextureLoad);
-		LinkGuiScriptLoad(GuiPackLoad);
-		LinkFlashResourceLoad(FlashPackLoad);
+		LinkTextureLoad(DboLoc_TextureLoad);
+		LinkGuiScriptLoad(DboLoc_GuiPackLoad);
+		LinkFlashResourceLoad(DboLoc_FlashPackLoad);
 		LinkLoadSound_from_Memory(SoundPackLoad);
 		Link_IsExistSoundFile(IsExistSoundFile);
 		LinkLoadEmblemStuff(ScriptPackLoad);
@@ -345,6 +346,11 @@ RwBool CDboApplication::CreateSubSystem(RwUInt32 iWidth, RwUInt32 iHeight, RwBoo
 	CDisplayParser syncparser(".\\language\\local_sync_data.dat");
 	GetDisplayStringManager()->InsertOptions(syncparser, CDisplayStringManager::SERVER_SYNC_RESULT_MSG);
 	GetAlarmManager()->ParseData( syncparser, ".\\language\\local_sync_msg_type.alm", TRUE );
+
+	// Localizacion: idioma elegido en ConfigOptions.xml (<localize folder="english|spanish" />).
+	DboLoc_Init(pConfigData ? pConfigData->strLocalize : std::string("english"));
+	DboLoc_OverlayDisplayStrings("local_data.dat", CDisplayStringManager::CLIENT_ONLY_MSG);
+	DboLoc_OverlayDisplayStrings("local_sync_data.dat", CDisplayStringManager::SERVER_SYNC_RESULT_MSG);
 
 	//-------------------------------------------------------------------------------------
 
@@ -442,6 +448,9 @@ RwBool CDboApplication::CreateSubSystem(RwUInt32 iWidth, RwUInt32 iHeight, RwBoo
 		NTL_RETURN(FALSE);
 	}
 
+	// Localizacion: fuente con tildes y enie solo en espanol.
+	DboLoc_ApplyFont();
+
 	// Particle Surface 로드
 
 	// GlobalGui 생성_ 해제는 역순으로.
@@ -482,6 +491,9 @@ RwBool CDboApplication::CreateSubSystem(RwUInt32 iWidth, RwUInt32 iHeight, RwBoo
 	}
 
 #endif
+
+	// Localizacion: superpone tablas de texto y misiones del idioma elegido, con respaldo al ingles.
+	DboLoc_OverlayTables();
 
 	if ( GetNtlResourcePackManager()->GetActiveFlags() & NTL_PACK_TYPE_FLAG_PROPERTY )
 	{

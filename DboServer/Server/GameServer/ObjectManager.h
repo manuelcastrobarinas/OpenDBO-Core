@@ -52,10 +52,16 @@ public:
 	CNpc*								GetNpc(HOBJECT hHandle);
 	CMonster*							GetMob(HOBJECT hHandle);
 	CSummonPet*							GetSummonPet(HOBJECT hHandle);
+	class CDefaultAlly*					GetDefaultAlly(HOBJECT hHandle);
 
 	//player
 	CPlayer*							FindByAccount(ACCOUNTID uiAccId);
+	CPlayer*							FindPrincipalByAccount(ACCOUNTID uiAccId);
 	CPlayer*							FindByChar(CHARACTERID uiCharId);
+	int									CountByAccount(ACCOUNTID uiAccId);
+	int									CountSecondariesByAccount(ACCOUNTID uiAccId);
+	int									CollectSecondariesByAccount(ACCOUNTID uiAccId, CPlayer** ppOut, int nMax);
+	size_t								GetPrincipalCount();
 	CPlayer*							FindByName(WCHAR* wszCharName);
 	CPlayer*							FindByName(const WCHAR* wszCharName);
 
@@ -71,6 +77,8 @@ public:
 	void								ProcessDelayDeleteMap();
 
 	size_t								GetPlayerCount() { return m_map_pkChrByPID.size(); }
+	size_t								GetCharCount() { return m_map_CharByUID.size(); }
+	size_t								CountTickSleeping() const;
 	const std::unordered_map<CHARACTERID, CPlayer*>&	GetPlayerMap() { return m_map_pkChrByPID; }
 
 	void								SendPacketToAll(CNtlPacket * pPacket);

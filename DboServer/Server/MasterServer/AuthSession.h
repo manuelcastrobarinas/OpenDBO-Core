@@ -34,6 +34,10 @@ public:
 
 	void						Am_NfyServerBegin(CNtlPacket * pPacket, CMasterServer* app);
 	void						Am_CheckPlayerOnline(CNtlPacket * pPacket, CMasterServer* app);
+	void						Am_CharWheelTokenIssueRes(CNtlPacket * pPacket, CMasterServer* app);
+	void						Am_CharWheelSecondaryCheckReq(CNtlPacket * pPacket, CMasterServer* app);
+	void						Am_CharWheelValidateRes(CNtlPacket * pPacket, CMasterServer* app);
+	void						Am_CharWheelRevokeNfy(CNtlPacket * pPacket, CMasterServer* app);
 
 
 

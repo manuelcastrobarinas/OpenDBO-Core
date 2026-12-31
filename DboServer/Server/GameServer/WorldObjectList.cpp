@@ -15,7 +15,7 @@ CWorldObjectList::~CWorldObjectList()
 bool CWorldObjectList::Add(CWorldObjectLinker *pObjectLinker)
 {
 	eOBJTYPE objType = pObjectLinker->GetObjType();
-	if (objType <= MAX_SPAWNOBJTYPE)
+	if (objType <= MAX_SPAWNOBJTYPE && objType != OBJTYPE_ITEM)
 	{
 		m_objectList[objType].Push(pObjectLinker, true);
 		return true;
@@ -29,7 +29,7 @@ bool CWorldObjectList::Add(CWorldObjectLinker *pObjectLinker)
 bool CWorldObjectList::Remove(CWorldObjectLinker *pObjectLinker)
 {
 	eOBJTYPE objType = pObjectLinker->GetObjType();
-	if (objType <= MAX_SPAWNOBJTYPE)
+	if (objType <= MAX_SPAWNOBJTYPE && objType != OBJTYPE_ITEM)
 	{
 		m_objectList[objType].Remove(pObjectLinker);
 		return true;
@@ -44,7 +44,7 @@ bool CWorldObjectList::Remove(CWorldObjectLinker *pObjectLinker)
 
 CSpawnObject* CWorldObjectList::GetFirst(eOBJTYPE objType)
 {
-	if (objType <= MAX_SPAWNOBJTYPE)
+	if (objType <= MAX_SPAWNOBJTYPE && objType != OBJTYPE_ITEM)
 	{
 		CWorldObjectLinker* pWorldObjLinker = (CWorldObjectLinker*)m_objectList[objType].GetFirst();
 		if (pWorldObjLinker)
@@ -125,7 +125,7 @@ CSpawnObject* CWorldObjectList::GetPrev(CWorldObjectLinker *pObjectLinker)
 
 int CWorldObjectList::GetObjCount(eOBJTYPE objType)
 {
-	if (objType <= MAX_SPAWNOBJTYPE)
+	if (objType <= MAX_SPAWNOBJTYPE && objType != OBJTYPE_ITEM)
 	{
 		return m_objectList[objType].GetCount();
 	}
@@ -135,7 +135,7 @@ int CWorldObjectList::GetObjCount(eOBJTYPE objType)
 
 int CWorldObjectList::GetObjMaxCount(eOBJTYPE objType)
 {
-	if (objType <= MAX_SPAWNOBJTYPE)
+	if (objType <= MAX_SPAWNOBJTYPE && objType != OBJTYPE_ITEM)
 	{
 		return m_objectList[objType].GetMaxCount();
 	}

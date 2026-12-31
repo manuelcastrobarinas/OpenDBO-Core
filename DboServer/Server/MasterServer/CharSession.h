@@ -35,6 +35,8 @@ public:
 	void						Cm_UserLeave(CNtlPacket * pPacket, CMasterServer* app);
 	void						Cm_CharExit(CNtlPacket * pPacket, CMasterServer* app);
 	void						Cm_UserMove(CNtlPacket * pPacket, CMasterServer* app);
+	void						Cm_CharWheelSecondaryLogin(CNtlPacket * pPacket, CMasterServer* app);
+	void						Cm_CharWheelSecondaryLogout(CNtlPacket * pPacket, CMasterServer* app);
 
 
 private:

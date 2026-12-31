@@ -2,6 +2,7 @@
 
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
+#include "NtlCharWheel.h"
 
 enum eOPCODE_MA
 {
@@ -29,6 +30,13 @@ enum eOPCODE_MA
 	MA_ON_PLAYER_CHECK_RES,
 
 	MA_SERVERS_INFO_ADD,
+
+	MA_CHAR_WHEEL_TOKEN_ISSUE_REQ,		// Master -> Auth: issue token
+	MA_CHAR_WHEEL_SECONDARY_CHECK_RES,	// Master -> Auth: secondary admission result
+	MA_CHAR_WHEEL_VALIDATE_REQ,			// Master -> Auth: validate token/session
+	MA_CHAR_WHEEL_REVOKE_NFY,			// Master -> Auth: principal closed or freeze ended
+	MA_CHAR_WHEEL_FREEZE_NFY,			// Master -> Auth: principal network cut, keep tokens 30 s
+	MA_CHAR_WHEEL_UNFREEZE_NFY,			// Master -> Auth: principal reconnected within 30 s
 
 	MA_OPCODE_DUMMY,
 	MA_OPCODE_END = MA_OPCODE_DUMMY - 1
@@ -134,6 +142,51 @@ END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MA_SERVERS_INFO_ADD)
 sDBO_SERVER_INFO		serverInfo;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MA_CHAR_WHEEL_TOKEN_ISSUE_REQ)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MA_CHAR_WHEEL_SECONDARY_CHECK_RES)
+	ACCOUNTID		accountId;
+	bool			bAllowed;
+	WORD			wResultCode;
+	WCHAR			awchUserId[NTL_MAX_SIZE_USERID + 1];
+	SERVERFARMID	lastServerFarmId;
+	DWORD			dwAllowedFunctionForDeveloper;
+	bool			bIsGM;
+	BYTE			abyAuthKey[NTL_MAX_SIZE_AUTH_KEY];
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MA_CHAR_WHEEL_VALIDATE_REQ)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+	BYTE			byFromGame;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MA_CHAR_WHEEL_REVOKE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	BYTE			byReason;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MA_CHAR_WHEEL_FREEZE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MA_CHAR_WHEEL_UNFREEZE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
 END_PROTOCOL()
 //------------------------------------------------------------------
 #pragma pack()

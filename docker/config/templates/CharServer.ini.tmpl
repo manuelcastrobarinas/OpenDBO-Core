@@ -36,4 +36,6 @@ Path = resource/server_data/table/rdf
 
 [CONFIG]
 MaxConnection = ${DBO_CHAR_MAX_CONNECTION:-100}
+; Pending AcceptEx posted by NtlAcceptor. Default 64. "legacy" restores MaxConnection/20.
+AcceptPool = ${DBO_ACCEPT_POOL:-64}
 EnableReserveName = 0

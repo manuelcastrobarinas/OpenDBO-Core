@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "ChatServerSession.h"
 #include "QueryServer.h"
+#include "QueryDispatchLock.h"
 #include "NtlPacketTQ.h"
 
 int CChatServerSession::OnAccept()
@@ -13,12 +14,14 @@ int CChatServerSession::OnAccept()
 
 void CChatServerSession::OnClose()
 {
+	CQueryDispatchGuard guard;
 	NTL_PRINT(PRINT_APP, "CHAT SERVER DISCONNECTED \n");
 }
 
 
 int CChatServerSession::OnDispatch(CNtlPacket * pPacket)
 {
+	CQueryDispatchGuard guard;
 	CQueryServer * app = (CQueryServer*)g_pApp;
 
 	sNTLPACKETHEADER * pHeader = (sNTLPACKETHEADER *)pPacket->GetPacketData();

@@ -224,11 +224,17 @@ QueryResult * MySQLDatabase::_StoreQueryResult(DatabaseConnection * con)
 	UINT32 uRows = (UINT32)mysql_affected_rows(db->MySql);
 	UINT32 uFields = (UINT32)mysql_field_count(db->MySql);
 
-	if (uRows == 0 || uFields == 0 || pRes == 0)
+	if (pRes == 0)
 	{
-		if (pRes != NULL)
-			mysql_free_result(pRes);
+		// SELECT that failed to store is a DB error, not "no rows".
+		if (uFields != 0)
+			NoteQueryStatus(true);
+		return NULL;
+	}
 
+	if (uRows == 0 || uFields == 0)
+	{
+		mysql_free_result(pRes);
 		return NULL;
 	}
 

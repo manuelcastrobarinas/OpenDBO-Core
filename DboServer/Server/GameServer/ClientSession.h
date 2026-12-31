@@ -27,6 +27,9 @@ public:
 		m_dwLastActionUse = 0;
 		m_dwNextChipFusionTick = 0;
 		m_bSharedWeatherCapable = false;
+		m_dwLastPacketTick = GetTickCount();
+		m_bCharWheelCleanLeave = false;
+		m_bCharWheelNetworkCut = false;
 
 	//	SetPacketEncoder( &m_packetEncoder );
 	}
@@ -55,6 +58,9 @@ public:
 	void						OnInvalid(CNtlPacket *pPacket);
 
 	void						RecvGameEnterReq(CNtlPacket *pPacket);
+	void						RecvCharWheelTokenReq(CNtlPacket *pPacket);
+	void						RecvCharWheelEnterSecondaryReq(CNtlPacket *pPacket);
+	void						RecvCharWheelDefaultAllyReq(CNtlPacket *pPacket);
 
 	void						RecvAuthKeyForCumminityServerReq(CNtlPacket * pPacket);
 	void						RecCharReadyForCommunityServerNfy(CNtlPacket * pPacket);
@@ -507,6 +513,11 @@ public:
 
 	void						SetPlayer(CPlayer* pPlayer) { cPlayer = pPlayer; }
 
+	void						SetCharWheelCleanLeave(bool bClean) { m_bCharWheelCleanLeave = bClean; }
+	bool						IsCharWheelCleanLeave() const { return m_bCharWheelCleanLeave; }
+	bool						IsCharWheelNetworkCut() const { return m_bCharWheelNetworkCut; }
+	void						NoteCharWheelPacket() { m_dwLastPacketTick = GetTickCount(); m_bCharWheelNetworkCut = false; }
+
 	bool						IsSharedWeatherCapable() const { return m_bSharedWeatherCapable; }
 	NtlSharedWeather::Delivery&	GetWeatherDelivery() { return m_weatherDelivery; }
 
@@ -527,5 +538,8 @@ private:
 	DWORD						m_dwNextChipFusionTick;	// cooldown between two fusion attempts
 	bool						m_bSharedWeatherCapable;
 	NtlSharedWeather::Delivery	m_weatherDelivery;
+	DWORD						m_dwLastPacketTick;
+	bool						m_bCharWheelCleanLeave;
+	bool						m_bCharWheelNetworkCut;
 
 };

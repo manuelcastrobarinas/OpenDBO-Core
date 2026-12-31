@@ -3,6 +3,7 @@
 #include "NtlPacketCommon.h"
 #include "NtlCSArchitecture.h"
 #include "NtlSystemTool.h"
+#include "NtlCharWheel.h"
 
 enum eOPCODE_MG
 {
@@ -46,6 +47,12 @@ enum eOPCODE_MG
 	MG_PLAYER_EXIT_TO_CHAR_RES,
 
 	MG_SERVERS_INFO_ADD,
+
+	MG_CHAR_WHEEL_TOKEN_RES,
+	MG_CHAR_WHEEL_VALIDATE_RES,
+	MG_CHAR_WHEEL_KICK_SECONDARIES_NFY,
+	MG_CHAR_WHEEL_FREEZE_NFY,
+	MG_CHAR_WHEEL_UNFREEZE_NFY,
 
 	MG_OPCODE_DUMMY,
 	MG_OPCODE_END = MG_OPCODE_DUMMY - 1
@@ -213,6 +220,40 @@ END_PROTOCOL()
 //------------------------------------------------------------------
 BEGIN_PROTOCOL(MG_SERVERS_INFO_ADD)
 sDBO_SERVER_INFO		serverInfo;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MG_CHAR_WHEEL_TOKEN_RES)
+	WORD			wResultCode;
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+	BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MG_CHAR_WHEEL_VALIDATE_RES)
+	WORD			wResultCode;
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	CHARACTERID		secondaryCharId;
+	HOBJECT			gameHandle;
+	BYTE			abyServerProof[NTL_MAX_SIZE_AUTH_KEY];	// mismo proof del AU_LOGIN_RES de la secundaria
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MG_CHAR_WHEEL_KICK_SECONDARIES_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+	BYTE			byReason;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MG_CHAR_WHEEL_FREEZE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
+END_PROTOCOL()
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(MG_CHAR_WHEEL_UNFREEZE_NFY)
+	ACCOUNTID		accountId;
+	CHARACTERID		principalCharId;
 END_PROTOCOL()
 //------------------------------------------------------------------
 #pragma pack()

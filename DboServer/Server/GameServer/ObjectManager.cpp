@@ -5,6 +5,7 @@
 #include "MobServerTable.h"
 #include "NpcServerTable.h"
 #include "SummonPet.h"
+#include "DefaultAlly.h"
 #include "NtlPacketGU.h"
 #include "TableContainerManager.h"
 #include "GameServer.h"
@@ -192,6 +193,18 @@ void CObjectManager::SetTickSleeping(HOBJECT hHandle, bool bSleeping)
 		m_vecTickSleep[idx] = bSleeping ? 1 : 0;
 }
 
+size_t CObjectManager::CountTickSleeping() const
+{
+	size_t n = 0;
+	for (auto it = m_map_CharByUID.begin(); it != m_map_CharByUID.end(); ++it)
+	{
+		const UINT32 idx = it->first - MAX_GAME_OBJECT;
+		if (idx < m_vecTickSleep.size() && m_vecTickSleep[idx])
+			++n;
+	}
+	return n;
+}
+
 void CObjectManager::TickProcess(DWORD dwTickDiff, float fMultiple)
 {
 	const DWORD dwMask = s_dwTickSleepMask;
@@ -263,6 +276,7 @@ CGameObject* CObjectManager::CreateCharacter(eOBJTYPE objtype, CHARACTERID CharI
 		case OBJTYPE_NPC: {	ch = new CNpc;	} break;
 		case OBJTYPE_MOB: {	ch = new CMonster;	} break;
 		case OBJTYPE_SUMMON_PET: {	ch = new CSummonPet;	} break;
+		case OBJTYPE_DEFAULT_ALLY: {	ch = new CDefaultAlly;	} break;
 		case OBJTYPE_TOBJECT: {} break;
 		case OBJTYPE_DYNAMIC: {} break;
 
@@ -343,6 +357,11 @@ CCharacter* CObjectManager::GetChar(eOBJTYPE eObjType, HOBJECT hHandle)
 			return GetSummonPet(hHandle);
 		}
 		break;
+		case OBJTYPE_DEFAULT_ALLY:
+		{
+			return GetDefaultAlly(hHandle);
+		}
+		break;
 
 		default:
 		{
@@ -376,11 +395,26 @@ CMonster* CObjectManager::GetMob(HOBJECT hHandle)
 
 CSummonPet * CObjectManager::GetSummonPet(HOBJECT hHandle)
 {
-	return dynamic_cast<CSummonPet*>(GetObjectA(hHandle));
+	CGameObject* pObject = GetObjectA(hHandle);
+	if (!pObject || pObject->GetObjType() != OBJTYPE_SUMMON_PET)
+		return NULL;
+	return dynamic_cast<CSummonPet*>(pObject);
+}
+
+CDefaultAlly* CObjectManager::GetDefaultAlly(HOBJECT hHandle)
+{
+	CGameObject* pObject = GetObjectA(hHandle);
+	if (!pObject || pObject->GetObjType() != OBJTYPE_DEFAULT_ALLY)
+		return NULL;
+	return dynamic_cast<CDefaultAlly*>(pObject);
 }
 
 CPlayer* CObjectManager::FindByAccount(ACCOUNTID uiAccId)
 {
+	CPlayer* pPrincipal = FindPrincipalByAccount(uiAccId);
+	if (pPrincipal)
+		return pPrincipal;
+
 	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
 	{
 		CPlayer* found = it->second;
@@ -392,6 +426,73 @@ CPlayer* CObjectManager::FindByAccount(ACCOUNTID uiAccId)
 	}
 
 	return NULL;
+}
+
+CPlayer* CObjectManager::FindPrincipalByAccount(ACCOUNTID uiAccId)
+{
+	CPlayer* pFrozen = NULL;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId && !found->IsCharWheelSecondary())
+		{
+			if (found->GetClientSession())
+				return found;
+			pFrozen = found;
+		}
+	}
+	return pFrozen;
+}
+
+int CObjectManager::CountByAccount(ACCOUNTID uiAccId)
+{
+	int nCount = 0;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId)
+			++nCount;
+	}
+	return nCount;
+}
+
+int CObjectManager::CountSecondariesByAccount(ACCOUNTID uiAccId)
+{
+	int nCount = 0;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId && found->IsCharWheelSecondary())
+			++nCount;
+	}
+	return nCount;
+}
+
+int CObjectManager::CollectSecondariesByAccount(ACCOUNTID uiAccId, CPlayer** ppOut, int nMax)
+{
+	int nCount = 0;
+	if (ppOut == NULL || nMax <= 0)
+		return 0;
+
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end() && nCount < nMax; it++)
+	{
+		CPlayer* found = it->second;
+		if (found && found->GetAccountID() == uiAccId && found->IsCharWheelSecondary())
+			ppOut[nCount++] = found;
+	}
+	return nCount;
+}
+
+size_t CObjectManager::GetPrincipalCount()
+{
+	size_t nCount = 0;
+	for (auto it = m_map_pkChrByPID.begin(); it != m_map_pkChrByPID.end(); it++)
+	{
+		CPlayer* found = it->second;
+		if (found && !found->IsCharWheelSecondary())
+			++nCount;
+	}
+	return nCount;
 }
 
 CPlayer* CObjectManager::FindByChar(CHARACTERID uiCharId)

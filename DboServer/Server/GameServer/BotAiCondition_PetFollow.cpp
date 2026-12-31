@@ -20,7 +20,7 @@ int CBotAiCondition_PetFollow::OnUpdate(DWORD dwTickDiff, float fMultiple)
 	if (!GetBot()->IsMoveAble())
 		return m_status;
 
-	if (GetBot()->GetObjType() != OBJTYPE_SUMMON_PET)
+	if (GetBot()->GetObjType() != OBJTYPE_SUMMON_PET && GetBot()->GetObjType() != OBJTYPE_DEFAULT_ALLY)
 	{
 		m_status = FAILED;
 		return m_status;
@@ -44,7 +44,7 @@ int CBotAiCondition_PetFollow::OnUpdate(DWORD dwTickDiff, float fMultiple)
 		return m_status;
 	}
 
-	if (pPet->IsInRange(pOwner, (float)CSummonPet::FOLLOW_BEGIN_DISTANCE_IN_METERS))
+	if (pPet->IsInRange(pOwner, pPet->GetFollowBeginDistance()))
 		return m_status;
 
 	if (CBotAiState* pCurState = pPet->GetBotController()->GetCurrentState())

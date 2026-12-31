@@ -24,6 +24,10 @@ public:
 
 	void						PostEvent(CPacketEventObj* pEvent);
 
+	unsigned int				GetAndResetQueueMax();
+	unsigned int				GetAndResetProcessed();
+	unsigned int				GetAndResetSlow();
+
 
 protected:
 
@@ -38,6 +42,10 @@ private:
 	CNtlLinkList				m_eventQueue;
 
 	CNtlLinkList				m_processQueue;
+
+	unsigned int				m_nQueueMax;
+	unsigned int				m_nProcessed;
+	unsigned int				m_nSlow;
 
 };
 

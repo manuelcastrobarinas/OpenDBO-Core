@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "GameServerSession.h"
 #include "QueryServer.h"
+#include "QueryDispatchLock.h"
 #include "NtlPacketGQ.h"
 #include "NtlPacketQG.h"
 #include "BudokaiManager.h"
@@ -18,6 +19,7 @@ int CGameServerSession::OnAccept()
 
 void CGameServerSession::OnClose()
 {
+	CQueryDispatchGuard guard;
 	NTL_PRINT(PRINT_APP, "GAME SERVER DISCONNECTED \n");
 
 	if (channelId != INVALID_SERVERCHANNELID)
@@ -44,6 +46,7 @@ void CGameServerSession::OnClose()
 
 int CGameServerSession::OnDispatch(CNtlPacket * pPacket)
 {
+	CQueryDispatchGuard guard;
 	CQueryServer * app = (CQueryServer*)g_pApp;
 
 
@@ -254,6 +257,7 @@ int CGameServerSession::OnDispatch(CNtlPacket * pPacket)
 		case GQ_DWC_SCENARIO_UPDATE_REQ: RecvDwcScenarioUpdateReq(pPacket, app); break;
 		case GQ_EVENT_REWARD_ADD_REQ: RecvEventRewardAddReq(pPacket, app); break;
 		case GQ_MAIL_EVENT_SEND_REQ: RecvMailEventSendReq(pPacket, app); break;
+		case GQ_CHAR_WHEEL_OWN_REQ: RecvCharWheelOwnReq(pPacket, app); break;
 
 		default: ERR_LOG(LOG_NETWORK, "Received unknown GQ packet. opcode %d", pHeader->wOpCode);
 	}

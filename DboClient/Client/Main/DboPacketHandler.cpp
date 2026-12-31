@@ -127,6 +127,35 @@ void PacketHandler_GSObjectCreate(void *pPacket)
 
 		CNtlSLEventGenerator::SobPlayerCreate(SLCLASS_PLAYER, pObjCreate->handle, vLoc, vDir, pPcBrief, pCharState);
 	}
+	else if(pObjCreate->sObjectInfo.objType == OBJTYPE_DEFAULT_ALLY)
+	{
+		CNtlMath::MathRwV3dAssign(&vLoc,
+			pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.vCurLoc.x,
+			pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.vCurLoc.y,
+			pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.vCurLoc.z);
+		CNtlMath::MathRwV3dAssign(&vDir,
+			pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.vCurDir.x,
+			pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.vCurDir.y,
+			pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.vCurDir.z);
+
+		sDEFAULT_ALLY_BRIEF* pAlly = &(pObjCreate->sObjectInfo.defaultAllyBrief);
+		sPC_BRIEF sBrief;
+		memset(&sBrief, 0, sizeof(sBrief));
+		sBrief.charId = pAlly->templateId;
+		sBrief.tblidx = pAlly->pcTblidx;
+		sBrief.bIsAdult = pAlly->bIsAdult;
+		wcscpy_s(sBrief.awchName, NTL_MAX_SIZE_CHAR_NAME + 1, pAlly->awchName);
+		sBrief.sPcShape = pAlly->sPcShape;
+		sBrief.curLp = pAlly->curLp;
+		sBrief.maxLp = pAlly->maxLp;
+		sBrief.wCurEP = pAlly->wCurEP;
+		sBrief.wMaxEP = pAlly->wMaxEP;
+		sBrief.byLevel = pAlly->byLevel;
+		sBrief.fLastRunSpeed = pAlly->fLastRunSpeed;
+		sBrief.bySizeRate = pAlly->bySizeRate;
+
+		CNtlSLEventGenerator::SobPlayerCreate(SLCLASS_PLAYER, pObjCreate->handle, vLoc, vDir, &sBrief, &(pObjCreate->sObjectInfo.defaultAllyState));
+	}
 	else if(pObjCreate->sObjectInfo.objType == OBJTYPE_MOB)
 	{
 		CNtlMath::MathRwV3dAssign(&vLoc, 

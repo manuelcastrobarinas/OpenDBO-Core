@@ -17,6 +17,7 @@
 #include "NtlPacketUT.h"
 #include "NtlPacketTG.h"
 #include "NtlPacketTQ.h"
+#include "NtlResultCode.h"
 
 
 
@@ -984,7 +985,11 @@ void CClientSession::RecvAddFriendReq(CNtlPacket * pPacket)
 		char* target = Ntl_WC2MB(req->wchName);
 		std::string escapeTarget = GetCharDB.EscapeString(target);
 		smart_ptr<QueryResult> result = GetCharDB.Query("SELECT id FROM characters WHERE char_name=\"%s\"", escapeTarget.c_str());
-		if (result)
+		if (GetCharDB.LastQueryFailed())
+		{
+			resultcode = COMMUNITY_FAIL;
+		}
+		else if (result)
 		{
 			Field* f = result->Fetch();
 			charid = f[0].GetUInt32();
@@ -1158,7 +1163,11 @@ void CClientSession::RecvBlackListAddReq(CNtlPacket * pPacket)
 		std::string escapeTarget = GetCharDB.EscapeString(target);
 
 		smart_ptr<QueryResult> result = GetCharDB.Query("SELECT id FROM characters WHERE char_name=\"%s\"", escapeTarget.c_str());
-		if (result)
+		if (GetCharDB.LastQueryFailed())
+		{
+			resultcode = COMMUNITY_FAIL;
+		}
+		else if (result)
 		{
 			Field* f = result->Fetch();
 			charid = f[0].GetUInt32();

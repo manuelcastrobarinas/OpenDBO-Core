@@ -583,6 +583,13 @@ void CWorldCell::NotifyEnterObject(CSpawnObject * pObject)
 				}
 			}
 		}
+
+		// OBJTYPE_DEFAULT_ALLY queda despues de OBJTYPE_ITEM; el bucle hasta DROPITEM no lo alcanza.
+		for (CSpawnObject* pObj = m_objectList.GetFirst(OBJTYPE_DEFAULT_ALLY); pObj; pObj = m_objectList.GetNext(pObj->GetWorldCellObjectLinker()))
+		{
+			if (pObj != pObject && pObj->IsInitialized())
+				pObj->EncodeInsertPacket((CPlayer*)pObject);
+		}
 	}
 }
 
@@ -602,6 +609,15 @@ void CWorldCell::NotifyLeaveObject(CSpawnObject * pObject)
 				if (pObj->IsPC())
 					pObject->EncodeRemovePacket((CPlayer*)pObj);
 			}
+		}
+	}
+
+	if (pObject->IsPC() && pObject->IsInitialized())
+	{
+		for (CSpawnObject* pObj = m_objectList.GetFirst(OBJTYPE_DEFAULT_ALLY); pObj; pObj = m_objectList.GetNext(pObj->GetWorldCellObjectLinker()))
+		{
+			if (pObj != pObject && pObj->IsInitialized())
+				pObj->EncodeRemovePacket((CPlayer*)pObject);
 		}
 	}
 }

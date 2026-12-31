@@ -20,6 +20,7 @@
 #include "Repository/AuditLogRepository.h"
 #include "Repository/CashShopRepository.h"
 #include "Repository/AccountRepository.h"
+#include "NtlLog.h"
 
 
 
@@ -1217,6 +1218,11 @@ void CChatServerSession::RecvMutePlayerNfy(CNtlPacket * pPacket, CQueryServer * 
 		if (charid == INVALID_CHARACTERID)
 		{
 			smart_ptr<QueryResult> result = g_pCharacterRepository->GetCharIdByName(req->awchCharName);
+			if (GetCharDB.LastQueryFailed())
+			{
+				ERR_LOG(LOG_USER, "mute lookup query failed");
+				return;
+			}
 			if (result)
 			{
 				Field* f = result->Fetch();

@@ -53,6 +53,7 @@
 #include "NtlSobGroup.h"
 #include "TableContainer.h"
 #include "NtlSobPlayer.h"
+#include "NtlCharWheel.h"
 #include "NtlSobAvatar.h"
 #include "NtlSobItem.h"
 #include "NtlSobSkill.h"
@@ -3371,6 +3372,18 @@ bool Logic_SobTarget(RwUInt32 hTargetSerial, BYTE byFollow)
 	CNtlSobAvatar *pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
 	if (pSobAvatar == NULL)
 		return false;
+
+	if (hTargetSerial != INVALID_SERIAL_ID)
+	{
+		CNtlSob* pTargetSob = GetNtlSobManager()->GetSobObject(hTargetSerial);
+		CNtlSobPlayer* pTargetPlayer = dynamic_cast<CNtlSobPlayer*>(pTargetSob);
+		if (pTargetPlayer)
+		{
+			CHARACTERID targetCharId = pTargetPlayer->GetCharID();
+			if (targetCharId == NTL_CHAR_WHEEL_DEFAULT_HEALER_ID || targetCharId == NTL_CHAR_WHEEL_DEFAULT_TANK_ID)
+				return false;
+		}
+	}
 
 	CNtlSobStatusAnimSyncManager *pAnimSyncManager = GetNtlSobManager()->GetAnimSyncManager();
 	if (pAnimSyncManager == NULL)

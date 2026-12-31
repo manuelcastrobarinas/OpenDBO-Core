@@ -17,7 +17,8 @@ x-dbo-server: &dbo-server
   image: ${DBO_IMAGE:-opendbo-server}:${DBO_IMAGE_TAG:-dev}
   pull_policy: never
   init: true
-  # Keep stdin open so WaitCommandInput blocks instead of spinning on EOF (R33).
+  # Keep stdin open so the servers console loop (WaitCommandInput, std::cin) blocks instead of
+  # spinning on EOF and printing "Cmd > " forever (docker_data.vhdx growth, 27 and 29 Dec 2026).
   stdin_open: true
   restart: ${DBO_RESTART_POLICY:-no}
   stop_signal: SIGTERM
@@ -63,7 +64,7 @@ services:
       - ../DboServer/Database:/dbo-sql/base:ro
       - ${DBO_DB_MIGRATIONS_DIR:-./db-migrations}:/dbo-sql/migrations:ro
     # Not published by default. For admin tools on the host only:
-    # ports: ["127.0.0.1:3307:3306"]
+    ports: ["127.0.0.1:3307:3306"]
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -121,7 +122,7 @@ services:
     depends_on:
       dbo-config: { condition: service_completed_successfully }
     healthcheck:
-      test: ["CMD", "dbo-healthcheck", "40001", "40002", "40003", "40004", "40005"]
+      test: ["CMD", "dbo-healthcheck", "40000", "40001", "40002", "40003", "40004"]
       interval: 5s
       timeout: 3s
       retries: 6

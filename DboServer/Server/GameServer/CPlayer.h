@@ -59,6 +59,13 @@ public:
 	void					SetLoggedOut() { m_bIsLoggedOut = true; }
 	bool					IsLoggedOut() { return m_bIsLoggedOut; }
 
+	void					SetCharWheelSecondary(bool bSecondary) { m_bCharWheelSecondary = bSecondary; }
+	bool					IsCharWheelSecondary() const { return m_bCharWheelSecondary; }
+	void					SetCharWheelPrincipalId(CHARACTERID id) { m_charWheelPrincipalId = id; }
+	CHARACTERID				GetCharWheelPrincipalId() const { return m_charWheelPrincipalId; }
+	void					SetCharWheelFrozen(bool bFrozen) { m_bCharWheelFrozen = bFrozen; }
+	bool					IsCharWheelFrozen() const { return m_bCharWheelFrozen; }
+
 
 	void					Send_GtUserEnterGame(bool bForSyncCommunity);
 	void					Send_GtUserLeaveGame(eCHARLEAVING_TYPE eCharLeavingType, bool bIsKickOut, BYTE destGameServerChannelID, BYTE destGameServerIndex);
@@ -73,6 +80,9 @@ private:
 	DWORD					dwLoggedTime; //tickcount when logged in
 
 	bool					m_bIsLoggedOut;
+	bool					m_bCharWheelSecondary;
+	bool					m_bCharWheelFrozen;
+	CHARACTERID				m_charWheelPrincipalId;
 
 	bool					m_bGtUserLeaveGameSent;
 
@@ -884,6 +894,23 @@ public:
 
 	void						SetCurrentPetId(HOBJECT hId) { m_hPet = hId; }
 	HOBJECT						GetCurrentPetId() { return m_hPet; }
+
+/////////////////////////////////////////////////////////////////
+// DEFAULT ALLY (rueda, bloque A)
+private:
+	HOBJECT						m_ahDefaultAlly[2];
+	BYTE						m_abyDefaultAllyTemplate[2];
+	bool						m_abDefaultAllyWanted[2];
+
+public:
+	HOBJECT						GetDefaultAllyHandle(BYTE bySlot) const;
+	BYTE						GetDefaultAllyTemplate(BYTE bySlot) const;
+	bool						IsDefaultAllyWanted(BYTE bySlot) const;
+	void						SetDefaultAlly(BYTE bySlot, HOBJECT hAlly, BYTE byTemplate, bool bWanted);
+	void						SetDefaultAllyWanted(BYTE bySlot, bool bWanted);
+	void						ClearDefaultAllyHandle(BYTE bySlot, HOBJECT hAlly);
+	int							CountDefaultAllies() const;
+	void						SendDefaultAllyNfy(WORD wResultCode, BYTE bySlot, HOBJECT hAlly, BYTE byReason);
 
 /////////////////////////////////////////////////////////////////
 // SHENRON

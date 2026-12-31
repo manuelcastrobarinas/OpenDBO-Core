@@ -27,6 +27,7 @@
 #include "Utils.h"
 
 #include "PacketBlock.h"
+#include "NtlTickNetStats.h"
 
 
 //-----------------------------------------------------------------------------------
@@ -518,6 +519,7 @@ int CNtlConnection::AddToSendBuffer(CNtlPacket * pPacket)
 		}
 
 		IncreasePacketSend();
+		NtlTickNetStatsAddSend(pPacket->GetUsedSize());
 
 		return NTL_SUCCESS;
 	}

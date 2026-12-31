@@ -246,6 +246,7 @@
     <ClInclude Include="NtlPacketAll.h" />
     <ClInclude Include="NtlPacketUtil.h" />
     <ClInclude Include="NtlResultCode.h" />
+    <ClInclude Include="NtlCharWheel.h" />
     <ClInclude Include="NtlPacketAU.h" />
     <ClInclude Include="NtlPacketUA.h" />
     <ClInclude Include="NtlPacketGU.h" />

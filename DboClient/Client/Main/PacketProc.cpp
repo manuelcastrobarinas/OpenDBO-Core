@@ -16,6 +16,7 @@
 #include "DboEvent.h"
 #include "DboEventGenerator.h"
 #include "DumpCommand.h"
+#include "CharWheelSession.h"
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -38,6 +39,9 @@ void NetworkLogCallback(const char *pNetLog)
 
 void NetworkEventHander(HSERVER hServer, int nEvent)
 {
+	if (CCharWheelSession::GetInstance()->OnNetworkEvent(hServer, nEvent))
+		return;
+
 	SConnectData *pConnectData = GetDboGlobal()->GetConnectData();
 	if(hServer == pConnectData->sAuthCon.hSocket)
 	{
@@ -134,6 +138,8 @@ void NetworkEventHander(HSERVER hServer, int nEvent)
 					CDboEventGenerator::GameServerConnect(SERVER_CONNECT_TYPE_CONNENCT_DISCONNECT);
 				}
 
+				CCharWheelSession::GetInstance()->OnPrincipalGameDisconnect(false);
+
 				pConnectData->sGameCon.byConnState = SConnectAtomic::SOCKET_STATE_DISCONNECT;
 				pConnectData->sGameCon.hSocket = INVALID_HSERVER;
 
@@ -213,6 +219,9 @@ static bool IsLoginAnswer( HSERVER hServer, WORD wOpCode )
 	if( hServer == pConnectData->sChatCon.hSocket )
 		return wOpCode == TU_ENTER_CHAT_RES;
 
+	if (CCharWheelSession::GetInstance()->IsWheelSocket(hServer))
+		return CCharWheelSession::GetInstance()->IsLoginAnswer(hServer, wOpCode);
+
 	return false;
 }
 
@@ -221,6 +230,12 @@ bool CClientRecvPacketProc::RecvPacketProcess( void* const pData )
 	const WORD wOpCode = static_cast<const sNTLPACKETHEADER*>( pData )->wOpCode;
 	if( !GetDboGlobal()->GetNetwork()->IsServerProved( m_hServer ) && !IsLoginAnswer( m_hServer, wOpCode ) )
 	{
+		return true;
+	}
+
+	if (CCharWheelSession::GetInstance()->IsWheelSocket(m_hServer))
+	{
+		CCharWheelSession::GetInstance()->HandleRecv(m_hServer, pData);
 		return true;
 	}
 
@@ -314,6 +329,12 @@ void CPacketProc::RecvPacketProc(void)
 		PopPacket(pConnectData->sChatCon.hSocket);
 	if(pConnectData->sGameCon.hSocket != INVALID_SOCKET)
 		PopPacket(pConnectData->sGameCon.hSocket);
+
+	HSERVER aWheel[NTL_CHAR_WHEEL_MAX_SECONDARY * 3];
+	int nWheel = 0;
+	CCharWheelSession::GetInstance()->CollectSockets(aWheel, NTL_CHAR_WHEEL_MAX_SECONDARY * 3, &nWheel);
+	for (int i = 0; i < nWheel; ++i)
+		PopPacket(aWheel[i]);
 }
 
 void CPacketProc::RecvVirualPackProc(void *pPacket)

@@ -38,6 +38,10 @@ public:
 	void				RecvUserLoginRes(CNtlPacket * pPacket);
 	void				RecvCharExit(CNtlPacket * pPacket);
 	void				RecvUserMove(CNtlPacket * pPacket);
+	void				RecvCharWheelSecondaryLoginRes(CNtlPacket * pPacket);
+	void				RecvCharWheelKickSecondariesNfy(CNtlPacket * pPacket);
+	void				RecvCharWheelFreezeNfy(CNtlPacket * pPacket);
+	void				RecvCharWheelUnfreezeNfy(CNtlPacket * pPacket);
 
 
 

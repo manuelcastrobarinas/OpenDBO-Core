@@ -132,7 +132,7 @@ void CBotAiState_Idle::OnEnter()
 			default: break;
 		}
 
-		if (pBot->IsObjType(OBJTYPE_SUMMON_PET))
+		if (pBot->IsObjType(OBJTYPE_SUMMON_PET) || pBot->IsObjType(OBJTYPE_DEFAULT_ALLY))
 		{
 			CBotAiCondition_PetFollow* pPetFollow = new CBotAiCondition_PetFollow(pBot);
 			if (!AddSubControlList(pPetFollow, false))

@@ -122,7 +122,7 @@ BOOL CMasterServer::OnCommandInput(std::string& sCmd)
 	}
 	else if (sCmd == "playercount")
 	{
-		NTL_PRINT(PRINT_APP,"Players in CharServers: %u, Players in GameServers: %u", g_pSrvMgr->GetPlayerInCharServer(), g_pSrvMgr->GetPlayerInGameServer());
+		NTL_PRINT(PRINT_APP,"Players in CharServers: %u, Players in GameServers: %u, Wheel secondaries: %d", g_pSrvMgr->GetPlayerInCharServer(), g_pSrvMgr->GetPlayerInGameServer(), g_pSrvMgr->GetSecondaryOnlineCountTotal());
 	}
 
 	return TRUE;

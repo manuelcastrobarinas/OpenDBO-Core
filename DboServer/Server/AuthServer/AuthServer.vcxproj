@@ -72,6 +72,7 @@
     <ClCompile Include="MasterServerSession.cpp" />
     <ClCompile Include="SubNeighborServerInfoManager.cpp" />
     <ClCompile Include="PacketAuthServer.cpp" />
+    <ClCompile Include="CharWheelTokenStore.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
@@ -82,6 +83,7 @@
     <ClInclude Include="MasterServerSession.h" />
     <ClInclude Include="SubNeighborServerInfoManager.h" />
     <ClInclude Include="PacketAuthServer.h" />
+    <ClInclude Include="CharWheelTokenStore.h" />
     <ClInclude Include="SessionFactory.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>

@@ -62,6 +62,9 @@ protected:
 	VOID			ClickedLoginButton(gui::CComponent* pComponent);
 	VOID			ClickedExitButton(gui::CComponent* pComponent);
 	VOID			ClickedVirtualKeyButton(gui::CComponent* pComponent);
+	VOID			ClickedLangEnglishButton(gui::CComponent* pComponent);
+	VOID			ClickedLangSpanishButton(gui::CComponent* pComponent);
+	VOID			CreateLanguageButtons();
 
 	VOID			PressEnder_in_AccountBox();
 	VOID			PressEnder_in_PasswarsBox();
@@ -88,6 +91,8 @@ protected:
 	gui::CSlot			m_slotPasswarsInputGotFocus;
 	gui::CSlot			m_slotAccountInputGotFocus;
 	gui::CSlot			m_slotVirtualKeyButton;
+	gui::CSlot			m_slotLangEnglishButton;
+	gui::CSlot			m_slotLangSpanishButton;
 
 	gui::CSlot			m_slotBackSpaceBtn;
 	gui::CSlot			m_slotAllDeleteBtn;
@@ -102,6 +107,8 @@ protected:
 	gui::CButton*		m_pLoginButton;				///< 로그인 버튼
 	gui::CButton*		m_pExitButton;				///< 나가기 버튼
 	gui::CButton*		m_pVirtualKeyButton;
+	gui::CButton*		m_pLangEnglishButton;	// selector de idioma: English
+	gui::CButton*		m_pLangSpanishButton;	// selector de idioma: Espanol (es-419)
 
 
 	gui::CStaticBox*	m_pAccountName;				///< '계정 이름' 스태틱

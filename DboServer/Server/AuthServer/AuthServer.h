@@ -9,6 +9,7 @@
 
 #include "DatabaseEnv.h"
 #include "NtlLoginProof.h"
+#include "CharWheelTokenStore.h"
 
 #include <unordered_map>
 #include <mutex>
@@ -31,6 +32,12 @@ struct sSERVERCONFIG
 	CNtlString		LogDatabaseUser;
 	CNtlString		LogDatabasePassword;
 	CNtlString		LogDatabaseName;
+
+	CNtlString		CharDatabaseHost;
+	UINT			CharDatabasePort;
+	CNtlString		CharDatabaseUser;
+	CNtlString		CharDatabasePassword;
+	CNtlString		CharDatabaseName;
 
 	CNtlString		strMasterServerIP;
 	WORD			wMasterServerPort;
@@ -63,6 +70,12 @@ public:
 	CNtlString		GetLogDatabaseUser()		{ return m_config.LogDatabaseUser; }
 	CNtlString		GetLogDatabasePassword()	{ return m_config.LogDatabasePassword; }
 	CNtlString		GetLogDatabaseName()		{ return m_config.LogDatabaseName; }
+
+	CNtlString		GetCharDatabaseHost()		{ return m_config.CharDatabaseHost; }
+	UINT			GetCharDatabasePort()		{ return m_config.CharDatabasePort; }
+	CNtlString		GetCharDatabaseUser()		{ return m_config.CharDatabaseUser; }
+	CNtlString		GetCharDatabasePassword()	{ return m_config.CharDatabasePassword; }
+	CNtlString		GetCharDatabaseName()		{ return m_config.CharDatabaseName; }
 
 	BOOL			GetDisableConnection()	{ return m_config.bDisableConnection; }
 	BOOL			GetFounderConnection()	{ return m_config.bAllowFounderConnection; }
@@ -138,6 +151,28 @@ public:
 			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
 		}
 
+		// DATABASE_CHARACTER: Auth comprueba que el aliado pertenece a la cuenta (HC-27)
+		if (!file.Read("DATABASE_CHARACTER", "Host", m_config.CharDatabaseHost))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "Port", m_config.CharDatabasePort))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "User", m_config.CharDatabaseUser))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "Password", m_config.CharDatabasePassword))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+		if (!file.Read("DATABASE_CHARACTER", "DbName", m_config.CharDatabaseName))
+		{
+			return NTL_ERR_SYS_CONFIG_FILE_READ_FAIL;
+		}
+
 		//master server
 		if( !file.Read("Master Connect", "Address", m_config.strMasterServerIP) )
 		{
@@ -192,12 +227,33 @@ public:
 private:
 
 	std::unordered_map<ACCOUNTID, CClientSession*> m_map_Players;
+	struct sWHEEL_AUTH_BIND
+	{
+		CHARACTERID		aCharId[NTL_CHAR_WHEEL_MAX_SECONDARY];
+		CClientSession*	aSession[NTL_CHAR_WHEEL_MAX_SECONDARY];
+		sWHEEL_AUTH_BIND()
+		{
+			for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+			{
+				aCharId[i] = INVALID_CHARACTERID;
+				aSession[i] = NULL;
+			}
+		}
+	};
+	std::unordered_map<ACCOUNTID, sWHEEL_AUTH_BIND> m_map_WheelPlayers;
+	CCharWheelTokenStore	m_wheelStore;
 
 public:
 
 	bool			AddPlayer(ACCOUNTID AccID, CClientSession* session);
 	void			DelPlayer(ACCOUNTID AccID);
 	CClientSession*	FindPlayer(ACCOUNTID AccID);
+
+	bool			AddWheelPlayer(ACCOUNTID AccID, CHARACTERID secondaryCharId, CClientSession* session);
+	void			DelWheelPlayer(ACCOUNTID AccID, CClientSession* session);
+	CClientSession*	FindWheelPlayer(ACCOUNTID AccID, CHARACTERID secondaryCharId);
+
+	CCharWheelTokenStore&	GetWheelStore() { return m_wheelStore; }
 
 
 public:

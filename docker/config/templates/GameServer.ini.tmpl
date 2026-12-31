@@ -27,6 +27,8 @@ Port = 40004
 
 [CONFIG]
 MaxConnection = ${DBO_GS_MAX_CONNECTION:-330}
+; Pending AcceptEx posted by NtlAcceptor. Default 64. "legacy" restores MaxConnection/20.
+AcceptPool = ${DBO_ACCEPT_POOL:-64}
 
 [TABLE]
 ; 0 = XML, 1 = Binary(rdf), 2 = Secured Binary(edf)
@@ -81,3 +83,9 @@ ZeniBonusRate = ${DBO_GS_ZENI_BONUS_RATE:-0}
 ZeniPartyBonusRate = ${DBO_GS_ZENI_PARTY_BONUS_RATE:-0}
 QuestExpRate = ${DBO_GS_QUEST_EXP_RATE:-0}
 QuestMoneyRate = ${DBO_GS_QUEST_MONEY_RATE:-0}
+
+[FEATURES]
+; Idle mob tick slicing. 0 = off (default). No activar en la linea base.
+TickSleepSlices = ${DBO_GS_TICK_SLEEP_SLICES:-0}
+; Estadisticas de tick cada 10 s. 0 = off (default). Fase 0: dejar 0 hasta autorizar el despliegue.
+TickStats = ${DBO_GS_TICK_STATS:-0}

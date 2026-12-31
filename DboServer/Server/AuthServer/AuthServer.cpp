@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
 //		Auth Server
 //-----------------------------------------------------------------------------------
 
@@ -10,6 +10,7 @@
 #include <cstdlib>
 
 Database* db_acc;
+Database* db_char;
 Database* db_log;
 
 
@@ -146,6 +147,62 @@ CClientSession*	CAuthServer::FindPlayer(ACCOUNTID AccID)
 	}
 
 	return it->second;
+}
+
+bool	CAuthServer::AddWheelPlayer(ACCOUNTID AccID, CHARACTERID secondaryCharId, CClientSession* session)
+{
+	sWHEEL_AUTH_BIND& rBind = m_map_WheelPlayers[AccID];
+	int nFree = -1;
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (rBind.aSession[i] == session)
+			return true;
+		if (rBind.aSession[i] != NULL && rBind.aCharId[i] == secondaryCharId)
+			return false;
+		if (rBind.aSession[i] == NULL && nFree < 0)
+			nFree = i;
+	}
+	if (nFree < 0)
+		return false;
+
+	rBind.aCharId[nFree] = secondaryCharId;
+	rBind.aSession[nFree] = session;
+	return true;
+}
+
+void	CAuthServer::DelWheelPlayer(ACCOUNTID AccID, CClientSession* session)
+{
+	auto it = m_map_WheelPlayers.find(AccID);
+	if (it == m_map_WheelPlayers.end())
+		return;
+
+	bool bAny = false;
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (it->second.aSession[i] == session || (session == NULL && it->second.aSession[i] != NULL))
+		{
+			it->second.aSession[i] = NULL;
+			it->second.aCharId[i] = INVALID_CHARACTERID;
+		}
+		if (it->second.aSession[i] != NULL)
+			bAny = true;
+	}
+	if (!bAny)
+		m_map_WheelPlayers.erase(it);
+}
+
+CClientSession*	CAuthServer::FindWheelPlayer(ACCOUNTID AccID, CHARACTERID secondaryCharId)
+{
+	auto it = m_map_WheelPlayers.find(AccID);
+	if (it == m_map_WheelPlayers.end())
+		return NULL;
+
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+	{
+		if (it->second.aSession[i] != NULL && it->second.aCharId[i] == secondaryCharId)
+			return it->second.aSession[i];
+	}
+	return NULL;
 }
 
 namespace
@@ -346,6 +403,8 @@ void CAuthServer::Run()
 		if (m_dwTickCount - m_dwQueryTaskRun >= 3) //execute every ~3ms
 		{
 			GetAccDB.QueryTaskRun();
+			if (db_char)
+				GetCharDB.QueryTaskRun();
 
 			m_dwQueryTaskRun = m_dwTickCount;
 		}
@@ -355,6 +414,7 @@ void CAuthServer::Run()
 			DWORD dwTickDiff = m_dwTickCount - m_dwLastTimeGameMainUpdated;
 
 			g_pServerInfoManager->TickProcess(dwTickDiff);
+			m_wheelStore.Tick();
 
 			m_dwLastTimeGameMainUpdated = m_dwTickCount;
 		}
@@ -452,6 +512,17 @@ int main(int argc, _TCHAR* argv[])
 	if (!accDbError.empty())
 	{
 		NTL_PRINT(PRINT_APP, "sql : account database initialization failed. Error: %s", accDbError.c_str());
+		Sleep(5000);
+		return 0;
+	}
+
+	// CONNECT TO CHARACTER DATABASE (lista de personajes de la cuenta; HC-27)
+	db_char = Database::CreateDatabaseInterface(1);
+	std::string charDbError = GetCharDB.Initialize(app.GetCharDatabaseHost(), app.GetCharDatabasePort(), app.GetCharDatabaseUser(),
+		app.GetCharDatabasePassword(), app.GetCharDatabaseName(), 5);
+	if (!charDbError.empty())
+	{
+		NTL_PRINT(PRINT_APP, "sql : character database initialization failed. Error: %s", charDbError.c_str());
 		Sleep(5000);
 		return 0;
 	}

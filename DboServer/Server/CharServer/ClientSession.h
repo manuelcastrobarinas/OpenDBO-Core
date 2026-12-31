@@ -40,6 +40,7 @@ public:
 	void						OnInvalid(CNtlPacket * pPacket);
 
 	void						SendCharServerReq(CNtlPacket * pPacket);
+	void						SendCharWheelLoginReq(CNtlPacket * pPacket);
 	void						SendCharLoadReq(CNtlPacket * pPacket);
 	void						SendCharCreateReq(CNtlPacket * pPacket);
 
