@@ -144,6 +144,7 @@ void CCharServerPassiveSession::Cm_CharWheelSecondaryLogin(CNtlPacket * pPacket,
 	res->secondaryCharId = req->secondaryCharId;
 	res->principalCharId = g_pSrvMgr->GetPrincipalCharId(req->accountId);
 	memcpy(res->abyAuthKey, abyNextAuthKey, sizeof(res->abyAuthKey));
+	memcpy(res->abyServerProof, abyServerProof, sizeof(res->abyServerProof));
 	packet.SetPacketLen(sizeof(sMC_CHAR_WHEEL_SECONDARY_LOGIN_RES));
 	app->Send(GetHandle(), &packet);
 }
