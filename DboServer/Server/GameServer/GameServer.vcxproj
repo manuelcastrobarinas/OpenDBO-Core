@@ -374,6 +374,8 @@
     <ClCompile Include="ClientSession.cpp" />
     <ClCompile Include="ChipFusion.cpp" />
     <ClCompile Include="CharWheelGame.cpp" />
+    <ClCompile Include="DefaultAlly.cpp" />
+    <ClCompile Include="DefaultAllyGame.cpp" />
     <ClCompile Include="CPlayer.cpp" />
     <ClCompile Include="PlayScriptControlFactoy.cpp" />
     <ClCompile Include="PlayScriptManager.cpp" />
@@ -1037,6 +1039,8 @@
     <ClInclude Include="ContainerActionPatternUnit.h" />
     <ClInclude Include="CPlayer.h" />
     <ClInclude Include="CharWheelGame.h" />
+    <ClInclude Include="DefaultAlly.h" />
+    <ClInclude Include="DefaultAllyGame.h" />
     <ClInclude Include="DojoManager.h" />
     <ClInclude Include="EndCondition.h" />
     <ClInclude Include="EndCondition_HimSelf_LPCheck.h" />

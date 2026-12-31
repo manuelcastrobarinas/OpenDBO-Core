@@ -59,6 +59,8 @@ void RegisterPacketHandler(void)
 
 	CNtlPacketHandler::Register(GU_GAME_ENTER_RES, PacketHandler_GSGameEnterRes);
 	CNtlPacketHandler::Register(GU_CHAR_WHEEL_TOKEN_RES, PacketHandler_GUCharWheelTokenRes);
+	CNtlPacketHandler::Register(GU_CHAR_WHEEL_DEFAULT_ALLY_RES, PacketHandler_GUCharWheelDefaultAllyRes);
+	CNtlPacketHandler::Register(GU_CHAR_WHEEL_DEFAULT_ALLY_NFY, PacketHandler_GUCharWheelDefaultAllyNfy);
 	CNtlPacketHandler::Register(GU_AVATAR_CHAR_INFO, PacketHandler_GSAvatarCharInfo);
 	CNtlPacketHandler::Register(GU_AVATAR_ITEM_INFO, PacketHandler_GSAvatarItemInfo);
 	CNtlPacketHandler::Register(GU_AVATAR_SKILL_INFO, PacketHandler_GSAvatarSkillInfo);
@@ -930,6 +932,8 @@ void UnRegisterPacketHandler(void)
 
 	CNtlPacketHandler::UnRegister(GU_GAME_ENTER_RES);
 	CNtlPacketHandler::UnRegister(GU_CHAR_WHEEL_TOKEN_RES);
+	CNtlPacketHandler::UnRegister(GU_CHAR_WHEEL_DEFAULT_ALLY_RES);
+	CNtlPacketHandler::UnRegister(GU_CHAR_WHEEL_DEFAULT_ALLY_NFY);
 	CNtlPacketHandler::UnRegister(GU_WAGUWAGUMACHINE_COIN_INFO);
 	CNtlPacketHandler::UnRegister(GU_EVENTCOIN_INFO);
 	CNtlPacketHandler::UnRegister(GU_AVATAR_CHAR_INFO);

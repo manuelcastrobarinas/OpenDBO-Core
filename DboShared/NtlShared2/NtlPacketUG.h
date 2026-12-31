@@ -354,6 +354,7 @@ enum eOPCODE_UG
 
 	UG_CHAR_WHEEL_TOKEN_REQ,			// rueda: principal asks Game for a secondary token
 	UG_CHAR_WHEEL_ENTER_SECONDARY_REQ,	// rueda: secondary enters the game server
+	UG_CHAR_WHEEL_DEFAULT_ALLY_REQ,		// rueda: invocar o cerrar aliado por defecto
 
 	UG_OPCODE_DUMMY,
 	UG_OPCODE_END = UG_OPCODE_DUMMY - 1
@@ -2016,8 +2017,16 @@ BYTE			abyAuthProof[NTL_MAX_SIZE_AUTH_KEY];
 BYTE			abyWheelToken[NTL_CHAR_WHEEL_TOKEN_SIZE];
 bool			bTutorialMode;
 END_PROTOCOL()
-	
+//------------------------------------------------------------------
+BEGIN_PROTOCOL(UG_CHAR_WHEEL_DEFAULT_ALLY_REQ)
+BYTE			bySlot;			// 1 izquierda, 2 derecha
+BYTE			byTemplate;		// 1 curandero, 2 tanque
+BYTE			byAction;		// 1 invocar, 0 cerrar
+END_PROTOCOL()
+
 #pragma pack()
+
+static_assert(sizeof(sUG_CHAR_WHEEL_DEFAULT_ALLY_REQ) == 5, "UG_CHAR_WHEEL_DEFAULT_ALLY_REQ debe medir 5 B");
 
 
 

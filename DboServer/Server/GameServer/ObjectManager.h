@@ -52,6 +52,7 @@ public:
 	CNpc*								GetNpc(HOBJECT hHandle);
 	CMonster*							GetMob(HOBJECT hHandle);
 	CSummonPet*							GetSummonPet(HOBJECT hHandle);
+	class CDefaultAlly*					GetDefaultAlly(HOBJECT hHandle);
 
 	//player
 	CPlayer*							FindByAccount(ACCOUNTID uiAccId);

@@ -31,7 +31,7 @@ public:
 
 private:
 
-	CNtlLinkList	m_objectList[OBJTYPE_LAST];
+	CNtlLinkList	m_objectList[MAX_OBJTYPE];
 
 };
 

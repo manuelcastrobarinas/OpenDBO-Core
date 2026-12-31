@@ -5,6 +5,7 @@
 #include "MobServerTable.h"
 #include "NpcServerTable.h"
 #include "SummonPet.h"
+#include "DefaultAlly.h"
 #include "NtlPacketGU.h"
 #include "TableContainerManager.h"
 #include "GameServer.h"
@@ -275,6 +276,7 @@ CGameObject* CObjectManager::CreateCharacter(eOBJTYPE objtype, CHARACTERID CharI
 		case OBJTYPE_NPC: {	ch = new CNpc;	} break;
 		case OBJTYPE_MOB: {	ch = new CMonster;	} break;
 		case OBJTYPE_SUMMON_PET: {	ch = new CSummonPet;	} break;
+		case OBJTYPE_DEFAULT_ALLY: {	ch = new CDefaultAlly;	} break;
 		case OBJTYPE_TOBJECT: {} break;
 		case OBJTYPE_DYNAMIC: {} break;
 
@@ -355,6 +357,11 @@ CCharacter* CObjectManager::GetChar(eOBJTYPE eObjType, HOBJECT hHandle)
 			return GetSummonPet(hHandle);
 		}
 		break;
+		case OBJTYPE_DEFAULT_ALLY:
+		{
+			return GetDefaultAlly(hHandle);
+		}
+		break;
 
 		default:
 		{
@@ -388,7 +395,18 @@ CMonster* CObjectManager::GetMob(HOBJECT hHandle)
 
 CSummonPet * CObjectManager::GetSummonPet(HOBJECT hHandle)
 {
-	return dynamic_cast<CSummonPet*>(GetObjectA(hHandle));
+	CGameObject* pObject = GetObjectA(hHandle);
+	if (!pObject || pObject->GetObjType() != OBJTYPE_SUMMON_PET)
+		return NULL;
+	return dynamic_cast<CSummonPet*>(pObject);
+}
+
+CDefaultAlly* CObjectManager::GetDefaultAlly(HOBJECT hHandle)
+{
+	CGameObject* pObject = GetObjectA(hHandle);
+	if (!pObject || pObject->GetObjType() != OBJTYPE_DEFAULT_ALLY)
+		return NULL;
+	return dynamic_cast<CDefaultAlly*>(pObject);
 }
 
 CPlayer* CObjectManager::FindByAccount(ACCOUNTID uiAccId)

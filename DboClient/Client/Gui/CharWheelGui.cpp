@@ -132,7 +132,7 @@ RwBool CCharWheelGui::Create(VOID)
 	StyleButton(m_pBtnClose2, L"Cerrar hueco");
 	m_pStatus2 = Label(m_pThis, 16, 204, 528, 36, COMP_TEXT_LEFT, COL_TEXT, 90, L"Vacio");
 
-	m_pHint = Label(m_pThis, 16, 248, 528, 96, COMP_TEXT_LEFT, COL_TEXT, 85, L"Alt abre o cierra. El principal es el del login. Seguimiento 10 m, teletransporte 35 m.");
+	m_pHint = Label(m_pThis, 16, 248, 528, 96, COMP_TEXT_LEFT, COL_TEXT, 85, L"Alt abre o cierra. Hueco vacio: curandero (izq) o tanque (der). charId real invoca secundario de la cuenta.");
 
 	m_pBtnClose = NTL_NEW gui::CButton(Rect(WND_W - 21, 6, 14, 14), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pBtnClose->AddSurfaceUp(CommonSurface("srfCloseBtnUp", 0, 0));
@@ -190,7 +190,7 @@ VOID CCharWheelGui::Refresh(VOID)
 	m_pStatus2->SetText(pWheel->GetSlotStatus(2));
 
 	WCHAR hint[512];
-	wcscpy_s(hint, L"Alt abre o cierra. El principal es el del login. Seguimiento 10 m, teletransporte 35 m. Personajes de esta cuenta:");
+	wcscpy_s(hint, L"Alt abre o cierra. Hueco vacio: curandero (izq) o tanque (der). Personajes de esta cuenta:");
 	int nOwned = 0;
 	CLobbyManager* pMgr = GetLobbyManager();
 	CLobby* pLobby = pMgr ? pMgr->GetLobby(pMgr->GetSelectedServerHandle()) : NULL;
@@ -208,14 +208,8 @@ VOID CCharWheelGui::Refresh(VOID)
 		}
 	}
 	if (nOwned < 2)
-		wcscat_s(hint, L" Esta cuenta no tiene otro personaje para invocar.");
+		wcscat_s(hint, L" (sin otro personaje; deja vacio para aliado por defecto).");
 	m_pHint->SetText(hint);
-
-	const BOOL bCanInvoke = (nOwned >= 2) ? TRUE : FALSE;
-	if (m_pBtnInvoke1)
-		m_pBtnInvoke1->Enable(bCanInvoke);
-	if (m_pBtnInvoke2)
-		m_pBtnInvoke2->Enable(bCanInvoke);
 }
 
 CHARACTERID CCharWheelGui::ReadCharId(gui::CInputBox* pBox)
@@ -228,14 +222,28 @@ CHARACTERID CCharWheelGui::ReadCharId(gui::CInputBox* pBox)
 VOID CCharWheelGui::OnClickInvoke1(gui::CComponent* pComponent)
 {
 	UNREFERENCED_PARAMETER(pComponent);
-	CCharWheelSession::GetInstance()->RequestSecondary(1, ReadCharId(m_pInput1));
+	CHARACTERID charId = ReadCharId(m_pInput1);
+	CCharWheelSession* pWheel = CCharWheelSession::GetInstance();
+	if (charId == 0 || charId == NTL_CHAR_WHEEL_DEFAULT_HEALER_ID)
+		pWheel->RequestDefaultAlly(1, NTL_CHAR_WHEEL_DEFAULT_HEALER);
+	else if (charId == NTL_CHAR_WHEEL_DEFAULT_TANK_ID)
+		pWheel->RequestDefaultAlly(1, NTL_CHAR_WHEEL_DEFAULT_TANK);
+	else
+		pWheel->RequestSecondary(1, charId);
 	Refresh();
 }
 
 VOID CCharWheelGui::OnClickInvoke2(gui::CComponent* pComponent)
 {
 	UNREFERENCED_PARAMETER(pComponent);
-	CCharWheelSession::GetInstance()->RequestSecondary(2, ReadCharId(m_pInput2));
+	CHARACTERID charId = ReadCharId(m_pInput2);
+	CCharWheelSession* pWheel = CCharWheelSession::GetInstance();
+	if (charId == 0 || charId == NTL_CHAR_WHEEL_DEFAULT_TANK_ID)
+		pWheel->RequestDefaultAlly(2, NTL_CHAR_WHEEL_DEFAULT_TANK);
+	else if (charId == NTL_CHAR_WHEEL_DEFAULT_HEALER_ID)
+		pWheel->RequestDefaultAlly(2, NTL_CHAR_WHEEL_DEFAULT_HEALER);
+	else
+		pWheel->RequestSecondary(2, charId);
 	Refresh();
 }
 

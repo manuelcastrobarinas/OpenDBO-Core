@@ -896,6 +896,23 @@ public:
 	HOBJECT						GetCurrentPetId() { return m_hPet; }
 
 /////////////////////////////////////////////////////////////////
+// DEFAULT ALLY (rueda, bloque A)
+private:
+	HOBJECT						m_ahDefaultAlly[2];
+	BYTE						m_abyDefaultAllyTemplate[2];
+	bool						m_abDefaultAllyWanted[2];
+
+public:
+	HOBJECT						GetDefaultAllyHandle(BYTE bySlot) const;
+	BYTE						GetDefaultAllyTemplate(BYTE bySlot) const;
+	bool						IsDefaultAllyWanted(BYTE bySlot) const;
+	void						SetDefaultAlly(BYTE bySlot, HOBJECT hAlly, BYTE byTemplate, bool bWanted);
+	void						SetDefaultAllyWanted(BYTE bySlot, bool bWanted);
+	void						ClearDefaultAllyHandle(BYTE bySlot, HOBJECT hAlly);
+	int							CountDefaultAllies() const;
+	void						SendDefaultAllyNfy(WORD wResultCode, BYTE bySlot, HOBJECT hAlly, BYTE byReason);
+
+/////////////////////////////////////////////////////////////////
 // SHENRON
 private:
 

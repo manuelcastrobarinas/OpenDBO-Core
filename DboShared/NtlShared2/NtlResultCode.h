@@ -14,7 +14,7 @@ enum eRESULTCODE
 	// Base ( 0 ~ 100 )
 	//-----------------------------------------------------------------
 	RESULT_SUCCESS = 0,
-	RESULT_FAIL,					// Àü¹ÝÀûÀÎ ½ÇÆÐ
+	RESULT_FAIL,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 	
 	RESULT_LAST,					//always last
 	//-----------------------------------------------------------------
@@ -23,24 +23,24 @@ enum eRESULTCODE
 	//-----------------------------------------------------------------
 	// Auth ( 100 ~ 199 )
 	//-----------------------------------------------------------------
-	AUTH_SUCCESS = 100,				// ÀÎÁõ¼­¹ö»óÀÇ ¸ðµç ¼º°ø
-	AUTH_FAIL,						// ÀÎÁõ¼­¹ö»óÀÇ Àü¹ÝÀûÀÎ ½ÇÆÐ
-	AUTH_VERSION_FAIL,              // ¹öÁ¯ ºÒÀÏÄ¡
-	AUTH_TOO_LONG_ACCOUNT,          // °èÁ¤ ÀÌ¸§ÀÇ ±æÀÌ°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù. 
-	AUTH_TOO_LONG_PASSWORD,         // ÆÐ½º¿öµåÀÇ ±æÀÌ°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù. 
-	AUTH_AUTHKEY_FAIL,              // ÀÎÁõÅ° ÀÎÁõÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	AUTH_USER_SAMENAME_EXIST,       // ÀÌ¹Ì °èÁ¤¸íÀÌ Á¸ÀçÇÕ´Ï´Ù. 
-	AUTH_WRONG_PASSWORD,            // ÆÐ½º¿öµå°¡ Æ²¸³´Ï´Ù. 
-	AUTH_USER_NOT_FOUND,            // °èÁ¤¸íÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	AUTH_USER_EXIST,                // ÀÌ¹Ì Á¢¼ÓÁßÀÔ´Ï´Ù.
-	AUTH_USER_EXIST_IN_CHARACTER_SERVER,		// Ä³¸¯ÅÍ ¼­¹ö¿¡ ÀÌ¹Ì Á¢¼ÓÁßÀÔ´Ï´Ù.
-	AUTH_DB_FAIL,					// DB ·Îµå ¿¡·¯
-	AUTH_NO_AVAILABLE_CHARACTER_SERVER,			// ÇöÀç Á¢¼Ó °¡´ÉÇÑ Ä³¸¯ÅÍ ¼­¹ö°¡ ¾ø½À´Ï´Ù.
-	AUTH_USER_BLOCK,				// °èÁ¤ÀÌ ºí·Ï µÇ¾ú½À´Ï´Ù. ÀÚ¼¼ÇÑ »çÇ×Àº È¨ÆäÀÌÁö¸¦ ¹®ÀÇÇÏ½Ê½Ã¿ä.
-	AUTH_USER_TEMPORARY_BLOCK,		// ¿î¿µÀÛ¾÷ÁßÀÌ¶ó Á¢¼ÓÇÏ½Ç ¼ö ¾ø½À´Ï´Ù. Àá½Ã ÈÄ Á¢¼ÓÀ» ½ÃµµÇØº¸½Ê½Ã¿ä.
-	AUTH_SERVER_LOCKED,							// ÇöÀç ¼­¹ö°¡ Àá±ä »óÅÂ¿©¼­ Á¢¼ÓÇÒ ¼ö ¾ø½À´Ï´Ù.
-	AUTH_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// ½Ã½ºÅÛ ¹®Á¦·Î ÀÛ¾÷À» Ã³¸®ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	AUTH_IP_BLOCK,					// ºí·ÏµÈ IP ÀÔ´Ï´Ù. (·Îºñ¿¡ ³ª¿À´Â ¸Þ½ÃÁö. È®ÀÎ ¹öÆ°)
+	AUTH_SUCCESS = 100,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	AUTH_FAIL,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	AUTH_VERSION_FAIL,              // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¡
+	AUTH_TOO_LONG_ACCOUNT,          // ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	AUTH_TOO_LONG_PASSWORD,         // ï¿½Ð½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	AUTH_AUTHKEY_FAIL,              // ï¿½ï¿½ï¿½ï¿½Å° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	AUTH_USER_SAMENAME_EXIST,       // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. 
+	AUTH_WRONG_PASSWORD,            // ï¿½Ð½ï¿½ï¿½ï¿½ï¿½å°¡ Æ²ï¿½ï¿½ï¿½Ï´ï¿½. 
+	AUTH_USER_NOT_FOUND,            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	AUTH_USER_EXIST,                // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	AUTH_USER_EXIST_IN_CHARACTER_SERVER,		// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	AUTH_DB_FAIL,					// DB ï¿½Îµï¿½ ï¿½ï¿½ï¿½ï¿½
+	AUTH_NO_AVAILABLE_CHARACTER_SERVER,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	AUTH_USER_BLOCK,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. ï¿½Ú¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	AUTH_USER_TEMPORARY_BLOCK,		// ï¿½î¿µï¿½Û¾ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ãµï¿½ï¿½Øºï¿½ï¿½Ê½Ã¿ï¿½.
+	AUTH_SERVER_LOCKED,							// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	AUTH_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	AUTH_IP_BLOCK,					// ï¿½ï¿½Ïµï¿½ IP ï¿½Ô´Ï´ï¿½. (ï¿½Îºï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Þ½ï¿½ï¿½ï¿½. È®ï¿½ï¿½ ï¿½ï¿½Æ°)
 
 	AUTH_CHAR_WHEEL_TOKEN_INVALID,			// rueda: token missing, unknown, revoked or already used
 	AUTH_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already issued or online
@@ -56,39 +56,39 @@ enum eRESULTCODE
 	//-----------------------------------------------------------------
 	// Character ( 200 ~ 300 )
 	//-----------------------------------------------------------------
-	CHARACTER_SUCCESS = 200,		// Ä³¸¯ÅÍ ¼­¹ö»óÀÇ ¸ðµç ¼º°ø
-	CHARACTER_FAIL,                 // Ä³¸¯ÅÍ ¼­¹ö»óÀÇ Àü¹ÝÀûÀÎ ½ÇÆÐ
-	CHARACTER_AUTHKEY_FAIL,         // ÀÎÁõÅ° ÀÎÁõÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	CHARACTER_TOO_LONG_NAME,		// Ä³¸¯ÅÍ¸íÀÇ ±æÀÌ°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù.
-	CHARACTER_TOO_SHORT_NAME,		// Ä³¸¯ÅÍ¸íÀÇ ±æÀÌ°¡ ³Ê¹« Âª½À´Ï´Ù.
-	CHARACTER_SAMENAME_EXIST,		// ÀÌ¹Ì Ä³¸¯ÅÍ¸íÀÌ Á¸ÀçÇÕ´Ï´Ù.
-	CHARACTER_COUNT_OVER,           // Ä³¸¯ÅÍ »ý¼º°¹¼ö°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù.
-	CHARACTER_NAME_NOT_EXIST,       // Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	CHARACTER_CREATE_VALUE_FAIL,	// Ä³¸¯ÅÍ »ý¼º °ªÀÌ Á¤È®ÇÏÁö ¾Ê½À´Ï´Ù. 
-	CHARACTER_USER_EXIST,           // ÀÌ¹Ì Á¢¼ÓÁßÀÔ´Ï´Ù.
-	CHARACTER_USER_EXIST_IN_GAME_SERVER,		// °ÔÀÓ ¼­¹ö¿¡ ÀÌ¹Ì ÇÃ·¹ÀÌÁßÀÎ Ä³¸¯ÅÍ°¡ ÀÖ½À´Ï´Ù.
-	CHARACTER_USER_ITEM_CREATE_FAIL,// Ä³¸¯ÅÍ ¾ÆÀÌÅÛ »ý¼ºÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù. 
-	CHARACTER_USER_SKILL_CREATE_FAIL,			// Ä³¸¯ÅÍ ½ºÅ³ »ý¼ºÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	CHARACTER_USER_QUICK_SLOT_CREATE_FAIL,		// Ä³¸¯ÅÍ Äü½½·ÔÀ» ÃÊ±âÈ­ÇÏÁö ¸øÇß½À´Ï´Ù.
-	CHARACTER_DB_QUERY_FAIL, // Ä³¸¯ÅÍ ¼­¹ö¿¡¼­ DB Äõ¸®°¡ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	CHARACTER_WRONG_SERVER_FARM_SELECTED,		// Àß¸øµÈ ¼­¹ö¸¦ ¼±ÅÃÇÏ¿´½À´Ï´Ù.
-	CHARACTER_USER_BLOCK,			// Ä³¸¯ÅÍ°¡ ºí·Ï µÇ¾ú½À´Ï´Ù. ÀÚ¼¼ÇÑ »çÇ×Àº È¨ÆäÀÌÁö¸¦ ¹®ÀÇÇÏ½Ê½Ã¿ä.
-	CHARACTER_BLOCK_STRING_INCLUDED, // ºÎÀûÇÕÇÑ ½ºÆ®¸µÀÌ Æ÷ÇÔµÇ¾î ÀÖ½À´Ï´Ù.
-	CHARACTER_TEMPORARY_BLOCK,		// ¿î¿µÀÛ¾÷ÁßÀÌ¶ó Á¢¼ÓÇÏ½Ç ¼ö ¾ø½À´Ï´Ù. Àá½Ã ÈÄ Á¢¼ÓÀ» ½ÃµµÇØº¸½Ê½Ã¿ä.
+	CHARACTER_SUCCESS = 200,		// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	CHARACTER_FAIL,                 // Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	CHARACTER_AUTHKEY_FAIL,         // ï¿½ï¿½ï¿½ï¿½Å° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_TOO_LONG_NAME,		// Ä³ï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_TOO_SHORT_NAME,		// Ä³ï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê¹ï¿½ Âªï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_SAMENAME_EXIST,		// ï¿½Ì¹ï¿½ Ä³ï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	CHARACTER_COUNT_OVER,           // Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_NAME_NOT_EXIST,       // Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_CREATE_VALUE_FAIL,	// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È®ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½. 
+	CHARACTER_USER_EXIST,           // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	CHARACTER_USER_EXIST_IN_GAME_SERVER,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_USER_ITEM_CREATE_FAIL,// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	CHARACTER_USER_SKILL_CREATE_FAIL,			// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_USER_QUICK_SLOT_CREATE_FAIL,		// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_DB_QUERY_FAIL, // Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ DB ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_WRONG_SERVER_FARM_SELECTED,		// ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_USER_BLOCK,			// Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. ï¿½Ú¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	CHARACTER_BLOCK_STRING_INCLUDED, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ÔµÇ¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_TEMPORARY_BLOCK,		// ï¿½î¿µï¿½Û¾ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ãµï¿½ï¿½Øºï¿½ï¿½Ê½Ã¿ï¿½.
 	CHARACTER_AUTHKEY_MISMATCH,
 	CHARACTER_AUTHKEY_CREATE_FAIL,
 	CHARACTER_AUTHKEY_NOT_FOUND,
-	CHARACTER_DELETE_GUILD_LEADER_FAIL,			// ±æµå¸®´õ´Â Ä³¸¯À» Áö¿ï ¼ö ¾ø½À´Ï´Ù.
-	CHARACTER_DELETE_BUDOKAI_REGISTER_FAIL,		// ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ ½ÅÃ»Áß ÀÏ¶§´Â Ä³¸¯ÅÍ¸¦ »èÁ¦ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	CHARACTER_SERVER_LOCKED,					// ÇöÀç ¼­¹ö°¡ Àá±ä »óÅÂ¿©¼­ Á¢¼ÓÇÒ ¼ö ¾ø½À´Ï´Ù.
-	CHARACTER_DISCONNECTED_FORCEDLY,			// Á¦Àç·Î ÀÎÇØ °­Á¦·Î Á¢¼ÓÀÌ Á¾·áµÇ¾ú½À´Ï´Ù.
-	CHARACTER_DISCONNECTED_TEMPORARILY,			// ¿î¿µÀÚ¿¡ ÀÇÇÏ¿© ÀÏ½ÃÀûÀ¸·Î ·Î±×¾Æ¿ô Ã³¸®°¡ µÇ¾ú½À´Ï´Ù.
-	CHARACTER_RACE_NOT_ALLOWED,					// Çã¿ëµÇÁö ¾ÊÀº Á¾Á· ÀÔ´Ï´Ù.
+	CHARACTER_DELETE_GUILD_LEADER_FAIL,			// ï¿½ï¿½å¸®ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_DELETE_BUDOKAI_REGISTER_FAIL,		// Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½Ï¶ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½Í¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_SERVER_LOCKED,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_DISCONNECTED_FORCEDLY,			// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_DISCONNECTED_TEMPORARILY,			// ï¿½î¿µï¿½Ú¿ï¿½ ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Î±×¾Æ¿ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	CHARACTER_RACE_NOT_ALLOWED,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
 
-	CHARACTER_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// ½Ã½ºÅÛ ¹®Á¦·Î ÀÛ¾÷À» Ã³¸®ÇÒ ¼ö ¾ø½À´Ï´Ù.
+	CHARACTER_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 	CHARACTER_USER_SHOULD_WAIT_FOR_CONNECT,
-	CHARACTER_SERVER_IS_UNDER_CONSTRUCTION,					// ¼­¹ö Á¡°Ë Áß ÀÔ´Ï´Ù.
-	CHARACTER_DELETE_CHAR_FAIL,					// Ä³¸¯ÅÍ »èÁ¦¿¡ ½ÇÆÐÇß½À´Ï´Ù.
+	CHARACTER_SERVER_IS_UNDER_CONSTRUCTION,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	CHARACTER_DELETE_CHAR_FAIL,					// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
 
 	//new
 	CHARACTER_NO_PREMIUM_SLOT,
@@ -109,75 +109,75 @@ enum eRESULTCODE
 	//-----------------------------------------------------------------
 	// Community ( 300 ~ 400 )
 	//-----------------------------------------------------------------
-	CHAT_SUCCESS = 300,				// Ä¿¹Â´ÏÆ¼ ¼­¹ö »óÀÇ ¸ðµç ¼º°ø
-	COMMUNITY_FAIL,												// Ä¿¹Â´ÏÆ¼ ¼­¹ö »óÀÇ Àü¹ÝÀûÀÎ ½ÇÆÐ
+	CHAT_SUCCESS = 300,				// Ä¿ï¿½Â´ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	COMMUNITY_FAIL,												// Ä¿ï¿½Â´ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
-	COMMUNITY_INVALID_AUTH_KEY,									// ÀÎÁõÅ° ÀÎÁõÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	COMMUNITY_ALREADY_IN_SERVER,								// ÀÌ¹Ì Á¢¼ÓÁßÀÔ´Ï´Ù.  
-	COMMUNITY_DISCONNECTED_FORCEDLY,							// Á¦Àç·Î ÀÎÇØ °­Á¦·Î Á¢¼ÓÀÌ Á¾·áµÇ¾ú½À´Ï´Ù.
-	COMMUNITY_DISCONNECTED_TEMPORARILY,							// ¿î¿µÀÚ¿¡ ÀÇÇÏ¿© ÀÏ½ÃÀûÀ¸·Î ·Î±×¾Æ¿ô Ã³¸®°¡ µÇ¾ú½À´Ï´Ù.
-	COMMUNITY_COMMON_SYSTEM_ERROR,								// Ä¿¹Â´ÏÆ¼ ½Ã½ºÅÛ ¿¡·¯ÀÔ´Ï´Ù.
-	COMMUNITY_COMMON_NO_SUCH_A_TARGET,							// ´ë»óÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_COMMON_TARGET_IS_NOT_YOUR_GUILD_MEMBER,			// ´ë»óÀÌ ´ç½ÅÀÇ ±æµå¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_COMMON_NEED_MORE_TIME_TO_DO_IT,					// Àá½Ã ÈÄ¿¡ ´Ù½Ã ½ÃµµÇÏ½Ê½Ã¿À.
-	COMMUNITY_PARTY_LEADER_DOESNT_EXIST,						// ¸®´õ°¡ Ä¿¹Â´ÏÆ¼ ¼­¹ö¿¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_PARTY_SAME_PARTYID_ALREADY_EXIST,					// °°Àº IDÀÇ ÆÄÆ¼°¡ ÀÌ¹Ì Á¸ÀçÇÕ´Ï´Ù.
-	COMMUNITY_PARTY_NO_SUCH_A_PARTY,							// Á¸ÀçÇÏÁö ¾Ê´Â ÆÄÆ¼ÀÔ´Ï´Ù.
-	COMMUNITY_PARTY_MEMBER_ALREADY_EXIST,						// ÀÌ¹Ì ÆÄÆ¼¿¡ Á¸ÀçÇÏ´Â ¸â¹öÀÔ´Ï´Ù.
-	COMMUNITY_PARTY_NO_SUCH_A_MEMBER,							// Á¸ÀçÇÏÁö ¾Ê´Â ¸â¹öÀÔ´Ï´Ù.
-	COMMUNITY_GUILD_CREATOR_NOT_FOUND,							// ±æµå »ý¼ºÀ» ¿äÃ»ÇÑ ÇÃ·¹ÀÌ¾î¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_GUILD_MEMBER_CANT_HAVE_MORE_GUILD,			// ±æµå¿¡ °¡ÀÔÇÑ »ç¶÷Àº ´Ù¸¥ ±æµå¿¡ Áßº¹ÇØ¼­ °¡ÀÔÇÒ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_NEED_MORE_PARTY_MEMBER_FOR_NEW_GUILD,		// ±æµå »ý¼ºÀ» À§ÇØ¼­´Â ÆÄÆ¼¿øÀÌ ´õ ÇÊ¿äÇÕ´Ï´Ù.
-	COMMUNITY_GUILD_YOU_DONT_BELONG_TO_GUILD,					// ±æµå¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_GUILD_YOU_ARE_NOT_GUILD_MASTER,					// ´ç½ÅÀº ±æµå ¸¶½ºÅÍ°¡ ¾Æ´Õ´Ï´Ù.
-	COMMUNITY_GUILD_GUILD_IS_BEING_DISBANDED,					// ±æµå°¡ ÇØÃ¼ »óÅÂÀÔ´Ï´Ù.
-	COMMUNITY_GUILD_GUILD_IS_NOT_BEING_DISBANDED,				// ±æµå°¡ ÇØÃ¼ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	COMMUNITY_GUILD_YOU_DONT_HAVE_RIGHT_TO_INVITE,				// ±æµå¿øÀ» ÃÊ´ëÇÒ ¼ö ÀÖ´Â ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_TARGET_IS_ALREADY_IN_A_GUILD,				// »ó´ë°¡ ÀÌ¹Ì ±æµå¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.
-	COMMUNITY_GUILD_TARGET_ALREADY_HAS_INVITATION,				// »ó´ë¹æÀÌ ÀÌ¹Ì ±æµå ÃÊ´ë¸¦ ¹ÞÀº »óÅÂÀÔ´Ï´Ù.
-	COMMUNITY_GUILD_YOU_HAVE_NO_INVITATION,						// ´ç½ÅÀº ±æµå·ÎºÎÅÍ ÃÊ´ë¸¦ ¹ÞÀº »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	COMMUNITY_COMMON_NO_SUCH_A_GUILD,							// ±æµå°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_GUILD_YOU_ARE_ALREADY_IN_A_GUILD,					// ÀÌ¹Ì ±æµå¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.
-	COMMUNITY_GUILD_MAX_NUMBER_OF_MEMBERS,						// ±æµå´Â ´õ ÀÌ»ó »õ ±æµå¿øÀ» ¹ÞÀ» ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_LEADER_CANT_LEAVE,							// ±æµå ¸¶½ºÅÍ´Â ±æµå¸¦ Å»ÅðÇÒ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_YOU_DONT_HAVE_RIGHT_TO_KICK_OUT,			// ±æµå¿øÀ» °­Á¦·Î Å»Åð½ÃÅ³ ¼ö ÀÖ´Â ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_CANT_KICK_YOURSELF_OUT,						// ÀÚ½ÅÀ» °­Á¦·Î Å»Åð½ÃÅ³ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_TRIED_TO_APPOINT_YOURSELF,					// ÀÚ±â ÀÚ½Å¿¡ ´ëÇØ¼­´Â ÀÓ¸í ±â´ÉÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_TARGET_IS_ALREADY_SECOND_MASTER,			// ´ë»óÀÌ ÀÌ¹Ì Second MasterÀÔ´Ï´Ù.
-	COMMUNITY_GUILD_MAX_NUMBER_OF_SECOND_MASTERS,				// ±æµå´Â ´õ ÀÌ»ó »õ Second Master¸¦ ÀÓ¸íÇÒ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_TARGET_IS_NOT_SECOND_MASTER,				// ´ë»óÀÌ ±æµåÀÇ Second Master°¡ ¾Æ´Õ´Ï´Ù.
-	COMMUNITY_GUILD_FUNCTION_NOT_FOUND,							// ÇØ´ç ±â´ÉÀ» »ç¿ë ÇÒ ¼ö ÀÖ´Â ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_BANK_USING_NOW,								// ±æµå Ã¢°í¸¦ ´Ù¸¥ »ç¶÷ÀÌ »ç¿ë Áß ÀÔ´Ï´Ù. Á¶±Ý µÚ¿¡ ´Ù½Ã ½Ãµµ ÇØÁÖ¼¼¿ä.	
-	COMMUNITY_FRIEND_CHAR_NOT_FOUND,							// ÇØ´çÄ³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_FRIEND_CHAR_ARLEADY_ADDED,						// ÀÌ¹Ì µî·Ï µÈ Ä³¸¯ÀÔ´Ï´Ù.
-	COMMUNITY_FRIEND_MAX_COUNT_OVER,							// µî·Ï°¡´É Ä£±¸ °¹¼ö¸¦ ÃÊ°ú Çß½À´Ï´Ù.
-	COMMUNITY_FRIEND_CHAR_EXIST,								// Ä£±¸¸ñ·Ï¿¡ Á¸ÀçÇÏ´Â Ä³¸¯ÀÔ´Ï´Ù.
-	COMMUNITY_FRIEND_BLACK_CHAR_EXIST,							// Black List ¸ñ·Ï¿¡ Á¸ÀçÇÏ´Â Ä³¸¯ÀÔ´Ï´Ù.
-	COMMUNITY_FRIEND_SELF_FAIL,									// ÀÚ±â ÀÚ½ÅÀº Ãß°¡ ÇÒ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_RANK_BATTLE_LIST_NOT_FOUND,						// ·©Å©¹èÆ² ¸®½ºÆ®¿¡ ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_BANK_QUERY,									// ±æµå Ã¢°íÀÇ DB Ã³¸®ÁßÀÔ´Ï´Ù. Àá½ÃÈÄ ´Ù½Ã ½ÃµµÇÏ¼¼¿ä!
-	COMMUNITY_GUILD_BANK_CLOSED,								// ±æµå Ã¢°í°¡ ´ÝÇû½À´Ï´Ù.
-	COMMUNITY_GUILD_KICKOUT,									// ±æµå¿¡¼­ Ãß¹æ ´çÇß½À´Ï´Ù.
-	COMMUNITY_GUILD_LEAVE,										// ±æµå¿¡¼­ Å»Åð Çß½À´Ï´Ù.
-	COMMUNITY_TMQ_CHAR_NOT_FOUND,								// ÇØ´ç Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_TMQ_DATA_NOT_FOUND,								// ÇØ´ç µ¥ÀÌÅÍ°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_DOJO_MAKE_FAIL,									// µµÀå ¸¸µé±â¿¡ ½ÇÆÐÇß½À´Ï´Ù.
-	COMMUNITY_DOJO_DEL_FAIL,									// µµÀå »èÁ¦¿¡ ½ÇÆÐÇß½À´Ï´Ù.
-	COMMUNITY_DOJO_FIND_FAIL,									// µµÀå Ã£±â¿¡ ½ÇÆÐÇß½À´Ï´Ù.
-	COMMUNITY_DOJO_SCRAMBLE_ARLEADY_HAVE,						// µµÀå ÀïÅ»Àü ½ÅÃ»ÀÚ°¡ ÀÌ¹Ì ÀÖ½À´Ï´Ù.
-	COMMUNITY_DOJO_SCRAMBLE_WAIT,								// µµÀå ÀïÅ»Àü ½ÅÃ»À» Àá½ÃÈÄ ´Ù½Ã ½ÃµµÇØÁÖ½Ê½Ã¿ä.
-	COMMUNITY_DOJO_SCRAMBLE_REJECT_FAIL_FOR_BANK_USE,			// Ã¢°íÀÌ¿ëÁß¿¡ µµÀå ÀïÅ»Àü ½ÅÃ»°ÅºÎ°¡ ºÒ°¡´ÉÇÕ´Ï´Ù.  
-	COMMUNITY_DOJO_SCRAMBLE_REJECT_FAIL_SECOND,					// µµÀå ÀïÅ»Àü °ÅºÎ´Â ÇÑ¹ø¸¸ °¡´ÉÇÕ´Ï´Ù. 
-	COMMUNITY_DOJO_SEED_ALREADY_SETTING,						// ÀÌ¹Ì ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ ½Ãµå°ªµî·ÏÀÌ µÇ¾îÀÖ½À´Ï´Ù. »èÁ¦ÈÄ ´Ù½Ã µî·ÏÇÏ¼¼¿ä.
-	COMMUNITY_DOJO_SEED_NAME_FAIL,								// ÇØ´ç Ä³¸¯ÀÌ ¾ø°Å³ª Àß¸øµÇ¾ú½À´Ï´Ù.
-	COMMUNITY_DOJO_SEED_NOT_SET,								// ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ ½Ãµå°ªµî·ÏÀÌ µÇ¾îÀÖÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_DOJO_NON_EXISTING_FUNCTION,						// ÇØ´ç ±ÇÇÑÀÌ ¾ø½À´Ï´Ù. 
-	COMMUNITY_DOJO_YOU_ARE_NOT_OWNNER,							// µµÀå¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
-	COMMUNITY_GUILD_FIND_FAIL,									// ±æµå Ã£±â¿¡ ½ÇÆÐÇß½À´Ï´Ù.
-	COMMUNITY_DOJO_BANK_ZENNY_NOT_ENOUGH,						// Ã¢°í Á¦´Ï°¡ ºÎÁ·ÇÕ´Ï´Ù.
-	COMMUNITY_GUILD_DISBANDE_FAIL_FOR_DOJO,						// µµÀå¿¡ ¼ÓÇÑ ±æµå´Â »èÁ¦ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_GUILD_DISBANDE_FAIL_FOR_DOJO_SCRAMBLE,			// µµÀå ÀïÅ»ÀüÁß¿¡´Â »èÁ¦ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	COMMUNITY_DOJO_SCRAMBLE_FAIL_FOR_BEING_DISBANDED,			// ±æµå°¡ ÇØÃ¼ »óÅÂ¿¡¼± µµÀåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.
+	COMMUNITY_INVALID_AUTH_KEY,									// ï¿½ï¿½ï¿½ï¿½Å° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_ALREADY_IN_SERVER,								// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.  
+	COMMUNITY_DISCONNECTED_FORCEDLY,							// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DISCONNECTED_TEMPORARILY,							// ï¿½î¿µï¿½Ú¿ï¿½ ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Î±×¾Æ¿ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_COMMON_SYSTEM_ERROR,								// Ä¿ï¿½Â´ï¿½Æ¼ ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_COMMON_NO_SUCH_A_TARGET,							// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_COMMON_TARGET_IS_NOT_YOUR_GUILD_MEMBER,			// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_COMMON_NEED_MORE_TIME_TO_DO_IT,					// ï¿½ï¿½ï¿½ ï¿½Ä¿ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	COMMUNITY_PARTY_LEADER_DOESNT_EXIST,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä¿ï¿½Â´ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_PARTY_SAME_PARTYID_ALREADY_EXIST,					// ï¿½ï¿½ï¿½ï¿½ IDï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	COMMUNITY_PARTY_NO_SUCH_A_PARTY,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½Æ¼ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_PARTY_MEMBER_ALREADY_EXIST,						// ï¿½Ì¹ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_PARTY_NO_SUCH_A_MEMBER,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_GUILD_CREATOR_NOT_FOUND,							// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾î¸¦ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_GUILD_MEMBER_CANT_HAVE_MORE_GUILD,			// ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½ ï¿½ï¿½å¿¡ ï¿½ßºï¿½ï¿½Ø¼ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_NEED_MORE_PARTY_MEMBER_FOR_NEW_GUILD,		// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½.
+	COMMUNITY_GUILD_YOU_DONT_BELONG_TO_GUILD,					// ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_YOU_ARE_NOT_GUILD_MASTER,					// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Í°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	COMMUNITY_GUILD_GUILD_IS_BEING_DISBANDED,					// ï¿½ï¿½å°¡ ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_GUILD_GUILD_IS_NOT_BEING_DISBANDED,				// ï¿½ï¿½å°¡ ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	COMMUNITY_GUILD_YOU_DONT_HAVE_RIGHT_TO_INVITE,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_TARGET_IS_ALREADY_IN_A_GUILD,				// ï¿½ï¿½ë°¡ ï¿½Ì¹ï¿½ ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_TARGET_ALREADY_HAS_INVITATION,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ ï¿½Ê´ë¸¦ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_GUILD_YOU_HAVE_NO_INVITATION,						// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Îºï¿½ï¿½ï¿½ ï¿½Ê´ë¸¦ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	COMMUNITY_COMMON_NO_SUCH_A_GUILD,							// ï¿½ï¿½å°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_YOU_ARE_ALREADY_IN_A_GUILD,					// ï¿½Ì¹ï¿½ ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_MAX_NUMBER_OF_MEMBERS,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ì»ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_LEADER_CANT_LEAVE,							// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Í´ï¿½ ï¿½ï¿½å¸¦ Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_YOU_DONT_HAVE_RIGHT_TO_KICK_OUT,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½ï¿½Å³ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_CANT_KICK_YOURSELF_OUT,						// ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½ï¿½Å³ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_TRIED_TO_APPOINT_YOURSELF,					// ï¿½Ú±ï¿½ ï¿½Ú½Å¿ï¿½ ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ ï¿½Ó¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_TARGET_IS_ALREADY_SECOND_MASTER,			// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ Second Masterï¿½Ô´Ï´ï¿½.
+	COMMUNITY_GUILD_MAX_NUMBER_OF_SECOND_MASTERS,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ì»ï¿½ ï¿½ï¿½ Second Masterï¿½ï¿½ ï¿½Ó¸ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_TARGET_IS_NOT_SECOND_MASTER,				// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ Second Masterï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	COMMUNITY_GUILD_FUNCTION_NOT_FOUND,							// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_BANK_USING_NOW,								// ï¿½ï¿½ï¿½ Ã¢ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ ï¿½Ú¿ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ ï¿½ï¿½ï¿½Ö¼ï¿½ï¿½ï¿½.	
+	COMMUNITY_FRIEND_CHAR_NOT_FOUND,							// ï¿½Ø´ï¿½Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_FRIEND_CHAR_ARLEADY_ADDED,						// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_FRIEND_MAX_COUNT_OVER,							// ï¿½ï¿½Ï°ï¿½ï¿½ï¿½ Ä£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_FRIEND_CHAR_EXIST,								// Ä£ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ Ä³ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_FRIEND_BLACK_CHAR_EXIST,							// Black List ï¿½ï¿½Ï¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ Ä³ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	COMMUNITY_FRIEND_SELF_FAIL,									// ï¿½Ú±ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ ï¿½Ò¼ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_RANK_BATTLE_LIST_NOT_FOUND,						// ï¿½ï¿½Å©ï¿½ï¿½Æ² ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_BANK_QUERY,									// ï¿½ï¿½ï¿½ Ã¢ï¿½ï¿½ï¿½ï¿½ DB Ã³ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï¼ï¿½ï¿½ï¿½!
+	COMMUNITY_GUILD_BANK_CLOSED,								// ï¿½ï¿½ï¿½ Ã¢ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_KICKOUT,									// ï¿½ï¿½å¿¡ï¿½ï¿½ ï¿½ß¹ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_LEAVE,										// ï¿½ï¿½å¿¡ï¿½ï¿½ Å»ï¿½ï¿½ ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_TMQ_CHAR_NOT_FOUND,								// ï¿½Ø´ï¿½ Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_TMQ_DATA_NOT_FOUND,								// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Í°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_MAKE_FAIL,									// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½â¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_DEL_FAIL,									// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_FIND_FAIL,									// ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½â¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_SCRAMBLE_ARLEADY_HAVE,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½Ú°ï¿½ ï¿½Ì¹ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_SCRAMBLE_WAIT,								// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½ï¿½ï¿½Ö½Ê½Ã¿ï¿½.
+	COMMUNITY_DOJO_SCRAMBLE_REJECT_FAIL_FOR_BANK_USE,			// Ã¢ï¿½ï¿½ï¿½Ì¿ï¿½ï¿½ß¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ÅºÎ°ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.  
+	COMMUNITY_DOJO_SCRAMBLE_REJECT_FAIL_SECOND,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ÅºÎ´ï¿½ ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. 
+	COMMUNITY_DOJO_SEED_ALREADY_SETTING,						// ï¿½Ì¹ï¿½ Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½Ãµå°ªï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½Ö½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.
+	COMMUNITY_DOJO_SEED_NAME_FAIL,								// ï¿½Ø´ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Å³ï¿½ ï¿½ß¸ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_SEED_NOT_SET,								// Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½Ãµå°ªï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_NON_EXISTING_FUNCTION,						// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	COMMUNITY_DOJO_YOU_ARE_NOT_OWNNER,							// ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_FIND_FAIL,									// ï¿½ï¿½ï¿½ Ã£ï¿½â¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_BANK_ZENNY_NOT_ENOUGH,						// Ã¢ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	COMMUNITY_GUILD_DISBANDE_FAIL_FOR_DOJO,						// ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_GUILD_DISBANDE_FAIL_FOR_DOJO_SCRAMBLE,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å»ï¿½ï¿½ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	COMMUNITY_DOJO_SCRAMBLE_FAIL_FOR_BEING_DISBANDED,			// ï¿½ï¿½å°¡ ï¿½ï¿½Ã¼ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 	COMMUNITY_GUILD_INVITE_FAIL_FOR_BEING_SCRAMBLE,
 	COMMUNITY_RANK_BATTLE_NO_REMAIN_COUNT,
 	COMMUNITY_RANK_BATTLE_COUNT_ALREADY_FLUSHED,
@@ -191,12 +191,12 @@ enum eRESULTCODE
 	//-----------------------------------------------------------------
 	// Query ( 400 ~ 500 )
 	//-----------------------------------------------------------------
-	QUERY_SUCCESS = 400,			// Äõ¸®¼­¹ö »óÀÇ ¸ðµç ¼º°ø
-	QUERY_FAIL,						// Äõ¸®¼­¹ö »óÀÇ Àü¹ÝÀûÀÎ ½ÇÆÐ
+	QUERY_SUCCESS = 400,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	QUERY_FAIL,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
 	QUERY_CANNOT_FIND_SQLUNIT,		// Can not find SQL Unit
-	QUERY_EXECUTE_FAIL,				// Äõ¸® ½ÇÇà ½ÇÆÐ
-	QUERY_STORE_FAIL,				// Äõ¸® ½ÇÇà ½ÇÆÐ
+	QUERY_EXECUTE_FAIL,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	QUERY_STORE_FAIL,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 	
 
 	//-----------------------------------------------------------------
@@ -205,187 +205,187 @@ enum eRESULTCODE
 	//-----------------------------------------------------------------
 	// Game ( 500 ~ )
 	//-----------------------------------------------------------------
-	GAME_SUCCESS = 500,				// °ÔÀÓ¼­¹ö »óÀÇ ¸ðµç ¼º°ø
-	GAME_FAIL,						// °ÔÀÓ¼­¹ö »óÀÇ Àü¹ÝÀûÀÎ ½ÇÆÐ
+	GAME_SUCCESS = 500,				// ï¿½ï¿½ï¿½Ó¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_FAIL,						// ï¿½ï¿½ï¿½Ó¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
-	GAME_DB_CHAR_DATA_LOAD_FAIL,	// Ä³¸¯ÅÍ µ¥ÀÌÅ¸ ·Îµù¿¡ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	GAME_DB_CHAR_NOT_FOUND,			// ÇØ´çÇÏ´Â Ä³¸¯Å¸ µ¥ÀÌÅ¸°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
+	GAME_DB_CHAR_DATA_LOAD_FAIL,	// Ä³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Å¸ ï¿½Îµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_DB_CHAR_NOT_FOUND,			// ï¿½Ø´ï¿½ï¿½Ï´ï¿½ Ä³ï¿½ï¿½Å¸ ï¿½ï¿½ï¿½ï¿½Å¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_INVALID_AUTH_KEY,			// ÀÎÁõÅ° ÀÎÁõÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	GAME_USER_EXIST,				// ÀÌ¹Ì Á¢¼ÓÁßÀÔ´Ï´Ù.
-	GAME_SERVER_LOCKED,				// ÇöÀç ¼­¹ö°¡ Àá±ä »óÅÂ¿©¼­ Á¢¼ÓÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_WRONG_SERVER_CHANNEL_HAS_BEEN_SPECIFIED,			// Àß¸øµÈ ¼­¹ö Ã¤³ÎÀ» ¼±ÅÃÇÏ¿´½À´Ï´Ù.
+	GAME_INVALID_AUTH_KEY,			// ï¿½ï¿½ï¿½ï¿½Å° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_USER_EXIST,				// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SERVER_LOCKED,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_WRONG_SERVER_CHANNEL_HAS_BEEN_SPECIFIED,			// ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¤ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
 	GAME_CHAR_IS_WRONG_STATE,		//I can not do it now
 	GAME_INPUT_PARAMETER_WRONG,		// Invalid input.
 
 	GAME_TARGET_IS_WRONG_STATE,		// Target is not in proper state.
-	GAME_TARGET_NOT_FOUND,			// ´ë»óÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_TARGET_TOO_FAR,			// ´ë»ó°úÀÇ °Å¸®°¡ ³Ê¹« ¸Ù´Ï´Ù.
-	GAME_TARGET_TOO_CLOSE,			// ´ë»ó°úÀÇ °Å¸®°¡ ³Ê¹« °¡±õ½À´Ï´Ù.
-	GAME_TARGET_HAS_NOT_FUNCTION,	// ´ë»óÀº ÇØ´ç ±â´ÉÀ» Áö¿øÇÏÁö ¾Ê½À´Ï´Ù.
+	GAME_TARGET_NOT_FOUND,			// ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TARGET_TOO_FAR,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Å¸ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½Ù´Ï´ï¿½.
+	GAME_TARGET_TOO_CLOSE,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Å¸ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TARGET_HAS_NOT_FUNCTION,	// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_DISCONNECTED_FORCEDLY,							// Á¦Àç·Î ÀÎÇØ °­Á¦·Î Á¢¼ÓÀÌ Á¾·áµÇ¾ú½À´Ï´Ù.
-	GAME_DISCONNECTED_TEMPORARILY,						// ¿î¿µÀÚ¿¡ ÀÇÇÏ¿© ÀÏ½ÃÀûÀ¸·Î ·Î±×¾Æ¿ô Ã³¸®°¡ µÇ¾ú½À´Ï´Ù.
+	GAME_DISCONNECTED_FORCEDLY,							// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_DISCONNECTED_TEMPORARILY,						// ï¿½î¿µï¿½Ú¿ï¿½ ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Î±×¾Æ¿ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_COMMON_YOU_ARE_NOT_IN_A_PARTY,					// ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_COMMON_YOU_ARE_NOT_A_PARTY_LEADER,				// ÆÄÆ¼ ¸®´õ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_COMMON_ZENNY_CANT_BE_USED_RIGHT_NOW,			// ÀÏ½ÃÀûÀ¸·Î Á¦´Ï¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â »óÈ²ÀÔ´Ï´Ù. Àá½Ã ÈÄ ´Ù½Ã ½ÃµµÇÏ¼¼¿ä.
+	GAME_COMMON_YOU_ARE_NOT_IN_A_PARTY,					// ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_COMMON_YOU_ARE_NOT_A_PARTY_LEADER,				// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_COMMON_ZENNY_CANT_BE_USED_RIGHT_NOW,			// ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.
 	GAME_COMMON_TEMPORARY_,
-	GAME_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// ½Ã½ºÅÛ ¹®Á¦·Î ÀÛ¾÷À» Ã³¸®ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_COMMON_NON_EXISTING_PET_SPECIFIED,				// Á¸ÀçÇÏÁö ¾Ê´Â ÆêÀ» ÁöÁ¤ÇÏ¿´½À´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_FOR_SOME_REASON,			// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_COMMON_NON_EXISTING_PET_SPECIFIED,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_COMMON_CANT_DO_THAT_IN_SPAWNING_STATE,				// ¿ùµå ÁøÀÔ µµÁß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_STANDING_STATE,				// ¼­ ÀÖÀ» ¶§¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_STANDING_JUMPING_STATE,		// Á¦ÀÚ¸® Á¡ÇÁ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_JUMPING_STATE,				// Á¡ÇÁ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_NON_JUMPING_STATE,			// Á¡ÇÁ ÁßÀÌ ¾Æ´Ò ¶§¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_SITTING_STATE,				// ¾É¾Æ ÀÖÀ» ¶§¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_FAINTING_STATE,				// ½Ç½ÅÇÑ »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_CAMPING_STATE,				// Ä·ÇÎ »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_LEAVING_STATE,				// ¸®ºù »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_MOVING_STATE,				// ÀÌµ¿ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_MOVING_JUMPING_STATE,		// Á¡ÇÁ ÀÌµ¿ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_DESTMOVING_STATE,			// ÀÌµ¿ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_FOLLOWING_STATE,			// ÀÌµ¿ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_FALLING_STATE,				// ¶³¾îÁö´Â Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_DASH_STATE,					// ´ë½¬ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_TELEPORTING_STATE,			// ÅÚ·¹Æ÷Æ® »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_SLIDING_STATE,				// ½½¶óÀÌµù Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_IN_SPAWNING_STATE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_STANDING_STATE,				// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_STANDING_JUMPING_STATE,		// ï¿½ï¿½ï¿½Ú¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_JUMPING_STATE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_NON_JUMPING_STATE,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_SITTING_STATE,				// ï¿½É¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_FAINTING_STATE,				// ï¿½Ç½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_CAMPING_STATE,				// Ä·ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_LEAVING_STATE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_MOVING_STATE,				// ï¿½Ìµï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_MOVING_JUMPING_STATE,		// ï¿½ï¿½ï¿½ï¿½ ï¿½Ìµï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_DESTMOVING_STATE,			// ï¿½Ìµï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_FOLLOWING_STATE,			// ï¿½Ìµï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_FALLING_STATE,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_DASH_STATE,					// ï¿½ë½¬ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_TELEPORTING_STATE,			// ï¿½Ú·ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_SLIDING_STATE,				// ï¿½ï¿½ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	GAME_COMMON_CANT_DO_THAT_IN_KNOCKDOWN_STATE,			// This command is not available during knockdown.
-	GAME_COMMON_CANT_DO_THAT_IN_FOCUSING_STATE,				// ÁýÁß »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_IN_FOCUSING_STATE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	GAME_COMMON_CANT_DO_THAT_IN_CASTING_STATE,				// During casting the skill is not available commands.
 	GAME_COMMON_CANT_DO_THAT_IN_AFFECTING_STATE,			// During casting the skill is not available commands.
 	GAME_COMMON_CANT_DO_THAT_IN_KEEPING_EFFECT_STATE,		// The effect of maintaining the status command is not available.
 	GAME_COMMON_CANT_DO_THAT_IN_CASTING_ITEM_STATE,			// Some items are not available, use the command.
-	GAME_COMMON_CANT_DO_THAT_IN_STUNNED_STATE,				// ±âÀý »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_SLEEPING_STATE,				// ¼ö¸é »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_PARALYZED_STATE,			// ¸¶ºñ »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_HTB_STATE,					// HTB »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_SANDBAG_STATE,				// HTB ½ºÅ³¿¡ °É¸° »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_CHARGING_STATE,				// ±â¸¦ ¸ðÀ¸´Â Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_BLOCKING_STATE,				// Block ¸ðµå¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_DESPAWNING_STATE,			// ¿ùµå¿¡¼­ ¹þ¾î³ª´Â µµÁß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_PRIVATESHOP_STATE,			// °³ÀÎ »óÁ¡À» ¿­°í ÀÖÀ» ¶§¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_DIRECT_PLAY_STATE,			// ¿¬Ãâ Áß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_OPERATING_STATE,			// ¿ÀºêÁ§Æ® µ¿ÀÛÁß¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_IN_STUNNED_STATE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_SLEEPING_STATE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_PARALYZED_STATE,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_HTB_STATE,					// HTB ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_SANDBAG_STATE,				// HTB ï¿½ï¿½Å³ï¿½ï¿½ ï¿½É¸ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_CHARGING_STATE,				// ï¿½â¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_BLOCKING_STATE,				// Block ï¿½ï¿½å¿¡ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_DESPAWNING_STATE,			// ï¿½ï¿½ï¿½å¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½î³ªï¿½ï¿½ ï¿½ï¿½ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_PRIVATESHOP_STATE,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_DIRECT_PLAY_STATE,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_OPERATING_STATE,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	GAME_COMMON_CANT_DO_THAT_IN_RIDEON_STATE,				// The command can not ride a bullet in the state.
 	GAME_COMMON_CANT_DO_THAT_IN_TURNING_STATE,				// In turn, the state is unable to command.
 
-	GAME_COMMON_CANT_DO_THAT_IN_INVISIBLE_CONDITION,		// Åõ¸í »óÅÂ¿¡¼­´Â »ç¿ë ÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_HIDING_KI_CONDITION,		// ±â ¼û±â±â »óÅÂ¿¡¼­´Â »ç¿ë ÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_TRANSPARENT_CONDITION,		// GM Åõ¸í »óÅÂ¿¡¼­´Â »ç¿ë ÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_TERROR_CONDITION,			// °øÆ÷¿¡ °É¸° »óÅÂ¿¡¼­´Â »ç¿ë ÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_IN_INVISIBLE_CONDITION,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_HIDING_KI_CONDITION,		// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_TRANSPARENT_CONDITION,		// GM ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_TERROR_CONDITION,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½É¸ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
 	GAME_COMMON_CANT_DO_THAT_IN_CONFUSE_CONDITION,			//new 562
 
-	GAME_COMMON_CANT_DO_THAT_IN_AFTEREFFECT_CONDITION,		// ÈÄÀ¯Áõ »óÅÂ¿¡¼­´Â »ç¿ë ÇÒ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
-	GAME_COMMON_CANT_DO_THAT_IN_CHARGING_BLOCKED_CONDITION,		// ±â ¸ðÀ¸±â°¡ ºÒ°¡´ÉÇÑ »óÅÂÀÔ´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_IN_AFTEREFFECT_CONDITION,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_COMMON_CANT_DO_THAT_IN_CHARGING_BLOCKED_CONDITION,		// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½â°¡ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
 	GAME_GAMERULE_REG_CANT_PLAY_IN_FREEBATTLE,				// During the battle can not be free.
 	GAME_GAMERULE_REG_CANT_PLAY_IN_RANKBATTLE,				// I can not rank during the battle.
 	GAME_GAMERULE_REG_CANT_PLAY_IN_TMQ,						// Some quests can not be a time machine.
 	GAME_GAMERULE_REG_CANT_PLAY_IN_SUMMON_DRAGONBALL,		// Dragon can not be summoned during the ball.
-	GAME_GAMERULE_REG_CANT_PLAY_IN_PRIVATE_SHOP,			// °³ÀÎ»óÁ¤ Áß¿¡´Â ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GAMERULE_REG_CANT_PLAY_IN_BUDOKAI,					// ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ Áß¿¡´Â ÇÒ ¼ö ¾ø½À´Ï´Ù.
+	GAME_GAMERULE_REG_CANT_PLAY_IN_PRIVATE_SHOP,			// ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GAMERULE_REG_CANT_PLAY_IN_BUDOKAI,					// Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_GAMERULE_REG_ALREADY_JOINED_IN_FREEBATTLE,			// ÀÌ¹Ì ÇÁ¸®¹èÆ² Âü°¡ ÁßÀÔ´Ï´Ù.
-	GAME_GAMERULE_REG_ALREADY_JOINED_IN_RANKBATTLE,			// ÀÌ¹Ì ·©Å©¹èÆ² Âü°¡ ÁßÀÔ´Ï´Ù.
-	GAME_GAMERULE_REG_ALREADY_JOINED_IN_TMQ,				// ÀÌ¹Ì Å¸ÀÓ¸Ó½Å Äù½ºÆ® Âü°¡ ÁßÀÔ´Ï´Ù.
-	GAME_GAMERULE_REG_ALREADY_SUMMON_DRAGONBALL,			// ÀÌ¹Ì µå·¡°ïº¼ ¼ÒÈ¯ ÁßÀÔ´Ï´Ù.
-	GAME_GAMERULE_REG_ALREADY_OPENED_PRIVATE_SHOP,			// ÀÌ¹Ì °³ÀÎ»óÁ¡ °³¼³ ÁßÀÔ´Ï´Ù.
-	GAME_GAMERULE_REG_ALREADY_JOINED_BUDOKAI,				// ÀÌ¹Ì ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ Âü°¡ ÁßÀÔ´Ï´Ù.
+	GAME_GAMERULE_REG_ALREADY_JOINED_IN_FREEBATTLE,			// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ² ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GAMERULE_REG_ALREADY_JOINED_IN_RANKBATTLE,			// ï¿½Ì¹ï¿½ ï¿½ï¿½Å©ï¿½ï¿½Æ² ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GAMERULE_REG_ALREADY_JOINED_IN_TMQ,				// ï¿½Ì¹ï¿½ Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GAMERULE_REG_ALREADY_SUMMON_DRAGONBALL,			// ï¿½Ì¹ï¿½ ï¿½å·¡ï¿½ïº¼ ï¿½ï¿½È¯ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GAMERULE_REG_ALREADY_OPENED_PRIVATE_SHOP,			// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GAMERULE_REG_ALREADY_JOINED_BUDOKAI,				// ï¿½Ì¹ï¿½ Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
-	GAME_CONTENTS_LOCK,										// ÇöÀç Àá°ÜÀÖ´Â ÄÁÅÙÃ÷ÀÔ´Ï´Ù.
-	GAME_CONTENTS_CAN_NOT_PLAY_IN_BUDOKAI_REGISTER_STATE,	// ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ µî·Ï±â°£ Áß¿¡´Â ÀÌ¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
+	GAME_CONTENTS_LOCK,										// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_CONTENTS_CAN_NOT_PLAY_IN_BUDOKAI_REGISTER_STATE,	// Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½ï¿½Ï±â°£ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½Ì¿ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_WORLD_CAN_NOT_CREATE_DYNAMIC_WORLD,			// ¿ùµå¸¦ »ý¼ºÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_WORLD_NOW_CREATING,							// Àá½Ã ÈÄ ´Ù½Ã ½ÃµµÇÏ½Ê½Ã¿À.
-	GAME_WORLD_ALREADY_WORLD_ENTERED,					// ÀÌ¹Ì ¿ùµå¿¡ ÁøÀÔÇØ ÀÖ½À´Ï´Ù.
-	GAME_WORLD_CANT_ENTER_WORLD,						// ÁøÀÔÇÒ ¼ö ÀÖ´Â ¿ùµå°¡ ¾ø½À´Ï´Ù.
-	GAME_WORLD_ALREADY_WORLD_AREA_ENTERED,				// ÀÌ¹Ì ¿ùµå ¿µ¿ª¿¡ ÁøÀÔÇØ ÀÖ½À´Ï´Ù.
-	GAME_WORLD_CANT_FIND_WORLD_AREA,					// ÁøÀÔÇÒ ¿ùµå¿µ¿ªÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_WORLD_CANT_ENTER_WORLD_AREA,					// ÁøÀÔÇÒ ¼ö ÀÖ´Â¿ùµå¿µ¿ªÀÌ ¾ø½À´Ï´Ù.
+	GAME_WORLD_CAN_NOT_CREATE_DYNAMIC_WORLD,			// ï¿½ï¿½ï¿½å¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_NOW_CREATING,							// ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	GAME_WORLD_ALREADY_WORLD_ENTERED,					// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_CANT_ENTER_WORLD,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½å°¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_ALREADY_WORLD_AREA_ENTERED,				// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_CANT_FIND_WORLD_AREA,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½å¿µï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_CANT_ENTER_WORLD_AREA,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´Â¿ï¿½ï¿½å¿µï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 	
-	GAME_SHORTCUT_KEY_ARLEADY_FOUND,					// °°Àº Å°°¡ ÀÌ¹Ì ÁöÁ¤µÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_SHORTCUT_KEY_DEL_NOT_FOUND,					// »èÁ¦ÇÏ·Á´Â Å°°¡ ¾ø½À´Ï´Ù.
-	GAME_SHORTCUT_KEY_MODIFY_NOT_FOUND,					// ¼öÁ¤ÇÏ·Á´Â Å°°¡ ¾ø½À´Ï´Ù.
+	GAME_SHORTCUT_KEY_ARLEADY_FOUND,					// ï¿½ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_SHORTCUT_KEY_DEL_NOT_FOUND,					// ï¿½ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SHORTCUT_KEY_MODIFY_NOT_FOUND,					// ï¿½ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ Å°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_COMMON_CANT_DO_THAT_NOT_ALLOWED_TARGET,		// ¸í·É ¼öÇàÀÌ ºÒ°¡´ÉÇÑ À¯Á® ÀÔ´Ï´Ù.
+	GAME_COMMON_CANT_DO_THAT_NOT_ALLOWED_TARGET,		// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
 
-	GAME_COMMON_CANT_FIND_OBJECT,						// ÇØ´ç ¿ÀºêÁ§Æ®¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
+	GAME_COMMON_CANT_FIND_OBJECT,						// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_CHAR_WRONG_REVIVAL_METHOD,						// Àß¸øµÈ ºÎÈ° ¹æ¹ýÀÔ´Ï´Ù.
-	GAME_CANNOT_CONNECT_DUE_TO_TIMEOUT,					// Å¸ÀÓ¾Æ¿ôµÇ¾î Á¢¼ÓÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_CANNOT_CONNECT_TARGET_CHANNEL_FULL,			// ÀÌµ¿ÇÏ·Á´Â Ã¤³Î¿¡ ¿©À¯ °ø°£ÀÌ ¾ø½À´Ï´Ù.
-	GAME_CANNOT_CONNECT_DUE_TO_INVAlID_CHARACTER,		// Á¤»óÀûÀÎ Ä³¸¯ÅÍ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_TARGET_HAS_DIFFERENT_JOB,						// ´ë»óÀÇ Á÷¾÷ÀÌ ¿Ã¹Ù¸£Áö ¾Ê½À´Ï´Ù.
+	GAME_CHAR_WRONG_REVIVAL_METHOD,						// ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½È° ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_CANNOT_CONNECT_DUE_TO_TIMEOUT,					// Å¸ï¿½Ó¾Æ¿ï¿½Ç¾ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_CANNOT_CONNECT_TARGET_CHANNEL_FULL,			// ï¿½Ìµï¿½ï¿½Ï·ï¿½ï¿½ï¿½ Ã¤ï¿½Î¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_CANNOT_CONNECT_DUE_TO_INVAlID_CHARACTER,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_TARGET_HAS_DIFFERENT_JOB,						// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¹Ù¸ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_GMT_NOT_ENOUGH_RESET_POINT,					// GMT Àç¼³Á¤ Æ÷ÀÎÆ®°¡ ºÎÁ·ÇÕ´Ï´Ù.
+	GAME_GMT_NOT_ENOUGH_RESET_POINT,					// GMT ï¿½ç¼³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
 
 	//-----------------------------------------------------------------
-	GAME_SKILL_NOT_ACTIVE_TYPE,		// Active Å¸ÀÔÀÇ ½ºÅ³ÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_SKILL_YOU_DONT_HAVE_THE_SKILL,		// °¡Áö°í ÀÖÁö ¾ÊÀº ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_NOT_EXISTING_SKILL,			// Á¸ÀçÇÏÁö ¾Ê´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_CAST_NOW,				// ÇöÀç ½ºÅ³À» ½ÃÀüÇÒ ¼ö ÀÖ´Â »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_SKILL_NO_TARGET_APPOINTED,				// ´ë»óÀ» ¼±ÅÃÇÏ¼Å¾ß ÇÕ´Ï´Ù.
-	GAME_SKILL_INVALID_TARGET_APPOINTED,		// ÇöÀç Å¸°Ù¿¡ ½ºÅ³À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_NOT_READY_TO_BE_CAST,		// ½ºÅ³ÀÇ ÄðÅ¸ÀÓÀ» ±â´Ù·Á¾ß ÇÕ´Ï´Ù.
-	GAME_SKILL_NOT_ENOUGH_LP,				// LP°¡ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_SKILL_NOT_ENOUGH_EP,				// EP°¡ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_SKILL_NOT_ENOUGH_RP_BALL,						// RP ±¸½½ÀÌ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù.
+	GAME_SKILL_NOT_ACTIVE_TYPE,		// Active Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_SKILL_YOU_DONT_HAVE_THE_SKILL,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_NOT_EXISTING_SKILL,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_CAST_NOW,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_SKILL_NO_TARGET_APPOINTED,				// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¼Å¾ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_SKILL_INVALID_TARGET_APPOINTED,		// ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ù¿ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_NOT_READY_TO_BE_CAST,		// ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ù·ï¿½ï¿½ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_SKILL_NOT_ENOUGH_LP,				// LPï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_NOT_ENOUGH_EP,				// EPï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_NOT_ENOUGH_RP_BALL,						// RP ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_SKILL_NO_REQUIRED_ITEM,			// ½ºÅ³À» »ç¿ëÇÏ±â À§ÇØ ÇÊ¿äÇÑ ¾ÆÀÌÅÛÀ» °¡Áö°í ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_SKILL_TOO_MANY_LP_TO_USE_SKILL,				// LP°¡ 50% ÀÌÇÏÀÏ ¶§¿¡¸¸ ÀÌ ½ºÅ³À» »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.
+	GAME_SKILL_NO_REQUIRED_ITEM,			// ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_TOO_MANY_LP_TO_USE_SKILL,				// LPï¿½ï¿½ 50% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
 	GAME_SKILL_TARGET_IS_NOT_KNOCKED_DOWN,				// Target is not in a knock down state.
 	GAME_SKILL_RESISTED,								// I resisted the skill.
-	GAME_SKILL_TRIED_TO_LEARN_AN_EXISTING_SKILL,		// ÀÌ¹Ì °¡Áö°í ÀÖ´Â ½ºÅ³Àº ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_TRIED_TO_LEARN_WRONG_CLASS_SKILL,		// Á÷¾÷¿¡ ¸ÂÁö ¾Ê´Â ½ºÅ³Àº ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_TOO_HIGH_LEVEL_TO_TRAIN,					// ·¹º§ÀÌ ³·¾Æ¼­ ¾ÆÁ÷ ½ºÅ³À» ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_NOT_ENOUGH_ZENNY,						// Zenny°¡ ¸ðÀÚ¶ó ½ºÅ³À» ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_NO_EMPTY_SKILL_SLOT,						// ºó ½ºÅ³ ½½·ÔÀÌ ¾ø½À´Ï´Ù.
-	GAME_SKILL_YOU_HAVE_NO_LOWER_LEVEL_SKILL,			// ¾÷±×·¹ÀÌµå¸¦ À§ÇØ¼­´Â ¼±ÅÃÇÑ ½ºÅ³º¸´Ù ÇÑ ´Ü°è ³·Àº ½ºÅ³À» °¡Áö°í ÀÖ¾î¾ß ÇÕ´Ï´Ù.
+	GAME_SKILL_TRIED_TO_LEARN_AN_EXISTING_SKILL,		// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_TRIED_TO_LEARN_WRONG_CLASS_SKILL,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_TOO_HIGH_LEVEL_TO_TRAIN,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Æ¼ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_NOT_ENOUGH_ZENNY,						// Zennyï¿½ï¿½ ï¿½ï¿½ï¿½Ú¶ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_NO_EMPTY_SKILL_SLOT,						// ï¿½ï¿½ ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_YOU_HAVE_NO_LOWER_LEVEL_SKILL,			// ï¿½ï¿½ï¿½×·ï¿½ï¿½Ìµå¸¦ ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ü°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¾ï¿½ï¿½ ï¿½Õ´Ï´ï¿½.
 
-	GAME_SKILL_ALREADY_MASTERED_SKILL,					// ÀÌ¹Ì ±Ã±ØÀÇ ½ºÅ³À» ½ÀµæÇÑ »óÅÂÀÔ´Ï´Ù.
-	GAME_SKILL_NO_PREREQUISITE_SKILLS_YOU_HAVE,			// ½ºÅ³ ½ÀµæÀ» À§ÇØ ÀÌ¹Ì ¹è¿ì°í ÀÖ¾î¾ß ÇÒ ½ºÅ³À» °¡Áö°í ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_SKILL_UPGRADE_ONLY_SKILL,		// ¾÷±×·¹ÀÌµå·Î¸¸ ¾òÀ» ¼ö ÀÖ´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_SHOULD_BE_GAINED_BY_YOURSELF,			// ½º½º·Î ¹è¿ö¾ß ÇÏ´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_BE_GAINED_BY_YOURSELF,				// ½º½º·Î ¹è¿ï ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_FOR_SOME_REASON,		// ½Ã½ºÅÛ ¹®Á¦·Î ½ºÅ³À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_TARGET_IS_NOT_IN_FRONT_SIDE,		// Å¸°ÙÀÌ ´ç½Å ¾Õ¿¡ À§Ä¡ÇØ¾ß ÇÕ´Ï´Ù.
-	GAME_SKILL_YOU_ARE_NOT_IN_BACKSIDE_OF_TARGET,		// ´ë»óÀÇ µÚ¿¡¼­¸¸ ½ºÅ³À» »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.
-	GAME_SKILL_TARGET_IS_IN_FAINT,		// Å¸°ÙÀÌ ½Ç½ÅÇÑ »óÅÂÀÔ´Ï´Ù.
-	GAME_SKILL_CAN_BE_CAST_ONLY_ON_PLAYER,		// ÇÃ·¹ÀÌ¾î¿¡°Ô¸¸ »ç¿ëÇÒ ¼ö ÀÖ´Â ½ºÅ³ÀÔ´Ï´Ù.
+	GAME_SKILL_ALREADY_MASTERED_SKILL,					// ï¿½Ì¹ï¿½ ï¿½Ã±ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_NO_PREREQUISITE_SKILLS_YOU_HAVE,			// ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¾ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_UPGRADE_ONLY_SKILL,		// ï¿½ï¿½ï¿½×·ï¿½ï¿½Ìµï¿½Î¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_SHOULD_BE_GAINED_BY_YOURSELF,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï´ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_BE_GAINED_BY_YOURSELF,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_FOR_SOME_REASON,		// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_TARGET_IS_NOT_IN_FRONT_SIDE,		// Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Õ¿ï¿½ ï¿½ï¿½Ä¡ï¿½Ø¾ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_SKILL_YOU_ARE_NOT_IN_BACKSIDE_OF_TARGET,		// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ú¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_TARGET_IS_IN_FAINT,		// Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½Ç½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CAN_BE_CAST_ONLY_ON_PLAYER,		// ï¿½Ã·ï¿½ï¿½Ì¾î¿¡ï¿½Ô¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
 
-	GAME_SKILL_TARGET_IS_NOT_FAINTING,					// Å¸°ÙÀÌ ½Ç½ÅÇÑ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_SKILL_NOT_BATTLE_AVAILABLE_LOCATION,			// ½ºÅ³ »ç¿ëÀÚ¿Í ´ë»ó ¸ðµÎ ÀüÅõ°¡ °¡´ÉÇÑ Áö¿ª¿¡ À§Ä¡ÇØ¾ß ÇÕ´Ï´Ù.
-	GAME_SKILL_CASTING_CANCELED_BY_DAMAGE,				// °ø°ÝÀ» ¹Þ¾Æ ½ºÅ³ ½ÃÀüÀÌ Ãë¼ÒµÇ¾ú½À´Ï´Ù.
-	GAME_SKILL_CANT_SET_THAT_RP_BONUS_IN_SKILL,			// ÁöÁ¤ÇÑ ½ºÅ³¿¡¼­´Â ¼³Á¤ÇÒ ¼ö ¾ø´Â RP º¸³Ê½º Å¸ÀÔÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_THAT_RP_BONUS_IN_SKILL,			// ÁöÁ¤ÇÑ ½ºÅ³¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â RP º¸³Ê½º Å¸ÀÔÀÔ´Ï´Ù.
-	GAME_SKILL_NO_BUFF_TO_DROP_FOUND,					// ÇØÁ¦µÉ ¼ö ÀÖ´Â ¹öÇÁ¸¦ ¼±ÅÃÇÏ¿©¾ß ÇÕ´Ï´Ù.
-	GAME_SKILL_ALREADY_TRANSFORMED,						// ÇöÀçÀÇ º¯½Å »óÅÂ°¡ ÇØÁ¦µÇ¾î¾ß »õ·Î¿î º¯½ÅÀÌ Àû¿ëµÉ ¼ö ÀÖ½À´Ï´Ù.
-	GAME_SKILL_NOT_TRANSFORMED,							// º¯½Å »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_SUPER_SAIYAN,		// ÃÊ»çÀÌ¾îÀÎ »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_PURE_MAJIN,			// ¼ø¼ö ¸¶ÀÎ »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_GREAT_NAMEK,			// °Å´ë ³ª¸ÞÅ© »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_KAIOKEN,				// °è¿Õ±Ç »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_SPINNING_ATTACK,		// È¸Àü °ø°Ý »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_VEHICLE,				// Å» °Í »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_USE_SKILL_WHEN_NOT_TRANSFORMED,		// º¯½ÅÇÏÁö ¾ÊÀº »óÅÂ¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
+	GAME_SKILL_TARGET_IS_NOT_FAINTING,					// Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½Ç½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_SKILL_NOT_BATTLE_AVAILABLE_LOCATION,			// ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ï¿½Ú¿ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½Ø¾ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_SKILL_CASTING_CANCELED_BY_DAMAGE,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Þ¾ï¿½ ï¿½ï¿½Å³ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÒµÇ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_CANT_SET_THAT_RP_BONUS_IN_SKILL,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ RP ï¿½ï¿½ï¿½Ê½ï¿½ Å¸ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_THAT_RP_BONUS_IN_SKILL,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ RP ï¿½ï¿½ï¿½Ê½ï¿½ Å¸ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_NO_BUFF_TO_DROP_FOUND,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_SKILL_ALREADY_TRANSFORMED,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ ï¿½ï¿½ï¿½Î¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_NOT_TRANSFORMED,							// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_SUPER_SAIYAN,		// ï¿½Ê»ï¿½ï¿½Ì¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_PURE_MAJIN,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_GREAT_NAMEK,			// ï¿½Å´ï¿½ ï¿½ï¿½ï¿½ï¿½Å© ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_KAIOKEN,				// ï¿½ï¿½Õ±ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_SPINNING_ATTACK,		// È¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_VEHICLE,				// Å» ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_USE_SKILL_WHEN_NOT_TRANSFORMED,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
 
 	GAME_SKILL_CANT_USE_SKILL_BOAST_NOW,				//new 645
 
-	GAME_SKILL_NOT_ENOUGH_SP_POINT,						// SP POINT °¡ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_SKILL_ERASE_FAIL,								// ½ºÅ³À» Áö¿ì´Ù°¡ ½ÇÆÐÇß½À´Ï´Ù.
-	GAME_BLOCK_ATTACK_NOW,								// ÇöÀç´Â Á¦ÀçµÇ¾î »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù. 
-	GAME_SKILL_HAVE_UPGRADED_SKILL,						// ½ºÅ³Áß ¾÷±×·¹ÀÌµå µÈ ½ºÅ³À» ½ÀµæÇÑ »óÅÂÀÔ´Ï´Ù.
-	GAME_SKILL_CANT_BE_CAST_ON_YOURSELF,				// ÀÚ½ÅÀ» ¼±ÅÃÇÏ°í »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
+	GAME_SKILL_NOT_ENOUGH_SP_POINT,						// SP POINT ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_SKILL_ERASE_FAIL,								// ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ù°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_BLOCK_ATTACK_NOW,								// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	GAME_SKILL_HAVE_UPGRADED_SKILL,						// ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½×·ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SKILL_CANT_BE_CAST_ON_YOURSELF,				// ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
 
-	GAME_SKILL_CANT_USE_HTB_WHEN_TRANSFORMED,			// º¯½Å Áß¿¡´Â HTB¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_CASTING_CANCELED_BY_TARGET_NEW_STATE,	// 651 // ´ë»óÀÇ »óÅÂ°¡ ¹Ù²î¾î ½ÃÀüÀÌ Ãë¼ÒµÇ¾ú½À´Ï´Ù.
-    GAME_SKILL_CASTING_CANCELED_OBJECT_OCCLUSION,       // Ä³½ºÆÃÁß¿¡ ¿ÀºêÁ§Æ®¿¡ °¡·Á¼­ Ãë¼ÒµÇ¾ú½À´Ï´Ù.
-	GAME_SKILL_CANT_USE_VEHICLE_WHEN_TRANSFORMED,		// º¯½Å Áß¿¡´Â Å» °ÍÀ» ÀÌ¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_SKILL_CANT_USE_WHEN_TRANSFORMED,				// º¯½Å Áß¿¡´Â ÀÌ¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
+	GAME_SKILL_CANT_USE_HTB_WHEN_TRANSFORMED,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ HTBï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_CASTING_CANCELED_BY_TARGET_NEW_STATE,	// 651 // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Ù²ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÒµÇ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+    GAME_SKILL_CASTING_CANCELED_OBJECT_OCCLUSION,       // Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ß¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÒµÇ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_CANT_USE_VEHICLE_WHEN_TRANSFORMED,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ Å» ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¿ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SKILL_CANT_USE_WHEN_TRANSFORMED,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½Ì¿ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
 	GAME_SKILL_CANT_CANCEL_TRANSFORM_WHEN_USING_SKILL,
 	GAME_SKILL_CANT_USE_ON_THIS_TARGET,
@@ -403,9 +403,9 @@ enum eRESULTCODE
 
 
 	//-----------------------------------------------------------------
-	GAME_CHAR_ONLY_ADULT_CAN_CHANGE_CLASS,				// ¾î¸¥ »óÅÂ¿¡¼­¸¸ ÀüÁ÷À» ÇÒ ¼ö ÀÖ½À´Ï´Ù.
-	GAME_CHAR_NO_AUTHORITY_FOR_CHANGING_CLASS,					// ÀüÁ÷ÇÒ ¼ö ÀÖ´Â ÀÚ°ÝÀ» °®Ãß°í ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_GM_CANT_DO_THAT_WHEN_YOU_ARE_HIDING,					// 702 // Åõ¸í »óÅÂ¿¡¼­´Â ¾µ ¼ö ¾ø´Â ¸í·ÉÀÔ´Ï´Ù.
+	GAME_CHAR_ONLY_ADULT_CAN_CHANGE_CLASS,				// ï¿½î¸¥ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_CHAR_NO_AUTHORITY_FOR_CHANGING_CLASS,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½Ú°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ß°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GM_CANT_DO_THAT_WHEN_YOU_ARE_HIDING,					// 702 // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	//-----------------------------------------------------------------
 	GAME_ITEM_NUM_NULL,
 	GAME_ITEM_POSITION_FAIL,
@@ -461,58 +461,58 @@ enum eRESULTCODE
 	GAME_ITEM_UPGRADE_FAIL_AND_DEL,
 	GAME_BANK_NOT_READY,
 
-	GAME_BANK_ALREADY_EXIST,		// Ã¢°í°¡ ÀÌ¹Ì Á¸ÀçÇÕ´Ï´Ù.
-	GAME_SCOUTER_PARTS_NOT_FOUND,	// ÇØ´ç ½ºÄ«¿ìÅÍ ÆÄÃ÷¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.
-	GAME_SCOUTER_JAMMING,			// ÀüÆÄ¹æÇØ·Î ÀÎÇØ Ç¥½ÃÇÒ ¼ö ¾ø½À´Ï´Ù. 
-	GAME_SCOUTER_TARGET_FAIL,	 // Ç¥½Ã ´ë»óÀÌ ºÎÀûÀýÇÕ´Ï´Ù.
-	GAME_CHAR_LEVEL_FAIL,		// ·¹º§ÀÌ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_CHAR_CLASS_FAIL,		// ÇØ´çÅ¬·¡½º°¡ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_CHAR_RACE_FAIL,		// ÇØ´ç Á¾Á·ÀÌ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_ZENNY_OVER,			// ±Ý¾×ÀÌ ¿À¹öµÇ¾ú½À´Ï´Ù.
-	GAME_QUEST_ALREADY_EXIST,	// ÀÌ¹Ì Á¸ÀçÇÏ´Â Äù½ºÆ®ÀÔ´Ï´Ù.
-	GAME_QUEST_COUNT_OVER,		// ¼öÇà°¡´ÉÇÑ Äù½ºÆ®¼ö°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù.
+	GAME_BANK_ALREADY_EXIST,		// Ã¢ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_SCOUTER_PARTS_NOT_FOUND,	// ï¿½Ø´ï¿½ ï¿½ï¿½Ä«ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_SCOUTER_JAMMING,			// ï¿½ï¿½ï¿½Ä¹ï¿½ï¿½Ø·ï¿½ ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	GAME_SCOUTER_TARGET_FAIL,	 // Ç¥ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_CHAR_LEVEL_FAIL,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_CHAR_CLASS_FAIL,		// ï¿½Ø´ï¿½Å¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_CHAR_RACE_FAIL,		// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_ZENNY_OVER,			// ï¿½Ý¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_QUEST_ALREADY_EXIST,	// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½Ô´Ï´ï¿½.
+	GAME_QUEST_COUNT_OVER,		// ï¿½ï¿½ï¿½à°¡ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_QUEST_NOT_EXIST,		// Á¸ÀçÇÏÁö ¾Ê´Â Äù½ºÆ®ÀÔ´Ï´Ù.
-	GAME_ITEM_CREATE_COUNT_OVER,// ÇÑ¹ø¿¡ »ý¼ºÇÒ ¼ö ÀÖ´Â °¹¼ö¸¦ ³Ñ¾ú´Ù.
-	GAME_ITEM_DELETE_COUNT_OVER,// ÇÑ¹ø¿¡ »èÁ¦ÇÒ ¼ö ÀÖ´Â °¹¼ö¸¦ ³Ñ¾ú´Ù.
-	GAME_GM_LEVEL_NOT_FOUND,	// GM Level ÀÌ ¾øÀ½
+	GAME_QUEST_NOT_EXIST,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½Ô´Ï´ï¿½.
+	GAME_ITEM_CREATE_COUNT_OVER,// ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾ï¿½ï¿½ï¿½.
+	GAME_ITEM_DELETE_COUNT_OVER,// ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾ï¿½ï¿½ï¿½.
+	GAME_GM_LEVEL_NOT_FOUND,	// GM Level ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 	GAME_GM_PUNISH_NOT_FOUND,	// Punish type error
-	GAME_SCOUTER_BODY_IS_NOT_EMPTY, // ½ºÄ«¿ìÅÍ ÆÄÃ÷¸¦ ºñ¿ö¾ß ÀÌµ¿°¡´ÉÇÕ´Ï´Ù.
-	GAME_SCOUTER_PARTS_LEVEL_FAIL,	// ½ºÄ«¿ìÅÍ ÆÄÃ÷ ·¹º§ÀÌ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_TRADE_TARGET_WRONG_STATE,		// »ó´ë¹æÀÌ ÇöÀç Æ®·¹ÀÌµå¸¦ ÇÒ ¼ö ¾ø´Â »óÅÂÀÔ´Ï´Ù.
-	GAME_TRADE_ALREADY_USE,		// Æ®·¹ÀÌµå ÁßÀÔ´Ï´Ù.
-	GAME_TRADE_DENY_USE,		// Æ®·¹ÀÌµå °ÅÀý ÁßÀÔ´Ï´Ù.
+	GAME_SCOUTER_BODY_IS_NOT_EMPTY, // ï¿½ï¿½Ä«ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ìµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_SCOUTER_PARTS_LEVEL_FAIL,	// ï¿½ï¿½Ä«ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_TRADE_TARGET_WRONG_STATE,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Æ®ï¿½ï¿½ï¿½Ìµå¸¦ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_TRADE_ALREADY_USE,		// Æ®ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_TRADE_DENY_USE,		// Æ®ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
-	GAME_TRADE_DENY,			// Æ®·¹ÀÌµå¸¦ °ÅÀýÇÏ¿´½À´Ï´Ù.
+	GAME_TRADE_DENY,			// Æ®ï¿½ï¿½ï¿½Ìµå¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 	GAME_TRADE_REPLY_WAIT_OVER,
-	GAME_TRADE_WRONG_STATE,		// Æ®·¹ÀÌµåÇÏ±â¿¡ ÀûÀýÇÑ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_TRADE_ITEM_INVALID,	// Æ®·¹ÀÌµå ºÒ°¡´ÉÇÑ ¾ÆÀÌÅÛ ÀÔ´Ï´Ù.
-	GAME_TRADE_ALREADY_CLOSE,	// Æ®·¹ÀÌµå°¡ ÀÌ¹Ì Àá±è»óÅÂ ÀÔ´Ï´Ù.
-	GAME_TRADE_ALREADY_OPEN,	// Æ®·¹ÀÌµå°¡ ÀÌ¹Ì ¿­¸²»óÅÂ ÀÔ´Ï´Ù.
-	GAME_TRADE_CHANGED_STATE,	// Æ®·¹ÀÌµå ¹°Ç° Á¤º¸°¡ ¹Ù²î¾ú½À´Ï´Ù.
-	GAME_ITEM_NOT_GO_THERE,		// ¿Å±æ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù.
-	GAME_DRAGONBALL_OBJECT_ARLEADY_USED, // Á¦´ÜÀÌ »ç¿ë ÁßÀÔ´Ï´Ù.
-	GAME_DRAGONBALL_NOT_FOUND,	 // µå·¡°ïº¼À» Ã£À»¼ö ¾ø½À´Ï´Ù.
+	GAME_TRADE_WRONG_STATE,		// Æ®ï¿½ï¿½ï¿½Ìµï¿½ï¿½Ï±â¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_TRADE_ITEM_INVALID,	// Æ®ï¿½ï¿½ï¿½Ìµï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_TRADE_ALREADY_CLOSE,	// Æ®ï¿½ï¿½ï¿½Ìµå°¡ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_TRADE_ALREADY_OPEN,	// Æ®ï¿½ï¿½ï¿½Ìµå°¡ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_TRADE_CHANGED_STATE,	// Æ®ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_NOT_GO_THERE,		// ï¿½Å±ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½Ô´Ï´ï¿½.
+	GAME_DRAGONBALL_OBJECT_ARLEADY_USED, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_DRAGONBALL_NOT_FOUND,	 // ï¿½å·¡ï¿½ïº¼ï¿½ï¿½ Ã£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_DRAGONBALL_REWARD_NOT_FOUND,   // µå·¡°ïº¼ º¸»óÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_DRAGONBALL_TIME_OVER,	// »ç¿ë½Ã°£ÀÌ ¸¸·áµÇ¾ú½À´Ï´Ù.
-	GAME_DRAGONBALL_SAME_EXIST,		// µ¿ÀÏ ÇÑ µå·¡°ïº¼ÀÌ ÀÖ½À´Ï´Ù.
-	GAME_QUSET_ITEM_CREATE_COUNT_OVER,// Äù½ºÆ® ÀÎº¥Åä¸®¿¡¼­ µ¿ÀÏÇÑ ¾ÆÀÌÅÛÀ» »ý¼ºÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_ITEM_CANT_BE_USED_ON_YOURSELF,					// ÀÚ½ÅÀ» ¼±ÅÃÇÏ°í »ç¿ëÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.
+	GAME_DRAGONBALL_REWARD_NOT_FOUND,   // ï¿½å·¡ï¿½ïº¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_DRAGONBALL_TIME_OVER,	// ï¿½ï¿½ï¿½Ã°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_DRAGONBALL_SAME_EXIST,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½å·¡ï¿½ïº¼ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_QUSET_ITEM_CREATE_COUNT_OVER,// ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_CANT_BE_USED_ON_YOURSELF,					// ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	GAME_ITEM_TYPE_NOT_MISMATCHED,	// Item type is not correct.
 	GAME_ITEM_RECIPE_ALREADY_EXIST,	// The same recipe already exists.	
 	GAME_ITEM_RECIPE_NOT_FOUND,		// The recipe does not exist.
 	GAME_ITEM_RECIPE_REGISTER_PROFESSION,	// You must first select the appropriate item mix job.
 	GAME_ITEM_RECIPE_LEVEL_MISMATCHED,	// The item recipe level is not correct.
-	GAME_ITEM_RECIPE_TYPE_MISMATCHED,	// ÇØ´ç ¾ÆÀÌÅÛ ·¹½ÃÇÇ Å¸ÀÔÀÌ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_ITEM_RECIPE_REGISTER_FAIL,		// ¾ÆÀÌÅÛ ·¹½ÃÇÇ µî·Ï¿¡ ½ÇÆÐÇß½À´Ï´Ù.
+	GAME_ITEM_RECIPE_TYPE_MISMATCHED,	// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_RECIPE_REGISTER_FAIL,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ï¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
 	GAME_ZENNY_LOOTING,					// I'm picking up Zenny.
-	GAME_ITEM_RECIPE_REGISTER_PROFESSION_FAIL,	// ¾ÆÀÌÅÛ ¹Í½º Á÷¾÷ÀÌ Àß¸øµÇ¾ú½À´Ï´Ù.
-	GAME_SCOUTER_MAIN_PARTS_NOT_FOUND,	// ½ºÄ«¿ìÅÍ ¸ÞÀÎ ÆÄÃ÷¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.
-	GAME_ITEM_HOIPOIMIX_FARE_NOT_SET,	// È£ÀÌÆ÷ÀÌ¸Ó½Å»ç¿ë·á°¡ ¼¼ÆÃµÇ¾îÀÖÁö ¾Ê½À´Ï´Ù. 
-	GAME_ITEM_HOIPOIMIX_FARE_CAN_NOT_SET,	// È£ÀÌÆ÷ÀÌ¸Ó½Å»ç¿ë·á ¼¼ÆÃÀº Ä³½¬¸Ó½Å¸¸ °¡´ÉÇÕ´Ï´Ù. 
-	GAME_ITEM_HOIPOIMIX_FARE_RATE_FAIL,	// È£ÀÌÆ÷ÀÌ¸Ó½Å»ç¿ë·á°¡ ¹üÀ§°¡ ÃÊ°ú µÇ¾ú½À´Ï´Ù.
-	GAME_ITEM_CANNOT_BUY_NOW,			// ±¸¸ÅÇÒ ¼ö ÀÖ´Â ¾ÆÀÌÅÛÀÌ ¾Æ´Õ´Ï´Ù.
+	GAME_ITEM_RECIPE_REGISTER_PROFESSION_FAIL,	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Í½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß¸ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SCOUTER_MAIN_PARTS_NOT_FOUND,	// ï¿½ï¿½Ä«ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_HOIPOIMIX_FARE_NOT_SET,	// È£ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸Ó½Å»ï¿½ï¿½á°¡ ï¿½ï¿½ï¿½ÃµÇ¾ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½. 
+	GAME_ITEM_HOIPOIMIX_FARE_CAN_NOT_SET,	// È£ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸Ó½Å»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½Ó½Å¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. 
+	GAME_ITEM_HOIPOIMIX_FARE_RATE_FAIL,	// È£ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸Ó½Å»ï¿½ï¿½á°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_CANNOT_BUY_NOW,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
 	GAME_TRADE_ONLY_PARTY,
 	GAME_SKILL_SLOT_FAIL,	
 	GAME_SKILL_ID_NULL,
@@ -532,67 +532,67 @@ enum eRESULTCODE
 	GAME_ITEM_CHANGE_BATTLE_ATTRIBUTE_WRONG_LV,
 	GAME_SHOP_NOT_FOUND,
 	GAME_SHOP_SO_FAR,
-	GAME_SHOP_NOT_CLOSED,					// »óÁ¡ÀÌ ¿­¸°»óÅÂÀÔ´Ï´Ù.
-	GAME_SHOP_ITEM_INVALID,					// ÆÈ¼ö ¾ø´Â ¾ÆÀÌÅÛ ÀÔ´Ï´Ù.
-	GAME_MOVE_CANT_GO_THERE,		// °¥ ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù
-	GAME_WORLD_NOT_EXIST,				// Á¸ÀçÇÏÁö ¾Ê´Â ¿ùµå ÀÔ´Ï´Ù.
-	GAME_MOVE_CANT_ALLOWED_ENTER,		// ÁøÀÔÀÌ Çã¿ëµÇÁö ¾Ê½À´Ï´Ù.
-	GAME_WORLD_CANT_MOVE_AGAIN,								// ¿ùµå¿¡ ÀçÁøÀÔ ÇÒ ¼ö ¾ø´Â »óÅÂÀÔ´Ï´Ù.
-	GAME_PARTY_ALREADY_IN_PARTY,						// ÀÌ¹Ì ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_ANOTHER_PLAYER_IS_INVITING_YOU,				// ´Ù¸¥ ÇÃ·¹ÀÌ¾î°¡ ÀÌ¹Ì ´ç½ÅÀ» ÃÊ´ëÇÏ°í ÀÖ½À´Ï´Ù.
-	GAME_PARTY_ANOTHER_PARTY_IS_INVITING_YOU,				// ´Ù¸¥ ÆÄÆ¼°¡ ÀÌ¹Ì ´ç½ÅÀ» ÃÊ´ëÇÏ°í ÀÖ½À´Ï´Ù.
-	GAME_PARTY_NOT_PROPER_PARTY_NAME_LENGTH,				// ÆÄÆ¼ ÀÌ¸§ ±æÀÌ°¡ ÀûÀýÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_PARTY_NAME_HAS_INVALID_CHARACTER,			// ÆÄÆ¼ ÀÌ¸§¿¡ »ç¿ë ºÒ°¡´ÉÇÑ ¹®ÀÚ°¡ Æ÷ÇÔµÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_PARTY_NOT_CREATED_FOR_SOME_REASON,					// ½Ã½ºÅÛ ¹®Á¦·Î ÆÄÆ¼°¡ »ý¼ºµÇÁö ¾Ê¾Ò½À´Ï´Ù.
-	GAME_PARTY_YOU_ARE_NOT_IN_PARTY,						// ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_ONLY_ALLOWED_TO_PARTY_LEADER,				// ÆÄÆ¼ ¸®´õ¸¸ »ç¿ëÇÒ ¼ö ÀÖ´Â ±â´ÉÀÔ´Ï´Ù.
-	GAME_PARTY_NOT_AVAILABLE_OPERATION_RIGHT_NOW,			// ÆÄÆ¼°¡ ¼öÇàÇÏ°í ÀÖ´Â ÀÛ¾÷ÀÌ ³¡³ª¾ß °¡´ÉÇÕ´Ï´Ù.
-	GAME_PARTY_NO_SUCH_A_PLAYER,							// Á¸ÀçÇÏÁö ¾Ê´Â ÇÃ·¹ÀÌ¾îÀÔ´Ï´Ù.
-	GAME_PARTY_TARGET_ALREADY_IN_PARTY,						// »ó´ë¹æÀÌ ÀÌ¹Ì ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_TARGET_ALREADY_HAS_INVITATION,				// »ó´ë¹æÀÌ ÀÌ¹Ì ÆÄÆ¼ ÃÊ´ë¸¦ ¹ÞÀº »óÅÂÀÔ´Ï´Ù.
-	GAME_PARTY_NO_ROOM_FOR_NEW_MEMBER,						// ´õ ÀÌ»ó ¸â¹ö¸¦ ¹ÞÀ» ¼ö ¾ø½À´Ï´Ù.
-	GAME_PARTY_MEMBER_IS_ALREADY_REGISTERED_TIMEQUEST,		// »ó´ë¹æÀÌ Å¸ÀÓ¸Ó½Å Äù½ºÆ®¿¡ ÀÌ¹Ì µî·ÏµÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_PARTY_YOU_HAVE_NO_INVITATION,						// ´ç½ÅÀº ÆÄÆ¼·ÎºÎÅÍ ÃÊ´ë¸¦ ¹ÞÀº »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_PARTY_INVITOR_PLAYER_IS_IN_A_PARTY,				// ´ç½ÅÀ» ÃÊ´ëÇß´ø ÇÃ·¹ÀÌ¾î¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_PARTY_NO_SUCH_A_PARTY,								// ÆÄÆ¼°¡ Á¸ÀçÇÏ±â ¾Ê½À´Ï´Ù.
-	GAME_PARTY_COULDNT_JOIN_FOR_SOME_REASON,				// ½Ã½ºÅÛ ¹®Á¦·Î ÆÄÆ¼¿¡ °¡ÀÔÇÒ ¼ö ¾ø¾ú½À´Ï´Ù.
-	GAME_PARTY_NO_SUCH_A_PLAYER_IN_THE_PARTY,				// ÆÄÆ¼¿¡ Á¸ÀçÇÏÁö ¾Ê´Â ÇÃ·¹ÀÌ¾îÀÔ´Ï´Ù.
-	GAME_PARTY_COULDNT_KICK_OUT_FOR_SOME_REASON,			// ½Ã½ºÅÛ ¹®Á¦·Î ¸â¹ö¸¦ °­Á¦·Î Å»Åð½ÃÅ³ ¼ö ¾ø¾ú½À´Ï´Ù.
-	GAME_PARTY_CANT_KICK_OUT_HIMSELF,						// ÀÚ±â ÀÚ½ÅÀ» °­Á¦·Î Å»Åð½ÃÅ³ ¼ö ¾ø½À´Ï´Ù.
-	GAME_PARTY_YOU_ARE_ALREADY_A_LEADER,					// ÀÌ¹Ì ÀÚ½ÅÀÌ ÆÄÆ¼ ¸®´õÀÔ´Ï´Ù.
-	GAME_PARTY_COULDNT_ASSIGN_A_LEADER_FOR_SOME_REASON,		// ½Ã½ºÅÛ ¹®Á¦·Î ¸â¹ö¸¦ ¸®´õ·Î º¯°æÇÒ ¼ö ¾ø¾ú½À´Ï´Ù.
-	GAME_PARTY_COULDNT_BE_DONE_FOR_SOME_REASON,				// ½Ã½ºÅÛ ¹®Á¦·Î ¿äÃ»ÀÌ Ã³¸®µÉ ¼ö ¾ø¾ú½À´Ï´Ù.
-	GAME_PARTY_ZENNY_IS_LOCKED_RIGHT_NOW,					// ÇöÀç ÀÎº¥Åä¸®ÀÇ Á¦´Ï¸¦ Á¶ÀÛÇÒ ¼ö ¾ø´Â »óÅÂÀÔ´Ï´Ù.
-	GAME_PARTY_THE_ITEM_IS_LOCKED,							// ¾ÆÀÌÅÛÀ» ¿òÁ÷ÀÏ ¼ö ¾ø½À´Ï´Ù.
-	GAME_PARTY_YOU_DONT_BELONG_TO_THE_PARTY,				// ´ç½ÅÀº ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖÁö ¾ÊÀº °Í °°½À´Ï´Ù.
-	GAME_PARTY_YOU_DONT_HAVE_THAT_MUCH_ZENNY,				// ±×¸¸Å­ÀÇ Á¦´Ï¸¦ °¡Áö°í ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_ONLY_EQUIP_ITEM_AVAILABLE_IN_THAT_SLOT,		// ÀåÂø °¡´ÉÇÑ ¾ÆÀÌÅÛ¸¸ µî·ÏÇÒ ¼ö ÀÖ´Â ½½·ÔÀÔ´Ï´Ù.
-	GAME_PARTY_ZENNY_DOESNT_SATISFY_THE_CONDITION,			// Á¦´Ï°¡ ºÎÀûÀÇ Á¶°ÇÀ» ¸¸Á·½ÃÅ°Áö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_MEMBER_ZENNY_IS_IN_TRANSACTION,				// Á¦´Ï¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â »óÅÂÀÇ ÆÄÆ¼¿øÀÌ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_UNKNOWN_ZENNY_LOOTING_METHOD,				// Àß¸øµÈ Á¦´Ï ºÐ¹è ¹æ½ÄÀÔ´Ï´Ù.
-	GAME_PARTY_UNKNOWN_ITEM_LOOTING_METHOD,					// Àß¸øµÈ ¾ÆÀÌÅÛ ºÐ¹è ¹æ½ÄÀÔ´Ï´Ù.
-	GAME_PARTY_CANT_CHANGE_LOOTING_METHOD_YET,				// ´Ù½Ã Àü¸®Ç° ºÐ¹è ¹æ½ÄÀ» ¹Ù²Ü ¼ö ÀÖÀ» ¶§±îÁö ½Ã°£ÀÌ ÇÊ¿äÇÕ´Ï´Ù.
-	GAME_PARTY_NOBODY_CANT_RECEIVE_ITEM_RIGHT_NOW,			// ¾ÆÀÌÅÛÀ» °¡Áú ¼ö ÀÖ´Â ¸â¹ö°¡ ¾Æ¹«µµ ¾ø½À´Ï´Ù.
-	GAME_PARTY_NO_EMPTY_SPACE_IN_INVENTORY,					// ÀÎº¥Åä¸®¿¡ ºó °ø°£ÀÌ ¾ø½À´Ï´Ù.
-	GAME_PARTY_NO_EMPTY_SPACE_IN_PARTY_INVENTORY,			// ÆÄÆ¼ ÀÎº¥Åä¸®¿¡ ºó °ø°£ÀÌ ¾ø½À´Ï´Ù.
-	GAME_PARTY_MEMBER_IS_TOO_FAR,							// ¸â¹ö°¡ ³Ê¹« ¸Ö¸® ¶³¾îÁ® ÀÖ½À´Ï´Ù. Äù½ºÆ® °øÀ¯ ÇÒ¶§ »ç¿ë by niam
-	GAME_PARTY_INVITING_IS_NOT_ALLOWED,						// ÀÌ ÆÄÆ¼¿¡¼­´Â ÃÊ´ë°¡ Çã¿ëµÇÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_LEAVING_IS_NOT_ALLOWED,						// ÀÌ ÆÄÆ¼¿¡¼­´Â Å»Åð°¡ Çã¿ëµÇÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_KICKING_OUT_IS_NOT_ALLOWED,					// ÀÌ ÆÄÆ¼¿¡¼­´Â °­Á¦ Å»Åð°¡ Çã¿ëµÇÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_APPOINTING_A_LEADER_IS_NOT_ALLOWED,			// ÀÌ ÆÄÆ¼¿¡¼­´Â ÆÄÆ¼Àå ÀÓ¸íÀÌ Çã¿ëµÇÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_SHARETARGET_NOTFINDOBJECT,					// ÇØ´ç ¿ÀºêÁ§Æ®°¡ ¾ø½À´Ï´Ù [3/28/2008 SGpro]
-	GAME_PARTY_SHARETARGET_SLOTID_FAIL,						// °øÀ¯Å¸°Ù ½½·ÔID°¡ Àß¸øµÇ¾ú½À´Ï´Ù[3/28/2008 SGpro]
-	GAME_PARTY_DUNGEON_IN_PLAYER_FOUND,						// 1372 // ´øÀü¿¡ ¾ÆÁ÷ ³²¾ÆÀÖ´Â Ä³¸¯ÅÍ°¡ ÀÖ½À´Ï´Ù. 
-	GAME_PARTY_DICE_FAIL,									// ÆÄÆ¼ ÁÖ»çÀ§ °á°ú ½ÇÆÐ
-	GAME_PARTY_INVEN_ITEM_EXIST,							// ÆÄÆ¼ÀÎº¥¿¡ ¾ÆÀÌÅÛÀÌ ³²¾ÆÀÖ½À´Ï´Ù.
-	GAME_PARTY_ITEM_DICE_USING_NOW,							// ÆÄÆ¼ ¾ÆÀÌÅÛ ´ÙÀÌ½º°¡ »ç¿ëÁßÀÔ´Ï´Ù.
-	GAME_PARTY_ITEM_DICE_NOT_USING_NOW,						// ÆÄÆ¼ ¾ÆÀÌÅÛ ´ÙÀÌ½º°¡ ¾È »ç¿ëÁßÀÔ´Ï´Ù.
-	GAME_PARTY_DUNGEON_MIN_PLAYER_FAIL,						// ÆÄÆ¼ ´øÀüÀÇ ÃÖ¼ÒÀÎ¿øÀÌ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_PARTY_DUNGEON_OUT_RESERVED,						// ÆÄÆ¼ ´øÀü ³ª°¡±â ¿¹¾à NTL_MIN_DUNGEON_PARTYOUT_TIME ³²¾Ò½À´Ï´Ù..(Á¤ÀÇµÈ °ªÀÌ ¹Ù²î¸é ¹Ýµå½Ã ±âÈ¹ÂÊ GUI ´ã´çÀÚ¿¡°Ô ¾Ë·Á ÁÖ¼¼¿ä)
-	GAME_PARTY_MEMBER_NOT_SAME,								// ÆÄÆ¼ÀÎº¥¿¡ ¸â¹ö°¡ ´Ù¸¨´Ï´Ù.
-	GAME_PARTY_DUNGEON_ENTER_PARTY_FAIL,					// ÆÄÆ¼´øÀü¿¡ µé¾î°¡½Ã·Á¸é ÆÄÆ¼¸¦ »ý¼ºÇÏ½Ê½Ã¿ä.
-	GAME_PARTY_DUNGEON_IN_CHANGE_DIFF_NOW,					// ÆÄÆ¼´øÀü¾È¿¡¼± ³­ÀÌµµ º¯°æÀÌ ºÒ°¡´ÉÇÕ´Ï´Ù.
-	GAME_PARTY_CANT_INVITE_YOURSELF,						// ÀÚ±â ÀÚ½ÅÀ» ÆÄÆ¼¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.
+	GAME_SHOP_NOT_CLOSED,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_SHOP_ITEM_INVALID,					// ï¿½È¼ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_MOVE_CANT_GO_THERE,		// ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½Ô´Ï´ï¿½
+	GAME_WORLD_NOT_EXIST,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_MOVE_CANT_ALLOWED_ENTER,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_CANT_MOVE_AGAIN,								// ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_ALREADY_IN_PARTY,						// ï¿½Ì¹ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ANOTHER_PLAYER_IS_INVITING_YOU,				// ï¿½Ù¸ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾î°¡ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ï¿½Ï°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ANOTHER_PARTY_IS_INVITING_YOU,				// ï¿½Ù¸ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ï¿½Ï°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NOT_PROPER_PARTY_NAME_LENGTH,				// ï¿½ï¿½Æ¼ ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_PARTY_NAME_HAS_INVALID_CHARACTER,			// ï¿½ï¿½Æ¼ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ú°ï¿½ ï¿½ï¿½ï¿½ÔµÇ¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NOT_CREATED_FOR_SOME_REASON,					// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¾Ò½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_YOU_ARE_NOT_IN_PARTY,						// ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ONLY_ALLOWED_TO_PARTY_LEADER,				// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_NOT_AVAILABLE_OPERATION_RIGHT_NOW,			// ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ö´ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PARTY_NO_SUCH_A_PLAYER,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_TARGET_ALREADY_IN_PARTY,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_TARGET_ALREADY_HAS_INVITATION,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½Æ¼ ï¿½Ê´ë¸¦ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_NO_ROOM_FOR_NEW_MEMBER,						// ï¿½ï¿½ ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_IS_ALREADY_REGISTERED_TIMEQUEST,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_YOU_HAVE_NO_INVITATION,						// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½Ê´ë¸¦ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_PARTY_INVITOR_PLAYER_IS_IN_A_PARTY,				// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ï¿½ß´ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾î¸¦ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NO_SUCH_A_PARTY,								// ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_COULDNT_JOIN_FOR_SOME_REASON,				// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NO_SUCH_A_PLAYER_IN_THE_PARTY,				// ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_COULDNT_KICK_OUT_FOR_SOME_REASON,			// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½ï¿½Å³ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CANT_KICK_OUT_HIMSELF,						// ï¿½Ú±ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½ï¿½Å³ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_YOU_ARE_ALREADY_A_LEADER,					// ï¿½Ì¹ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_COULDNT_ASSIGN_A_LEADER_FOR_SOME_REASON,		// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_COULDNT_BE_DONE_FOR_SOME_REASON,				// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ZENNY_IS_LOCKED_RIGHT_NOW,					// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_THE_ITEM_IS_LOCKED,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_YOU_DONT_BELONG_TO_THE_PARTY,				// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_YOU_DONT_HAVE_THAT_MUCH_ZENNY,				// ï¿½×¸ï¿½Å­ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ONLY_EQUIP_ITEM_AVAILABLE_IN_THAT_SLOT,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Û¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_ZENNY_DOESNT_SATISFY_THE_CONDITION,			// ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_ZENNY_IS_IN_TRANSACTION,				// ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_UNKNOWN_ZENNY_LOOTING_METHOD,				// ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ð¹ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_UNKNOWN_ITEM_LOOTING_METHOD,					// ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ð¹ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_CANT_CHANGE_LOOTING_METHOD_YET,				// ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç° ï¿½Ð¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PARTY_NOBODY_CANT_RECEIVE_ITEM_RIGHT_NOW,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NO_EMPTY_SPACE_IN_INVENTORY,					// ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NO_EMPTY_SPACE_IN_PARTY_INVENTORY,			// ï¿½ï¿½Æ¼ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_IS_TOO_FAR,							// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½Ö¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½Ò¶ï¿½ ï¿½ï¿½ï¿½ by niam
+	GAME_PARTY_INVITING_IS_NOT_ALLOWED,						// ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ë°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_LEAVING_IS_NOT_ALLOWED,						// ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_KICKING_OUT_IS_NOT_ALLOWED,					// ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Å»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_APPOINTING_A_LEADER_IS_NOT_ALLOWED,			// ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½Ó¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_SHARETARGET_NOTFINDOBJECT,					// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ [3/28/2008 SGpro]
+	GAME_PARTY_SHARETARGET_SLOTID_FAIL,						// ï¿½ï¿½ï¿½ï¿½Å¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½IDï¿½ï¿½ ï¿½ß¸ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½[3/28/2008 SGpro]
+	GAME_PARTY_DUNGEON_IN_PLAYER_FOUND,						// 1372 // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½. 
+	GAME_PARTY_DICE_FAIL,									// ï¿½ï¿½Æ¼ ï¿½Ö»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_PARTY_INVEN_ITEM_EXIST,							// ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ITEM_DICE_USING_NOW,							// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_ITEM_DICE_NOT_USING_NOW,						// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_DUNGEON_MIN_PLAYER_FAIL,						// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¼ï¿½ï¿½Î¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PARTY_DUNGEON_OUT_RESERVED,						// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ NTL_MIN_DUNGEON_PARTYOUT_TIME ï¿½ï¿½ï¿½Ò½ï¿½ï¿½Ï´ï¿½..(ï¿½ï¿½ï¿½Çµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ ï¿½Ýµï¿½ï¿½ ï¿½ï¿½È¹ï¿½ï¿½ GUI ï¿½ï¿½ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½ ï¿½Ë·ï¿½ ï¿½Ö¼ï¿½ï¿½ï¿½)
+	GAME_PARTY_MEMBER_NOT_SAME,								// ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_DUNGEON_ENTER_PARTY_FAIL,					// ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½î°¡ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	GAME_PARTY_DUNGEON_IN_CHANGE_DIFF_NOW,					// ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½È¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PARTY_CANT_INVITE_YOURSELF,						// ï¿½Ú±ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½Ê´ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 	GAME_PARTY_CANT_INVITE_IN_WORLD,
 	GAME_PARTY_CANT_INVITE_FOR_SOME_REASON,
 	GAME_PARTY_DUNGEON_IS_NOT_CREATED,
@@ -601,66 +601,66 @@ enum eRESULTCODE
 	GAME_PARTY_CANT_JOIN_TARGET_SANDBAG,
 	GAME_PARTY_DUNGEON_BEING_INITIALIZED,
 	GAME_PARTY_DUNGEON_ENTER_USING_NPC,
-	GAME_PARTY_WRONG_CHARM_INVENTORY_SPECIFIED,				// ºÎÀû ÀÎº¥Åä¸®°¡ Àß¸ø ÁöÁ¤µÇ¾ú½À´Ï´Ù.
-	GAME_PARTY_CHARM_INVENTORY_IS_OPEN,						// ºÎÀû ÀÎº¥Åä¸®°¡ ¿­·Á ÀÖ½À´Ï´Ù.
-	GAME_PARTY_CHARM_INVENTORY_IS_CLOSED,					// ºÎÀû ÀÎº¥Åä¸®°¡ ´ÝÇô ÀÖ½À´Ï´Ù.
-	GAME_PARTY_CHARM_INVENTORY_SLOT_IS_NOT_EMPTY,			// ºÎÀû ÀÎº¥Åä¸® ½½·ÔÀÌ ºñ¾î ÀÖÁö ¾ÊÀº »óÅÂÀÔ´Ï´Ù.
-	GAME_PARTY_CHARM_INVENTORY_SLOT_IS_EMPTY,				// ºÎÀû ÀÎº¥Åä¸® ½½·ÔÀÌ ºñ¾î ÀÖ´Â »óÅÂÀÔ´Ï´Ù.
-	GAME_PARTY_NO_SUCH_A_VICTIM_ITEM,						// Á¸ÀçÇÏÁö ¾Ê´Â Á¦¹° ¾ÆÀÌÅÛÀÔ´Ï´Ù.
-	GAME_PARTY_UNIDENTIFIED_VICTIM_ITEM,					// Á¦¹° ¾ÆÀÌÅÛÀÌ °¨Á¤ÀÌ µÇÁö ¾ÊÀº »óÅÂÀÔ´Ï´Ù.
-	GAME_PARTY_VICTIM_ITEM_IS_NOT_YOURS,					// ´ç½ÅÀÌ µî·ÏÇÑ Á¦¹° ¾ÆÀÌÅÛÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_PARTY_CANT_UNREGISTER_CHARM_DUE_TO_VITIM,			// ÀÌ¹Ì µî·ÏÇÑ Á¦¹°ÀÌ ÀÖ¾î¼­ ºÎÀûÀ» ´Ù½Ã °¡Á®¿Ã ¼ö ¾ø½À´Ï´Ù.
-	GAME_PARTY_VICTIM_ZENNY_HASNT_CHANGED,					// ºÎÀû Á¦¹°·Î µî·ÏÇÑ Á¦´ÏÀÇ ¾çÀÌ ¹Ù²îÁö ¾Ê¾Ò½À´Ï´Ù.
-	GAME_PARTY_YOU_HAVENT_REGISTERED_VICTIM_ZENNY,			// Á¦´Ï¸¦ ºÎÀû Á¦¹°·Î µî·ÏÇÑ ÀûÀÌ ¾ø½À´Ï´Ù.
-	GAME_PARTY_TOO_MUCH_VICTIM_ZENNY_TO_UNREGISTER,			// µî·ÏÇÑ Á¦´ÏÀÇ ¾çº¸´Ù ¸¹Àº ¾çÀÇ Á¦´Ï¸¦ °¡Á®¿À·Á°í Çß½À´Ï´Ù.
-	GAME_PARTY_ONLY_LEADER_CAN_REGISTER_CHARM,				// ºÎÀûÀº ÆÄÆ¼ ¸®´õ¸¸ µî·ÏÇÒ ¼ö ÀÖ½À´Ï´Ù.
-	GAME_PARTY_ONLY_CHARM_ITEM_AVAILABLE_IN_THAT_SLOT,		// ºÎÀû ¾ÆÀÌÅÛ¸¸ µî·ÏÇÒ ¼ö ÀÖ´Â ½½·ÔÀÔ´Ï´Ù.
-	GAME_PARTY_SAME_CHARM_ALREADY_HAS_BEEN_REGISTERED,		// ÀÌ¹Ì È°¼ºÈ­µÇ¾î ÀÖ´Â ºÎÀû ¾ÆÀÌÅÛÀÔ´Ï´Ù.
-	GAME_PARTY_CHARM_ITEM_HASNT_BEEN_REGISTERED,			// ÇöÀç ºÎÀûÀÌ µî·ÏµÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_CHARM_SLOT_HAS_AN_ITEM_OF_IMPROPER_TYPE,		// ºÎÀû ½½·Ô¿¡ ºÎÀûÀÌ ¾Æ´Ñ ¾ÆÀÌÅÛÀÌ µî·ÏµÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_PARTY_CHARM_SLOT_HAS_UNKNOWN_CHARM_ITEM,			// ºÎÀû ½½·Ô¿¡ ¾Ë ¼ö ¾ø´Â ºÎÀûÀÌ µî·ÏµÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_PARTY_ITEMS_DONT_SATISFY_THE_CONDITION,			// Á¦¹° ¾ÆÀÌÅÛÀÌ ºÎÀûÀÇ Á¶°ÇÀ» ¸¸Á·½ÃÅ°Áö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_MEMBER_DOESNT_HAVE_ENOUGH_CHARM_POINT,		// µî·ÏÇÑ ºÎÀû Æ÷ÀÎÆ®º¸´Ù ÀûÀº Æ÷ÀÎÆ®¸¦ °¡Áø ÆÄÆ¼¿øÀÌ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_MEMBER_DOESNT_HAVE_ENOUGH_ZENNY,				// µî·ÏÇÑ Á¦´Ïº¸´Ù ÀûÀº Á¦´Ï¸¦ °¡Áø ÆÄÆ¼¿øÀÌ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_MEMBER_CHARM_POINT_IS_IN_TRANSACTION,		// ºÎÀû Æ÷ÀÎÆ®¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â »óÅÂÀÇ ÆÄÆ¼¿øÀÌ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_MEMBER_DOESNT_SATISFY_THE_CONDITION,			// ºÎÀû »ç¿ë Á¶°ÇÀ» ¸¸Á·½ÃÅ°Áö ¸øÇÑ ÆÄÆ¼¿øÀÌ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_CHARM_BUFF_REGISTERED_ALREADY,				// ÀÌ¹Ì µî·ÏµÈ ºÎÀû ¹öÇÁ°¡ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_NO_CHARM_BUFF_REGISTERED,					// µî·ÏµÈ ºÎÀû ¹öÇÁ°¡ ¾ø½À´Ï´Ù.
-	GAME_PARTY_INVALID_INVENTORY_SLOT_INDEX,				// ÆÄÆ¼ ÀÎº¥Åä¸®ÀÇ ¾ÆÀÌÅÛ À§Ä¡°¡ Àß¸ø ÁöÁ¤µÇ¾ú½À´Ï´Ù.
-	GAME_PARTY_TOO_MANY_CONTRIBUTION_POINTS_TO_INVEST,		// ÅõÀÚÇÒ ¼ö ÀÖ´Â ±â¿©µµÀÇ ¹üÀ§¸¦ ³Ñ¾ú½À´Ï´Ù.
-	GAME_PARTY_ONLY_EQUIP_ITEM_ALLOWED_FOR_CHARM_POINT,		// ÀåÂø ¾ÆÀÌÅÛÀ¸·Î¸¸ ºÎÀû Æ÷ÀÎÆ®¸¦ ¾òÀ» ¼ö ÀÖ½À´Ï´Ù.
-	GAME_PARTY_IDENTIFIED_ITEM_NEEDED_FOR_CHARM_POINT,		// °¨Á¤µÈ ¾ÆÀÌÅÛÀ¸·Î¸¸ ºÎÀû Æ÷ÀÎÆ®¸¦ ¾òÀ» ¼ö ÀÖ½À´Ï´Ù.
-	GAME_PARTY_INVEN_INVEST_ZENNY_NOT_ENOUGH,				// ÆÄÆ¼ÀÎº¥¿¡ ÅõÀÚÇÒ µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_PARTY_INVEN_LOCKED,								// ÆÄÆ¼ÀÎº¥ÀÌ Àá°å½À´Ï´Ù.
-	GAME_PARTY_INVEN_ITEM_NON_EXIST,						// ÆÄÆ¼ÀÎº¥ ÇØ´ç ½½·Ô¿¡ ¾ÆÀÌÅÛ ¾ø½À´Ï´Ù.
-	GAME_PARTY_INVEN_DISTRIBUTE_METHOD_NOT_MATCH,			// ºÐ¹è¹æ½ÄÀÌ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_PARTY_MEMBER_ZENNY_IS_LOCK,						// ÆÄÆ¼ ¸â¹öÁß Á¦´Ï°¡ Àá±ä »óÅÂ°¡ ÀÖ½À´Ï´Ù.
-	GAME_PARTY_INVEN_LOCK_FIRST,							// ÆÄÆ¼ÀÎº¥ÀÌ ¿­·ÁÀÖ½À´Ï´Ù. ¸ÕÀú ´Ý¾ÆÁÖ½Ê½Ã¿ä.
-	GAME_PARTY_INVEN_UNDER_INVEST,							// ÆÄÆ¼ÀÎº¥¿¡ ÅõÀÚµÈ ÃÖ´ë±Ý¾× º¸´Ù ³ô¾Æ¾ßÇÕ´Ï´Ù.
-	GAME_HTB_NO_HTB_RESULT,							// ÁøÇàÇÒ HTB°¡ ¾ø½À´Ï´Ù
-	GAME_HTB_CANT_FORWARD_ANYMORE,							// ´õÀÌ»ó ÁøÇàÇÒ HTB´Ü°è°¡ ¾ø½À´Ï´Ù.
-	GAME_HTB_NOT_ENOUGH_RP_BALL,							// RP ±¸½½ÀÌ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_HTB_YOU_ALREADY_USED_RP_BALL,						// ÀÌ¹Ì RP ±¸½½À» »ç¿ëÇÑ »óÅÂÀÔ´Ï´Ù.
-	GAME_HTB_YOU_HAVE_NO_RELATION_WITH_HTB,					// 1404 // HTB¿Í °ü·Ã ¾ø´Â »óÅÂÀÔ´Ï´Ù.
-	GAME_WORLD_ENTER_NEED_LOW_LEVEL, // ÇØ´ç Áö¿ª¿¡ ÁøÀÔÇÏ±â¿¡´Â ³·Àº ·¹º§ÀÔ´Ï´Ù.
-	GAME_WORLD_ENTER_NEED_HIGH_LEVEL, // ÇØ´ç Áö¿ª¿¡ ÁøÀÔÇÏ±â¿¡´Â ³ôÀº ·¹º§ÀÔ´Ï´Ù.
-	GAME_WORLD_ENTER_NEED_ITEM, // ÇØ´ç Áö¿ª¿¡ ÁøÀÔÇÏ±âÀ§ÇÑ ÇÊ¿ä  ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù.
-	GAME_FREEBATTLE_TARGET_HAS_NO_MATCH, // ´ë»óÀÌ °áÅõ¸¦ ÁøÇàÇÒ ¼ö ¾÷½À´Ï´Ù.
-	GAME_FREEBATTLE_WRONG_PLACE, // °áÅõ¸¦ ÇÒ ¼ö ¾ø´Â Áö¿ªÀÔ´Ï´Ù.
-	GAME_FREEBATTLE_ALREADY_HAS_MATCH, // ÀÌ¹Ì °áÅõÁßÀÔ´Ï´Ù.
-	GAME_FREEBATTLE_TARGET_ALREADY_HAS_MATCH, // ÀÌ¹Ì °áÅõÁßÀÎ ´ë»óÀÔ´Ï´Ù.
-	GAME_FREEBATTLE_CHALLENGE_TIME_REMAIN, // ¾ÆÁ÷ µµÀü ´ë±â ½Ã°£ÀÔ´Ï´Ù.
-	GAME_FREEBATTLE_CHALLENGE_ACCEPT_DENIED, // °áÅõ ½ÅÃ»À» °ÅÀý´çÇß½À´Ï´Ù.
-	GAME_FREEBATTLE_CHALLENGE_ACCEPT_TIME_DENIED, // °áÅõ ½ÅÃ»¿¡ ÀÀ´äÀ» ÇÏÁö ¾Ê¾Æ ÀÚµ¿À¸·Î °ÅÀýµÇ¾ú½À´Ï´Ù.
-	GAME_FREEBATTLE_CHALLENGE_WAIT_TIME_DENIED, // °áÅõ ½ÅÃ»¿¡ ´ëÇÑ ÀÀ´äÀÌ ¾ø¾î ÀÚµ¿À¸·Î °ÅÀýµÇ¾ú½À´Ï´Ù.
-	GAME_FREEBATTLE_ERROR_HAS_NO_MATCH, // ¿¡·¯(¿¡·¯ÄÚµå) - °áÅõ¸¦ ÁøÇàÇÒ ¼ö ¾÷½À´Ï´Ù.
-	GAME_FREEBATTLE_ERROR_TARGET_HAS_NO_MATCH, // ¿¡·¯(¿¡·¯ÄÚµå)  - ´ë»óÀÌ °áÅõ¸¦ ÁøÇàÇÒ ¼ö ¾÷½À´Ï´Ù.
-	GAME_FREEBATTLE_ERROR_WRONG_PEER, // ¿¡·¯(¿¡·¯ÄÚµå) - Àß¸øµÈ °áÅõ ´ë»óÀ» °¡Áö°í ÀÖ½À´Ï´Ù.
-	GAME_FREEBATTLE_ERROR_TARGET_WRONG_PEER, // ¿¡·¯(¿¡·¯ÄÚµå) - ´ë»óÀÌ Àß¸øµÈ °áÅõ ´ë»óÀ» °¡Áö°í ÀÖ½À´Ï´Ù.
-	GAME_WORLD_ENTER_NEED_REPUTATION, // ÇØ´ç Áö¿ª¿¡ ÁøÀÔÇÏ±âÀ§ÇÑ ÇÊ¿ä ¸í¼ºÀÌ ³·½À´Ï´Ù.
-	GAME_WORLD_NOT_FOUND,			  // ÇØ´ç Áö¿ªÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_WORLD_ENTER_DISAPPROVAL,	 // ÇØ´ç Áö¿ª¿¡ ÁøÀÔÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_SCOUTER_TARGET_SELF_FAIL,	 // ÀÚ±â ÀÚ½ÅÀ» ´ë»óÀ¸·Î ºÒ°¡´ÉÇÕ´Ï´Ù.
+	GAME_PARTY_WRONG_CHARM_INVENTORY_SPECIFIED,				// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ß¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CHARM_INVENTORY_IS_OPEN,						// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CHARM_INVENTORY_IS_CLOSED,					// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CHARM_INVENTORY_SLOT_IS_NOT_EMPTY,			// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_CHARM_INVENTORY_SLOT_IS_EMPTY,				// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_NO_SUCH_A_VICTIM_ITEM,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_UNIDENTIFIED_VICTIM_ITEM,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_VICTIM_ITEM_IS_NOT_YOURS,					// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_PARTY_CANT_UNREGISTER_CHARM_DUE_TO_VITIM,			// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¾î¼­ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_VICTIM_ZENNY_HASNT_CHANGED,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ï¿½ ï¿½Ê¾Ò½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_YOU_HAVENT_REGISTERED_VICTIM_ZENNY,			// ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_TOO_MUCH_VICTIM_ZENNY_TO_UNREGISTER,			// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½çº¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ONLY_LEADER_CAN_REGISTER_CHARM,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ONLY_CHARM_ITEM_AVAILABLE_IN_THAT_SLOT,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Û¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_SAME_CHARM_ALREADY_HAS_BEEN_REGISTERED,		// ï¿½Ì¹ï¿½ È°ï¿½ï¿½È­ï¿½Ç¾ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PARTY_CHARM_ITEM_HASNT_BEEN_REGISTERED,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CHARM_SLOT_HAS_AN_ITEM_OF_IMPROPER_TYPE,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CHARM_SLOT_HAS_UNKNOWN_CHARM_ITEM,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ô¿ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ITEMS_DONT_SATISFY_THE_CONDITION,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_DOESNT_HAVE_ENOUGH_CHARM_POINT,		// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_DOESNT_HAVE_ENOUGH_ZENNY,				// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ïºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_CHARM_POINT_IS_IN_TRANSACTION,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_DOESNT_SATISFY_THE_CONDITION,			// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_CHARM_BUFF_REGISTERED_ALREADY,				// ï¿½Ì¹ï¿½ ï¿½ï¿½Ïµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_NO_CHARM_BUFF_REGISTERED,					// ï¿½ï¿½Ïµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_INVALID_INVENTORY_SLOT_INDEX,				// ï¿½ï¿½Æ¼ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½ß¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_TOO_MANY_CONTRIBUTION_POINTS_TO_INVEST,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½â¿©ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_ONLY_EQUIP_ITEM_ALLOWED_FOR_CHARM_POINT,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_IDENTIFIED_ITEM_NEEDED_FOR_CHARM_POINT,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_INVEN_INVEST_ZENNY_NOT_ENOUGH,				// ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PARTY_INVEN_LOCKED,								// ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_INVEN_ITEM_NON_EXIST,						// ï¿½ï¿½Æ¼ï¿½Îºï¿½ ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½Ô¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_INVEN_DISTRIBUTE_METHOD_NOT_MATCH,			// ï¿½Ð¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_MEMBER_ZENNY_IS_LOCK,						// ï¿½ï¿½Æ¼ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_PARTY_INVEN_LOCK_FIRST,							// ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ ï¿½Ý¾ï¿½ï¿½Ö½Ê½Ã¿ï¿½.
+	GAME_PARTY_INVEN_UNDER_INVEST,							// ï¿½ï¿½Æ¼ï¿½Îºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Úµï¿½ ï¿½Ö´ï¿½Ý¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¾ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_HTB_NO_HTB_RESULT,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ HTBï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_HTB_CANT_FORWARD_ANYMORE,							// ï¿½ï¿½ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ HTBï¿½Ü°è°¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_HTB_NOT_ENOUGH_RP_BALL,							// RP ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_HTB_YOU_ALREADY_USED_RP_BALL,						// ï¿½Ì¹ï¿½ RP ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_HTB_YOU_HAVE_NO_RELATION_WITH_HTB,					// 1404 // HTBï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_WORLD_ENTER_NEED_LOW_LEVEL, // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±â¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_WORLD_ENTER_NEED_HIGH_LEVEL, // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±â¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_WORLD_ENTER_NEED_ITEM, // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_TARGET_HAS_NO_MATCH, // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_WRONG_PLACE, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_FREEBATTLE_ALREADY_HAS_MATCH, // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_FREEBATTLE_TARGET_ALREADY_HAS_MATCH, // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_FREEBATTLE_CHALLENGE_TIME_REMAIN, // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_FREEBATTLE_CHALLENGE_ACCEPT_DENIED, // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_CHALLENGE_ACCEPT_TIME_DENIED, // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¾ï¿½ ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_CHALLENGE_WAIT_TIME_DENIED, // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_ERROR_HAS_NO_MATCH, // ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½) - ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_ERROR_TARGET_HAS_NO_MATCH, // ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½)  - ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_ERROR_WRONG_PEER, // ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½) - ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_FREEBATTLE_ERROR_TARGET_WRONG_PEER, // ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½ï¿½Úµï¿½) - ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_ENTER_NEED_REPUTATION, // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_NOT_FOUND,			  // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_WORLD_ENTER_DISAPPROVAL,	 // ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_SCOUTER_TARGET_SELF_FAIL,	 // ï¿½Ú±ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
 	GAME_SCOUTER_TARGET_FAIL_FOR_NPC,
 	GAME_ITEM_CANNOT_DELETE,
 	GAME_ITEM_LOOTING_FAIL_FOR_DICELOOT,
@@ -674,42 +674,42 @@ enum eRESULTCODE
 
 	//////////////////////////////////////////////////////////////////////////
 	//
-	// Trigger system °ü·Ã ¸Þ½ÃÁöµé
+	// Trigger system ï¿½ï¿½ï¿½ï¿½ ï¿½Þ½ï¿½ï¿½ï¿½ï¿½ï¿½
 	//
 	//////////////////////////////////////////////////////////////////////////
 
-	GAME_TS_WARNING_NOT_SATISFY_REWARD_CONDITIONS ,	// º¸»ó ¹ÞÀ» ¼ö ÀÖ´Â Á¶°ÇÀ» ¸¸Á·ÇÏÁö ¸øÇÕ´Ï´Ù.
-	GAME_TS_WARNING_MUST_SELECT_ONE_SEL_REWARD,		// ¼±ÅÃ º¸»óÀÌ Á¸ÀçÇÕ´Ï´Ù. ¹Ýµå½Ã ÇÏ³ªÀÇ ¼±ÅÃº¸»óÀ» ¼±ÅÃÇØ¾ß ÇÕ´Ï´Ù.
-	GAME_TS_WARNING_PROCESSING_PRE_CONFIRM_REQ,		// ÀÌÀü ÁøÇà ¿äÃ»ÀÌ Ã³¸®ÁßÀÔ´Ï´Ù. (ÁøÇà)
-	GAME_TS_WARNING_NOW_TIME_WAIT,					// ÀÌÀü ÁøÇà ¿äÃ»ÀÌ Ã³¸®ÁßÀÔ´Ï´Ù. (½Ã°£)
-	GAME_TS_WARNING_OVERFLOW_MAX_TS_NUM,			// ½ÇÇà°¡´ÉÇÑ ÃÖ´ë Æ®¸®°Å °³¼ö°¡ ³Ñ¾ú½À´Ï´Ù.
+	GAME_TS_WARNING_NOT_SATISFY_REWARD_CONDITIONS ,	// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_TS_WARNING_MUST_SELECT_ONE_SEL_REWARD,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. ï¿½Ýµï¿½ï¿½ ï¿½Ï³ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ãºï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø¾ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_TS_WARNING_PROCESSING_PRE_CONFIRM_REQ,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. (ï¿½ï¿½ï¿½ï¿½)
+	GAME_TS_WARNING_NOW_TIME_WAIT,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. (ï¿½Ã°ï¿½)
+	GAME_TS_WARNING_OVERFLOW_MAX_TS_NUM,			// ï¿½ï¿½ï¿½à°¡ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_TS_WARNING_SYSTEM_WAIT,					// ´Ù¸¥ ½Ã½ºÅÛ°ú Ãæµ¹ÀÌ ÀÏ¾î³­ °æ¿ì. Àá½Ã ±â´Ù·Á ÁÖ¼¼¿ä.
-	GAME_TS_WARNING_INVENTORY_IS_LOCK,				// ¾ÆÀÌÅÛ ÀÎº¥Åä¸®°¡ lockÀÌ °É·Á ÀÖÀ½
-	GAME_TS_WARNING_INVENTORY_IS_FULL,				// ¾ÆÀÌÅÛ ÀÎº¥Åä¸®°¡ °¡µæÃ¡À½
-	GAME_TS_WARNING_QUEST_INVENTORY_IS_FULL,		// Äù½ºÆ® ÀÎº¥Åä¸®°¡ °¡µæ Ã¡À½
-	GAME_TS_WARNING_INVALID_QUEST_ITEM_DELETE_COUNT,// Äù½ºÆ® ¾ÆÀÌÅÛÀÇ »èÁ¦ ¿äÃ» °¹¼ö°¡ Æ²¸²
-	GAME_TS_WARNING_REWARD_FAIL,					// º¸»óÀ» ÇÏÁö ¸øÇÔ(¾Æ¸¶ ÀÌ ¸Þ½ÃÁö°¡ °¥ÀÏÀº ¾øÀ»°ÍÀÓ)
-	GAME_TS_WARNING_EQUIP_SLOT_NOT_EMPTY,			// Àåºñ ½½·ÔÀÌ ºñ¾îÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_TS_WARNING_EQUIP_SLOT_LOCK,				// Àåºñ ½½·ÔÀÌ Àá°ÜÀÖ½À´Ï´Ù.
-	GAME_TS_WARNING_CLASS_CHANGE_CLASS_FAIL,		// ÀüÁ÷ Å¬·¡½º°¡ ´Ù¸§
-	GAME_TS_WARNING_CLASS_CHANGE_LEVEL_FAIL,		// ÀüÁ÷ ·¹º§ÀÌ ¾ÈµÊ
-	GAME_TS_WARNING_ESCORT_EXCEED_MEMBER,			// ¸â¹ö ÃÊ°ú
-	GAME_TS_WARNING_ESCORT_NOT_SHARED,				// °øÀ¯ ¸ðµå°¡ ¾Æ´Ô
-	GAME_TS_WARNING_ESCORT_TRIGGER_TYPE_WRONG,		// Æ®¸®°Å Å¸ÀÔÀÌ ´Ù¸§
-	GAME_TS_WARNING_ESCORT_TRIGGER_ID_WRONG,		// Æ®¸®°Å ¾ÆÀÌµð°¡ ´Ù¸§
-	GAME_TS_WARNING_ESCORT_PARTY_WRONG,				// ÆÄÆ¼°¡ ´Ù¸§
-	GAME_TS_WARNING_ESCORT_ALREADY_EXIST,			// ÀÌ¹Ì µî·ÏµÇ¾î ÀÖÀ½
-	GAME_TS_WARNING_TMQ_COUPON_NOT_ENOUGH,			// TMQ¿¡¼­ ÄíÆùÀÌ ºÎÁ·ÇÔ
+	GAME_TS_WARNING_SYSTEM_WAIT,					// ï¿½Ù¸ï¿½ ï¿½Ã½ï¿½ï¿½Û°ï¿½ ï¿½æµ¹ï¿½ï¿½ ï¿½Ï¾î³­ ï¿½ï¿½ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½Ù·ï¿½ ï¿½Ö¼ï¿½ï¿½ï¿½.
+	GAME_TS_WARNING_INVENTORY_IS_LOCK,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ lockï¿½ï¿½ ï¿½É·ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_TS_WARNING_INVENTORY_IS_FULL,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ã¡ï¿½ï¿½
+	GAME_TS_WARNING_QUEST_INVENTORY_IS_FULL,		// ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¡ï¿½ï¿½
+	GAME_TS_WARNING_INVALID_QUEST_ITEM_DELETE_COUNT,// ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã» ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Æ²ï¿½ï¿½
+	GAME_TS_WARNING_REWARD_FAIL,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½Æ¸ï¿½ ï¿½ï¿½ ï¿½Þ½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½)
+	GAME_TS_WARNING_EQUIP_SLOT_NOT_EMPTY,			// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_WARNING_EQUIP_SLOT_LOCK,				// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_WARNING_CLASS_CHANGE_CLASS_FAIL,		// ï¿½ï¿½ï¿½ï¿½ Å¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½
+	GAME_TS_WARNING_CLASS_CHANGE_LEVEL_FAIL,		// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Èµï¿½
+	GAME_TS_WARNING_ESCORT_EXCEED_MEMBER,			// ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½
+	GAME_TS_WARNING_ESCORT_NOT_SHARED,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½å°¡ ï¿½Æ´ï¿½
+	GAME_TS_WARNING_ESCORT_TRIGGER_TYPE_WRONG,		// Æ®ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½
+	GAME_TS_WARNING_ESCORT_TRIGGER_ID_WRONG,		// Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìµï¿½ ï¿½Ù¸ï¿½
+	GAME_TS_WARNING_ESCORT_PARTY_WRONG,				// ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½Ù¸ï¿½
+	GAME_TS_WARNING_ESCORT_ALREADY_EXIST,			// ï¿½Ì¹ï¿½ ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_TS_WARNING_TMQ_COUPON_NOT_ENOUGH,			// TMQï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-	GAME_TS_WARNING_WPS_ALREDY_USED_BY_OTHER_PLAYER,// ÀÌ¹Ì ´Ù¸¥ À¯Àú°¡ ¼öÇàÁßÀÔ´Ï´Ù.
-	GAME_TS_WARNING_WPS_CAN_NOT_JOIN_NOW,			// Áö±ÝÀº ¼öÇà ÇÒ ¼ö ¾ø½À´Ï´Ù.
+	GAME_TS_WARNING_WPS_ALREDY_USED_BY_OTHER_PLAYER,// ï¿½Ì¹ï¿½ ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_TS_WARNING_WPS_CAN_NOT_JOIN_NOW,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_TS_WARNING_CAN_NOT_FIND_VISIT_EVT,			// °ü·ÃµÈ ¹æ¹® ÀÌº¥Æ®°¡ ¾ø½À´Ï´Ù. for visit event
-	GAME_TS_WARNING_ALREADY_VISITED,				// ÀÌ¹Ì ¿Ï·áÇß½À´Ï´Ù. for visit event
-	GAME_TS_WARNING_WRONG_CONDITION,				// ¼öÇà Á¶°ÇÀÌ ¸ÂÁö ¾Ê½À´Ï´Ù.
-	GAME_TS_WARNING_CANNOT_FIND_QUEST_ITEM,			// Äù½ºÆ® ¾ÆÀÌÅÛÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_WARNING_DEL_FORBIDDENDEL_QUEST_ITEM,	// Áö¿ï¼ö ¾ø´Â Äù½ºÆ® ¾ÆÀÌÅÛÀÔ´Ï´Ù.
+	GAME_TS_WARNING_CAN_NOT_FIND_VISIT_EVT,			// ï¿½ï¿½ï¿½Ãµï¿½ ï¿½æ¹® ï¿½Ìºï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. for visit event
+	GAME_TS_WARNING_ALREADY_VISITED,				// ï¿½Ì¹ï¿½ ï¿½Ï·ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½. for visit event
+	GAME_TS_WARNING_WRONG_CONDITION,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_WARNING_CANNOT_FIND_QUEST_ITEM,			// ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_WARNING_DEL_FORBIDDENDEL_QUEST_ITEM,	// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
 	GAME_TS_WARNING_IMPROPER_NUMBER_OF_SEL_REWARD,
 	GAME_TS_WARNING_ROLLBACK_FAIL,
@@ -731,96 +731,96 @@ enum eRESULTCODE
 
 	//-----------------------------------------------------------------
 
-	GAME_TS_ERROR_RUN_ERROR,						// Æ®¸®°Å ÁøÇà ¿¡·¯
-	GAME_TS_ERROR_CS_SCRIPT_MISSMATCH,				// ´ÙÀ½¿¡ ÁøÇàÇØ¾ßÇÒ ÄÁÅ×ÀÌ³Ê Å¸ÀÔÀÌ CS °£¿¡ ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_TS_ERROR_NO_IMP_CONT_TYPE,					// ±¸ÇöµÇÁö ¾ÊÀº ÄÁÅ×ÀÌ³Ê Å¸ÀÔÀÌ »ç¿ëµÇ¾ú½À´Ï´Ù.
-	GAME_TS_ERROR_CANNOT_CREATE_TS_OBJECT,			// Æ®¸®°Å ¿ÀºêÁ§Æ® »ý¼º ½ÇÆÐ.
-	GAME_TS_ERROR_CANNOT_FIND_TID,					// Æ®¸®°Å¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_ERROR_CANNOT_FIND_TCID,					// ÄÁÅ×ÀÌ³Ê¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_ERROR_CANNOT_PROGRESS_REPEAT_QUEST,		// ¹Ýº¹ Äù½ºÆ®´Â ¿À·ÎÁö ÇÑ¹ø¸¸ ÁøÇàÇÒ ¼ö ÀÖ½À´Ï´Ù
+	GAME_TS_ERROR_RUN_ERROR,						// Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_TS_ERROR_CS_SCRIPT_MISSMATCH,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ø¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì³ï¿½ Å¸ï¿½ï¿½ï¿½ï¿½ CS ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_NO_IMP_CONT_TYPE,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì³ï¿½ Å¸ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CANNOT_CREATE_TS_OBJECT,			// Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
+	GAME_TS_ERROR_CANNOT_FIND_TID,					// Æ®ï¿½ï¿½ï¿½Å¸ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CANNOT_FIND_TCID,					// ï¿½ï¿½ï¿½ï¿½ï¿½Ì³Ê¸ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CANNOT_PROGRESS_REPEAT_QUEST,		// ï¿½Ýºï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½
 
-	GAME_TS_ERROR_SYSTEM,							// ÀÏ¹ÝÀûÀÎ ½Ã½ºÅÛ»óÀÇ ¿¡·¯[¹ö±×]
-	GAME_TS_ERROR_TRIGGER_SYSTEM,					// Trigger System ¿¡¼­ ¿¡·¯°¡ ³­ °æ¿ì
-	GAME_TS_ERROR_QUERY_SERVER,						// Äõ¸® ¼­¹ö ¿¡·¯
-	GAME_TS_ERROR_CANNOT_FIND_ITEM_TBLIDX,			// Å×ÀÌºí¿¡¼­ ¾ÆÀÌÅÛÀ» Ã£À»¼ö ¾ø´Ù
-	GAME_TS_ERROR_CANNOT_FIND_SKILL_TBLIDX,			// ½ºÅ³À» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_ERROR_CANNOT_LEARN_SKILL,				// ½ºÅ³À» ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_ERROR_CANNOT_ADD_QUEST_EVENT_DATA,		// ÀÌº¥Æ® ¿ÉÀú¹ö¿¡ ÀÌº¥Æ®¸¦ µî·ÏÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_ERROR_CANNOT_FIND_QUEST_ITEM,			// Äù½ºÆ® ¾ÆÀÌÅÛÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_TS_ERROR_CREATE_ITEM_COUNT_OVER,			// ÇÑ¹ø¿¡ »ý¼ºÇÒ ¼ö ÀÖ´Â Á¦ÇÑ °¹¼ö¸¦ ³Ñ¾ú´Ù.
-	GAME_TS_ERROR_DELETE_ITEM_COUNT_OVER,			// ÇÑ¹ø¿¡ »èÁ¦ÇÒ ¼ö ÀÖ´Â Á¦ÇÑ °¹¼ö¸¦ ³Ñ¾ú´Ù
-	GAME_TS_ERROR_CANNOT_FIND_PC,					// PC¸¦ Ã£À» ¼ö ¾ø´Ù
-	GAME_TS_ERROR_TRIGGER_OBJECT_NOT_EXIST,			// Á¸ÀçÇÏÁö ¾Ê´Â Æ®¸®°Å ¿ÀºêÁ§Æ® ÀÔ´Ï´Ù.
-	GAME_TS_ERROR_TRIGGER_OBJECT_INVALID_FUNCFLAG,	// ±â´ÉÀÌ ¿Ã¹Ù¸£Áö ¾ÊÀº Æ®¸®°Å ¿ÀºêÁ§Æ®ÀÔ´Ï´Ù.
+	GAME_TS_ERROR_SYSTEM,							// ï¿½Ï¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã½ï¿½ï¿½Û»ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½]
+	GAME_TS_ERROR_TRIGGER_SYSTEM,					// Trigger System ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½
+	GAME_TS_ERROR_QUERY_SERVER,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_TS_ERROR_CANNOT_FIND_ITEM_TBLIDX,			// ï¿½ï¿½ï¿½Ìºï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_TS_ERROR_CANNOT_FIND_SKILL_TBLIDX,			// ï¿½ï¿½Å³ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CANNOT_LEARN_SKILL,				// ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CANNOT_ADD_QUEST_EVENT_DATA,		// ï¿½Ìºï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ìºï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CANNOT_FIND_QUEST_ITEM,			// ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TS_ERROR_CREATE_ITEM_COUNT_OVER,			// ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾ï¿½ï¿½ï¿½.
+	GAME_TS_ERROR_DELETE_ITEM_COUNT_OVER,			// ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾ï¿½ï¿½ï¿½
+	GAME_TS_ERROR_CANNOT_FIND_PC,					// PCï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_TS_ERROR_TRIGGER_OBJECT_NOT_EXIST,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ô´Ï´ï¿½.
+	GAME_TS_ERROR_TRIGGER_OBJECT_INVALID_FUNCFLAG,	// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¹Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Æ®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½Ô´Ï´ï¿½.
 
 	//-----------------------------------------------------------------
-	GAME_PET_CANT_MAKE_MORE_SUMMON_PET,			// ´õ ÀÌ»ó ¼ÒÈ¯ÆêÀ» ºÎ¸¦ ¼ö ¾ø½À´Ï´Ù.
-	GAME_PET_CANT_MAKE_MORE_ITEM_PET,					 // ´õ ÀÌ»ó ¾ÆÀÌÅÛ ÆêÀ» ºÎ¸¦ ¼ö ¾ø½À´Ï´Ù.
-	GAME_PET_COULDNT_BE_DONE_FOR_SOME_REASON,			// ½Ã½ºÅÛ ¹®Á¦·Î ¿äÃ»À» Ã³¸®ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_PET_TARGET_IS_NOT_SPAWNED,						// ´ë»óÀÌ ¼ÒÈ¯µÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.
+	GAME_PET_CANT_MAKE_MORE_SUMMON_PET,			// ï¿½ï¿½ ï¿½Ì»ï¿½ ï¿½ï¿½È¯ï¿½ï¿½ï¿½ï¿½ ï¿½Î¸ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PET_CANT_MAKE_MORE_ITEM_PET,					 // ï¿½ï¿½ ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Î¸ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PET_COULDNT_BE_DONE_FOR_SOME_REASON,			// ï¿½Ã½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PET_TARGET_IS_NOT_SPAWNED,						// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ï¿½Ç¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 	//-----------------------------------------------------------------
-	GAME_GUILD_NO_GUILD_MANAGER_NPC_FOUND,			// ±æµå ¸Å´ÏÀú NPC¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_NOT_GUILD_MANAGER_NPC,						// ±æµå ¸Å´ÏÀú NPC°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_GUILD_GUILD_MANAGER_IS_TOO_FAR,					// ¼±ÅÃÇÑ ±æµå ¸Å´ÏÀú°¡ ³Ê¹« ¸Ö¾î ´ëÈ­¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_NEED_MORE_ZENNY_FOR_NEW_GUILD,				// ±æµå »ý¼ºÀ» À§ÇØ¼­´Â Á¦´Ï°¡ ´õ ÇÊ¿äÇÕ´Ï´Ù.
-	GAME_GUILD_NOT_PROPER_GUILD_NAME_LENGTH,				// ±æµå ÀÌ¸§ ±æÀÌ°¡ ÀûÀýÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_GUILD_NAME_HAS_INVALID_CHARACTER,			// ±æµå ÀÌ¸§¿¡ »ç¿ë ºÒ°¡´ÉÇÑ ¹®ÀÚ°¡ Æ÷ÇÔµÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_GUILD_NOT_PROPER_GUILD_NAME,						// ±æµå ÀÌ¸§ÀÌ ÀûÀýÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_SAME_GUILD_NAME_EXIST,						// µ¿ÀÏ ±æµå ÀÌ¸§ÀÌ Á¸ÀçÇÕ´Ï´Ù.
-	GAME_GUILD_NOT_EXIST,									// ÇØ´ç ±æµå°¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_NON_EXISTING_GUILD_FUNCTION,					// ¾Ë ¼ö ¾ø´Â ±æµå ±â´ÉÀÔ´Ï´Ù.
+	GAME_GUILD_NO_GUILD_MANAGER_NPC_FOUND,			// ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ NPCï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NOT_GUILD_MANAGER_NPC,						// ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ NPCï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_GUILD_GUILD_MANAGER_IS_TOO_FAR,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½Ö¾ï¿½ ï¿½ï¿½È­ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NEED_MORE_ZENNY_FOR_NEW_GUILD,				// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_NOT_PROPER_GUILD_NAME_LENGTH,				// ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_GUILD_NAME_HAS_INVALID_CHARACTER,			// ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ú°ï¿½ ï¿½ï¿½ï¿½ÔµÇ¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NOT_PROPER_GUILD_NAME,						// ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_SAME_GUILD_NAME_EXIST,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_NOT_EXIST,									// ï¿½Ø´ï¿½ ï¿½ï¿½å°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NON_EXISTING_GUILD_FUNCTION,					// ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
-	GAME_GUILD_ALREADY_HAS_GUILD_FUNCTION,					// ÀÌ¹Ì °¡Áö°í ÀÖ´Â ±æµå ±â´ÉÀÔ´Ï´Ù.
-	GAME_GUILD_NEED_PREREQUISITE_GUILD_FUNCTION,			// ÇÑ ´Ü°è ³·Àº ±æµå ±â´ÉÀ» È¹µæÇÑ »óÅÂ¿©¾ß ÇÕ´Ï´Ù.
-	GAME_GUILD_NEED_MORE_GUILD_POINT,						// ´õ ¸¹Àº ±æµå Æ÷ÀÎÆ®°¡ ÇÊ¿äÇÕ´Ï´Ù.
-	GAME_GUILD_NEED_MORE_ZENNY,								// ´õ ¸¹Àº Á¦´Ï°¡ ÇÊ¿äÇÕ´Ï´Ù.
-	GAME_GUILD_NEED_LEVEL_MORE,								// ·¹º§ÀÌ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_GUILD_GIVE_ZENNY_NOT_MATCHED,						// ±æµå Æ÷ÀÎÆ®¸¦ ¾ò±âÀ§ÇØ¼­´Â 1000À¸·Î ³ª´©¾î ¶³¾îÁö°í 1000 ÀÌ»óÀÌ¿©¾ß ÇÕ´Ï´Ù.
-	GAME_GUILD_NO_GUILD_FOUND,								// ±æµå¿¡ °¡ÀÔµÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_MARK_ARLEADY_CREATED,						// ±æµå¸¶Å©°¡ ÀÌ¹Ì »ý¼º µÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_GUILD_MARK_NOT_CREATED,							// ±æµå¸¶Å©°¡ »ý¼º µÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_NEED_DOJO_NOT_FOUND,							// µµÀåÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
+	GAME_GUILD_ALREADY_HAS_GUILD_FUNCTION,					// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GUILD_NEED_PREREQUISITE_GUILD_FUNCTION,			// ï¿½ï¿½ ï¿½Ü°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_NEED_MORE_GUILD_POINT,						// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_NEED_MORE_ZENNY,								// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_NEED_LEVEL_MORE,								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_GIVE_ZENNY_NOT_MATCHED,						// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ 1000ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 1000 ï¿½Ì»ï¿½ï¿½Ì¿ï¿½ï¿½ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_NO_GUILD_FOUND,								// ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ÔµÇ¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_MARK_ARLEADY_CREATED,						// ï¿½ï¿½å¸¶Å©ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_MARK_NOT_CREATED,							// ï¿½ï¿½å¸¶Å©ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NEED_DOJO_NOT_FOUND,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_GUILD_MAKE_DOJO_ALREADY_TAKEN,						// ÀÌ¹Ì À¯ÆÄ°¡ µµÀåÀ» ¼ÒÀ¯ÇÏ°í ÀÖ¾î µµÀåÀ» ¼³¸³ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_NEED_GUILD_FUNCTION,							// ±æµåÀÇ ±â´ÉÀÌ ¾ø½À´Ï´Ù. ±â´ÉÈ¹µæÀ» ¸ÕÀúÇÏ½Ê½Ã¿ä.
-	GAME_GUILD_NO_DOJO_MANAGER_NPC_FOUND,					// µµÀå ¸Å´ÏÀú NPC¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_NOT_DOJO_MANAGER_NPC,						// µµÀå ¸Å´ÏÀú NPC°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_GUILD_DOJO_MANAGER_IS_TOO_FAR,						// ¼±ÅÃÇÑ µµÀå ¸Å´ÏÀú°¡ ³Ê¹« ¸Ö¾î ´ëÈ­¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_NON_EXISTING_DOJO_FUNCTION,					// ¾Ë ¼ö ¾ø´Â µµÀå ±â´ÉÀÔ´Ï´Ù.
-	GAME_GUILD_MAKE_DOJO_NOT_TAKEN,							// µµÀåÀÇ ÁÖÀÎÀÌ ¾ø½À´Ï´Ù.
-	GAME_GUILD_DOGI_NOT_CREATED,							// µµº¹ »ý¼º µÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_DOGI_ARLEADY_CREATED,						// µµº¹ÀÌ ÀÌ¹Ì »ý¼º µÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_GUILD_ALREADY_HAS_DOJO_FUNCTION,					// ÀÌ¹Ì °¡Áö°í ÀÖ´Â µµÀå ±â´ÉÀÔ´Ï´Ù.
+	GAME_GUILD_MAKE_DOJO_ALREADY_TAKEN,						// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½Ä°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ö¾ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NEED_GUILD_FUNCTION,							// ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½È¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	GAME_GUILD_NO_DOJO_MANAGER_NPC_FOUND,					// ï¿½ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ NPCï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NOT_DOJO_MANAGER_NPC,						// ï¿½ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ NPCï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_GUILD_DOJO_MANAGER_IS_TOO_FAR,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½Ö¾ï¿½ ï¿½ï¿½È­ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_NON_EXISTING_DOJO_FUNCTION,					// ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_GUILD_MAKE_DOJO_NOT_TAKEN,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOGI_NOT_CREATED,							// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOGI_ARLEADY_CREATED,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_ALREADY_HAS_DOJO_FUNCTION,					// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
-	GAME_GUILD_NEED_PREREQUISITE_DOJO_FUNCTION,				// ÇÑ ´Ü°è ³·Àº µµÀå ±â´ÉÀ» È¹µæÇÑ »óÅÂ¿©¾ß ÇÕ´Ï´Ù.
-	GAME_GUILD_HOIPOIROCK_ITEM_NOT_FOUND,					// È£ÀÌÆ÷ÀÌ¶ô ¾ÆÀÌÅÛÀ» Ã£Áö ¸øÇß½À´Ï´Ù.
-	GAME_GUILD_HOIPOIROCK_ITEM_NOT_MATCHED,					// È£ÀÌÆ÷ÀÌ¶ô ¾ÆÀÌÅÛÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_GUILD_HOIPOIROCK_ITEM_COUNT_FAIL,					// È£ÀÌÆ÷ÀÌ¶ô ¾ÆÀÌÅÛ °¹¼ö°¡ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGE_HAVE,				// µµÀå ÀïÅ» ½ÅÃ»±æµå°¡ ÀÌ¹Ì ÀÖ½À´Ï´Ù.
-	GAME_GUILD_DOJO_YOU_ARE_NOT_A_PARTY_LEADER,				// µµÀåÀÇ ¼³¸³Àº À¯ÆÄ ÃÖ°í»ç¹ü¸¸ÀÌ °¡´ÉÇÕ´Ï´Ù.
-	GAME_GUILD_DOJO_YOU_ARE_NOT_OWNNER,						// µµÀåÀÇ ÁÖÀÎÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGE_STATUS_FAIL,			// µµÀåÀïÅ»Àü ½ÅÃ»°¡´É »óÅÂ°¡ ¾Æ´Õ´Ï´Ù. 
-	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGE_HAVE_DOJO,			// µµÀåÀ» ¼ÒÀ¯ÇÑ À¯ÆÄ´Â ÀïÅ»ÀüÀ» ½ÅÃ»ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_DOJO_SCRAMBLE_REJECT_STATUS_FAIL,			// µµÀåÀïÅ»Àü ½ÅÃ»°ÅºÎ°¡´É »óÅÂ°¡ ¾Æ´Õ´Ï´Ù. 
+	GAME_GUILD_NEED_PREREQUISITE_DOJO_FUNCTION,				// ï¿½ï¿½ ï¿½Ü°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ È¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_HOIPOIROCK_ITEM_NOT_FOUND,					// È£ï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_HOIPOIROCK_ITEM_NOT_MATCHED,					// È£ï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_GUILD_HOIPOIROCK_ITEM_COUNT_FAIL,					// È£ï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGE_HAVE,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å» ï¿½ï¿½Ã»ï¿½ï¿½å°¡ ï¿½Ì¹ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_YOU_ARE_NOT_A_PARTY_LEADER,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_DOJO_YOU_ARE_NOT_OWNNER,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGE_STATUS_FAIL,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½. 
+	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGE_HAVE_DOJO,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ä´ï¿½ ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_SCRAMBLE_REJECT_STATUS_FAIL,			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ÅºÎ°ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½. 
 
-	GAME_GUILD_DOJO_NOT_FOUND_TABLE,						// µµÀåÅ×ÀÌºíÀ» Ã£À»¼ö ¾ø½À´Ï´Ù. 
-	GAME_GUILD_DOJO_NEED_FUNCTION,							// µµÀå¼³¸³ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù. ±ÇÇÑÈ¹µæÀ» ¸ÕÀúÇÏ½Ê½Ã¿ä.
-	GAME_GUILD_DOJO_SCRAMBLE_MAX_COUNT_OVER,				// µµÀåÀïÅ»Àü¿¡ µé¾î°¥¼ö ÀÖ´Â ÀÎ¿ø ¼ö¸¦ ÃÊ°ú Çß½À´Ï´Ù.	
-	GAME_GUILD_DOJO_NOT_FOUND,								// ÇØ´ç µµÀåÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.	
-	GAME_GUILD_DOJO_SELF_SCRAMBLE_FAIL,						// ÀÚ½ÅÀÌ ¼ÓÇÑ µµÀå¿¡ ÀïÅ»ÀüÀ» ½ÅÃ»ÇÒ¼ö ¾ø½À´Ï´Ù.	
-	GAME_GUILD_DOJO_SCRAMBLE_NOT_A_PARTY_LEADER,			// ÀïÅ»ÀüÀÇ ½ÅÃ»Àº ÃÖ°í»ç¹ü¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.
-	GAME_GUILD_DOJO_YOU_ARE_NOT_ENOUGH_REPUTATION,			// ÀïÅ»ÀüÀ» ½ÅÃ»ÇÏ±â¿¡´Â À¯ÆÄ Æ÷ÀÎÆ®°¡ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù. 
-	GAME_GUILD_DOJO_YOU_ARE_NOT_ENOUGH_ZENNY,				// ÀïÅ»ÀüÀ» ½ÅÃ»ÇÏ±â¿¡´Â ¼ÒÁöÇÑ Á¦´Ï°¡ ºÎÁ·ÇÕ´Ï´Ù. 
-	GAME_GUILD_DOJO_YOU_ARE_ARLREADY_REJECT,				// ÀïÅ»ÀüÀ» °ÅºÎ´çÇØ ½ÅÃ»ÇÒ ¼ö ¾ø´Â µµÀåÀÔ´Ï´Ù. ´ÙÀ½ ½ÅÃ»±â°£¿¡ °¡´ÉÇÕ´Ï´Ù. 
-	GAME_GUILD_DOJO_YOU_DONT_BELONG_TO_ANY_DOJO,			// µµÀå¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
+	GAME_GUILD_DOJO_NOT_FOUND_TABLE,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ìºï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. 
+	GAME_GUILD_DOJO_NEED_FUNCTION,							// ï¿½ï¿½ï¿½å¼³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½È¹ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ê½Ã¿ï¿½.
+	GAME_GUILD_DOJO_SCRAMBLE_MAX_COUNT_OVER,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½î°¥ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½Î¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½ß½ï¿½ï¿½Ï´ï¿½.	
+	GAME_GUILD_DOJO_NOT_FOUND,								// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.	
+	GAME_GUILD_DOJO_SELF_SCRAMBLE_FAIL,						// ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½Ò¼ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.	
+	GAME_GUILD_DOJO_SCRAMBLE_NOT_A_PARTY_LEADER,			// ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½Ö°ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_YOU_ARE_NOT_ENOUGH_REPUTATION,			// ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½Ï±â¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½. 
+	GAME_GUILD_DOJO_YOU_ARE_NOT_ENOUGH_ZENNY,				// ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½Ï±â¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. 
+	GAME_GUILD_DOJO_YOU_ARE_ARLREADY_REJECT,				// ï¿½ï¿½Å»ï¿½ï¿½ï¿½ï¿½ ï¿½ÅºÎ´ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½â°£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. 
+	GAME_GUILD_DOJO_YOU_DONT_BELONG_TO_ANY_DOJO,			// ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_GUILD_DOJO_YOU_DONT_BELONG_TO_THAT_DOJO,			// ÇØ´ç µµÀå¿¡ ¼ÓÇØ ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_GUILD_DOJO_YOU_ARE_ARLREADY_REJECT_ONE_TIME,		// ÀïÅ»Àü °ÅºÎ´Â ÇÑ¹ø¸¸ °¡´ÉÇÕ´Ï´Ù.
-	GAME_GUILD_DOJO_YOU_CANT_ATTACK_YOUR_TEAM_SEAL,			// ÀÚ½ÅÀÇ ÆÀ¿¡ ¼ÓÇÑ ÀÎÀåÀ» °ø·«ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_DOJO_SEAL_CANT_BE_ATTACKED,					// Áö±ÝÀº ÀÎÀåÀ» °ø·«ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_GUILD_DOJO_TOO_MANY_ATTACKER_ON_SEAL,				// ÀÌ¹Ì ¸¹Àº ÇÃ·¹ÀÌ¾î°¡ ÀÎÀåÀ» °ø·«ÇÏ°í ÀÖ½À´Ï´Ù.
-	GAME_GUILD_YOUR_GUILD_CANT_DO_DOJO_TELEPORT,			// 2155 // ÅÚ·¹µµÀå ±â´ÉÀ» »ç¿ëÇÒ ¼ö ¾ø´Â À¯ÆÄ¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.
-	GAME_GUILD_DOJO_FUNCTION_ADD_FIRST,						// µµÀåÀÇ ±â´ÉÀ» ¸ÕÀú ½ÀµæÇÏ½Å ÈÄ »ç¿ëÇØ ÁÖ¼¼¿ä. 
+	GAME_GUILD_DOJO_YOU_DONT_BELONG_TO_THAT_DOJO,			// ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_YOU_ARE_ARLREADY_REJECT_ONE_TIME,		// ï¿½ï¿½Å»ï¿½ï¿½ ï¿½ÅºÎ´ï¿½ ï¿½Ñ¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_GUILD_DOJO_YOU_CANT_ATTACK_YOUR_TEAM_SEAL,			// ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_SEAL_CANT_BE_ATTACKED,					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_TOO_MANY_ATTACKER_ON_SEAL,				// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾î°¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_YOUR_GUILD_CANT_DO_DOJO_TELEPORT,			// 2155 // ï¿½Ú·ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_GUILD_DOJO_FUNCTION_ADD_FIRST,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¼ï¿½ï¿½ï¿½. 
 	GAME_GUILD_DOJO_DOGI_CHANGE_FUNCTION_NEED,
 	GAME_GUILD_DOGI_CHANGE_FUNCTION_NEED,
 	GAME_GUILD_DOJO_ALREADY_HAVE,
@@ -829,61 +829,61 @@ enum eRESULTCODE
 	GAME_GUILD_DOJO_SCRAMBLE_CHALLENGER_CANT_DO,
 
 	//-----------------------------------------------------------------
-	GAME_ROOM_ENTER_EXCEED_MAX_MEMBER_COUNT,			// ¹æ¿¡ ÀÎ¿øÀÌ °¡µæ Ã¡½À´Ï´Ù.
-	GAME_ROOM_ENTER_EXCEED_MAX_ROOM_COUNT,					// ´õÀÌ»ó ¹æÀ» ¸¸µé ¼ö ¾ø½À´Ï´Ù.
-	GAME_ROOM_ENTER_NEED_MORE_MEMBER,						// ¹æ¿¡ ÀÎ¿øÀÌ ´õ ÇÊ¿ä ÇÕ´Ï´Ù.
-	GAME_ROOM_ENTER_TOO_LOW_LEVEL,							// ¹æ¿¡ ÁøÀÔÇÏ±â¿¡´Â ·¹º§ÀÌ ³Ê¹« ³·½À´Ï´Ù
-	GAME_ROOM_ENTER_TOO_HIGHTLEVEL,							// ¹æ¿¡ ÁøÀÔÇÏ±â¿¡´Â ·¹º§ÀÌ ³Ê¹« ³ô½À´Ï´Ù
-	GAME_ROOM_ENTER_MUST_HAVE_NEED_ITEM,					// ¹æ¿¡ ÁøÀÔÇÏ±âÀ§ÇÑ ÇÊ¿ä ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù
-	GAME_ROOM_ENTER_MUST_HAVE_NEED_ZENNY,					// ¹æ¿¡ ÁøÀÔÇÏ±âÀ§ÇÑ Á¦´Ï°¡ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_ROOM_ENTER_ROOM_NOT_EXIST,							// ¹æÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_ROOM_ENTER_ROOMMANAGER_NOT_EXIST,					// °Ô½ÃÆÇÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_ROOM_ENTER_NEED_MORE_PARTY_MEMEBER,				// ÆÄÆ¼¸â¹ö°¡ ´õ ÇÊ¿äÇÕ´Ï´Ù.
-	GAME_ROOM_ENTER_NOT_MATCH_MEMBER,						// ´ëÀü ¸â¹ö°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_ROOM_ENTER_NOT_WAIT_STATE,							// ´ë±â »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_ROOM_ENTER_FAIL,									// ¹æÁøÀÔ ½Ãµµ°¡ ½ÇÆÐÇÏ¿´½À´Ï´Ù
-	GAME_ROOM_LEAVE_LIMIT_TIME_ELAPSED,						// ´ë±â·ë¿¡¼­ ³ª°¥¼ö ¾ø´Â ½Ã°£ ÀÔ´Ï´Ù
-	GAME_ROOM_LEAVE_FAIL,									// ´ë±â·ë ³ª¿À±â ½ÇÆÐ
-	GAME_ROOM_NOT_OWNER,									// ¹æÀÇ ¼ÒÀ¯ÀÚ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_ROOM_CAN_NOT_FIND_PARTY_MEMBER,					// ÆÄÆ¼¸â¹ö¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
+	GAME_ROOM_ENTER_EXCEED_MAX_MEMBER_COUNT,			// ï¿½æ¿¡ ï¿½Î¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã¡ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ROOM_ENTER_EXCEED_MAX_ROOM_COUNT,					// ï¿½ï¿½ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ROOM_ENTER_NEED_MORE_MEMBER,						// ï¿½æ¿¡ ï¿½Î¿ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ê¿ï¿½ ï¿½Õ´Ï´ï¿½.
+	GAME_ROOM_ENTER_TOO_LOW_LEVEL,							// ï¿½æ¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±â¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_ROOM_ENTER_TOO_HIGHTLEVEL,							// ï¿½æ¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±â¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_ROOM_ENTER_MUST_HAVE_NEED_ITEM,					// ï¿½æ¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_ROOM_ENTER_MUST_HAVE_NEED_ZENNY,					// ï¿½æ¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_ROOM_ENTER_ROOM_NOT_EXIST,							// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_ROOM_ENTER_ROOMMANAGER_NOT_EXIST,					// ï¿½Ô½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_ROOM_ENTER_NEED_MORE_PARTY_MEMEBER,				// ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_ROOM_ENTER_NOT_MATCH_MEMBER,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_ROOM_ENTER_NOT_WAIT_STATE,							// ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_ROOM_ENTER_FAIL,									// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_ROOM_LEAVE_LIMIT_TIME_ELAPSED,						// ï¿½ï¿½ï¿½ë¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½ ï¿½Ô´Ï´ï¿½
+	GAME_ROOM_LEAVE_FAIL,									// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_ROOM_NOT_OWNER,									// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ú°ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_ROOM_CAN_NOT_FIND_PARTY_MEMBER,					// ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_RANKBATTLE_NOR_REGISTERED,							// µî·ÏµÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.
-	GAME_RANKBATTLE_CANNOT_LEAVE_NOW,						// Ãë¼Ò ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_RANKBATTLE_CANNOT_LEAVE_IN_MATCH,					// °æ±âÁß¿¡´Â Ãë¼ÒÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_RANKBATTLE_CANNOT_FIND_ARENA,						// °æ±âÀåÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_RANKBATTLE_CANNOT_FIND_OPPONENT,					// »ó´ë¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.
-	GAME_RANKBATTLE_MEMBER_ALREADY_JOINED_RANKBATTLE,		// ÆÄÆ¼¿øÀÌ ÀÌ¹Ì ·©Å©¹èÆ² ÁßÀÔ´Ï´Ù.
-	GAME_RANKBATTLE_ARENA_IS_FULL,							// ºñ¾îÀÖ´Â °æ±âÀåÀÌ ¾ø½À´Ï´Ù.
-	GAME_RANKBATTLE_OBJECT_IS_TOO_FAR,						// ³Ê¹« ¸Ö¸® ¶³¾îÁ® ÀÖ½À´Ï´Ù.
+	GAME_RANKBATTLE_NOR_REGISTERED,							// ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_RANKBATTLE_CANNOT_LEAVE_NOW,						// ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_RANKBATTLE_CANNOT_LEAVE_IN_MATCH,					// ï¿½ï¿½ï¿½ï¿½ß¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_RANKBATTLE_CANNOT_FIND_ARENA,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_RANKBATTLE_CANNOT_FIND_OPPONENT,					// ï¿½ï¿½ë¸¦ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_RANKBATTLE_MEMBER_ALREADY_JOINED_RANKBATTLE,		// ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½Å©ï¿½ï¿½Æ² ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_RANKBATTLE_ARENA_IS_FULL,							// ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_RANKBATTLE_OBJECT_IS_TOO_FAR,						// ï¿½Ê¹ï¿½ ï¿½Ö¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
 
 	GAME_RANKBATTLE_NO_REMAIN_COUNT,						//new 2225
 
-	GAME_MATCH_CAN_NOT_USE_SKILL_IN_THIS_WORLD,				// ÇöÀç ¿ùµå¿¡¼­´Â »ç¿ëÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.
-	GAME_MATCH_CAN_NOT_USE_SKILL_IN_OUTOFAREA,				// Àå¿ÜÀÏ¶§´Â ½ºÅ³À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_TIMEQUEST_CANNOT_LEAVE_IN_PARTY_WHEN_PLAYING_RANKBATTLE,	// ·©Å©¹èÆ² ÁßÀÏ¶§¿¡´Â ÆÄÆ¼¿¡¼­ ³ª°¥ ¼ö ¾ø½À´Ï´Ù.
+	GAME_MATCH_CAN_NOT_USE_SKILL_IN_THIS_WORLD,				// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½å¿¡ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½Ô´Ï´ï¿½.
+	GAME_MATCH_CAN_NOT_USE_SKILL_IN_OUTOFAREA,				// ï¿½ï¿½ï¿½ï¿½Ï¶ï¿½ï¿½ï¿½ ï¿½ï¿½Å³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_CANNOT_LEAVE_IN_PARTY_WHEN_PLAYING_RANKBATTLE,	// ï¿½ï¿½Å©ï¿½ï¿½Æ² ï¿½ï¿½ï¿½Ï¶ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
 	
 	//-----------------------------------------------------------------
-	GAME_TIMEQUEST_WORLD_NOT_FOUND,					// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¿¡ ÇØ´çÇÏ´Â ¿ùµå¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù
-	GAME_TIMEQUEST_ROOM_NOT_FOUND,							// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ´ë±â¹æÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù
-	GAME_TIMEQUEST_ALREADY_JOINED,							// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ´ë±â½Ç¿¡ ÀÌ¹Ì Âü¿©ÇÏ°í ÀÖ½À´Ï´Ù
-	GAME_TIMEQUEST_HAVE_NO_JOIN_ROOM,						// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ´ë±â½Ç¿¡ Âü¿©ÇÏ°í ÀÖÁö ¾Ê½À´Ï´Ù
-	GAME_TIMEQUEST_CANT_MAKE_PARTY,							// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¿¡ ÀÚµ¿ ÆÄÆ¼¸¦ »ý¼ºÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_TIMEQUEST_NEED_MORE_MEMBER,						// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¸¦ ÇÒ ÀÎ¿øÀÌ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù
-	GAME_TIMEQUEST_NOT_ALLOWED_MEMBER,						// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¿¡ ÁøÀÔÀÌ Çã°¡µÇÁö ¾ÊÀº ¸â¹ö ÀÔ´Ï´Ù.
-	GAME_TIMEQUEST_EXCEED_MAX_MEMBER_COUNT,					// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ÁøÀÔÃÖ´ë ÀÎ¿øÀÌ ÃÊ°úµÇ¾ú½À´Ï´Ù.
-	GAME_TIMEQUEST_TOO_LOW_LEVEL,							// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¸¦ ÇÏ±âÀ§ÇÑ ·¹º§ÀÌ ³Ê¹« ³·½À´Ï´Ù.
-	GAME_TIMEQUEST_TOO_HIGH_LEVEL,							// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¸¦ ÇÏ±âÀ§ÇÑ ·¹º§ÀÌ ³Ê¹« ³ô½À´Ï´Ù.
-	GAME_TIMEQUEST_MUST_HAVE_NEED_ITEM,						// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¿¡ ÁøÀÔÇÏ±âÀ§ÇÑ ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù
-	GAME_TIMEQUEST_MUST_HAVE_NEED_ZENNY,					// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¿¡ ÁøÀÔÇÏ±âÀ§ÇÑ Á¦´Ï°¡ ºÎÁ·ÇÕ´Ï´Ù.
-	GAME_TIMEQUEST_ROOM_NOT_WAIT_STATE,						// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ´ë±â½Ç¿¡ ÁøÀÔÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_TIMEQUEST_ROOM_PARTY_JOIN_FAIL,					// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ´ë±â½Ç¿¡ ÆÄÆ¼µî·ÏÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_TIMEQUEST_ROOM_PARTY_ALREADY_JOINED,				// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ´ë±â½Ç¿¡ ÀÌ¹Ì ÆÄÆ¼µî·ÏÀÌ µÇ¾î ÀÖ½À´Ï´Ù.
-	GAME_TIMEQUEST_ROOM_OUT_OF_ENTER_RANGE,					// Å¸ÀÓ¸Ó½Å Äù½ºÆ®ÀÇ ÁøÀÔ ¿µ¿ªÀ» ¹þ¾î³µ½À´Ï´Ù.
-	GAME_TIMEQUEST_ROOM_CANNOT_TELEPORT_NOW,				// Áö±ÝÀº Å¸ÀÓ¸Ó½ÅÀÇ À§Ä¡·Î ÀÌµ¿ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_TIMEQUEST_DAYRECORD_IS_ALREADY_RESET,				// µ¥ÀÌ·¹ÄÚµå ¸®¼ÂÀÌ ÀÌ¹Ì Ã³¸®µÇ¾ú½À´Ï´Ù.
-	GAME_TIMEQUEST_WORLD_ENTER_FAIL,						// Å¸ÀÓ¸Ó½Å Äù½ºÆ® ÁøÀÔÀÌ ½ÇÆÐÇÏ¿´½À´Ï´Ù.
-	GAME_TIMEQUEST_CANNOT_LEAVE_IN_PARTY_WHEN_PLAYING_TMQ,	// Å¸ÀÓ¸Ó½Å Äù½ºÆ®¸¦ ¼öÇà ÇÒ ¶§¿¡´Â ÆÄÆ¼¿¡¼­ ³ª°¥ ¼ö ¾ø½À´Ï´Ù.
+	GAME_TIMEQUEST_WORLD_NOT_FOUND,					// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ø´ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½å¸¦ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_TIMEQUEST_ROOM_NOT_FOUND,							// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_TIMEQUEST_ALREADY_JOINED,							// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½
+	GAME_TIMEQUEST_HAVE_NO_JOIN_ROOM,						// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½
+	GAME_TIMEQUEST_CANT_MAKE_PARTY,							// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Úµï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_NEED_MORE_MEMBER,						// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ ï¿½Î¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½
+	GAME_TIMEQUEST_NOT_ALLOWED_MEMBER,						// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ã°¡ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_TIMEQUEST_EXCEED_MAX_MEMBER_COUNT,					// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½Î¿ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_TOO_LOW_LEVEL,							// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_TOO_HIGH_LEVEL,							// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_MUST_HAVE_NEED_ITEM,						// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_TIMEQUEST_MUST_HAVE_NEED_ZENNY,					// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_TIMEQUEST_ROOM_NOT_WAIT_STATE,						// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_ROOM_PARTY_JOIN_FAIL,					// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_ROOM_PARTY_ALREADY_JOINED,				// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½Ç¿ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_ROOM_OUT_OF_ENTER_RANGE,					// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½î³µï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_ROOM_CANNOT_TELEPORT_NOW,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½Ó¸Ó½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½Ìµï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_DAYRECORD_IS_ALREADY_RESET,				// ï¿½ï¿½ï¿½Ì·ï¿½ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ Ã³ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_WORLD_ENTER_FAIL,						// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_TIMEQUEST_CANNOT_LEAVE_IN_PARTY_WHEN_PLAYING_TMQ,	// Å¸ï¿½Ó¸Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
 	GAME_TIMEQUEST_MEMBER_LIMIT_COUNT_IS_OVER,
 	GAME_TIMEQUEST_ERROR,
@@ -893,146 +893,146 @@ enum eRESULTCODE
 	GAME_TIMEQUEST_MEMBER_LIMIT_PLUS_COUNT_IS_OVER,
 
 	//-----------------------------------------------------------------
-	GAME_TUTORIAL_CHAR_ALREADY_TUTORIAL_ACCOMPLISHED, // Ä³¸¯ÅÍ°¡ ÀÌ¹Ì Æ©Åä¸®¾óÀ» ¼öÇàÇß½À´Ï´Ù
-	GAME_TUTORIAL_CANT_FIND_TUTORIAL_WAIT_ROOM,				// Æ©Åä¸®¾ó ´ë±â·ëÀÌ Á¸Àç ÇÏÁö ¾Ê½À´Ï´Ù
-	GAME_TUTORIAL_CANT_ENTER_TUTORIAL_WAIT_ROOM,			// Æ©Åä¸®¾ó ´ë±â·ë¿¡ ÁøÀÔÇÒ ¼ö ¾ø½À´Ï´Ù
-	GAME_TUTORIAL_YOU_HAVE_NO_JOIN_ROOM,					// Æ©Åä¸®¾ó ´ë±â¸¦ ÇÏ°í ÀÖÁö ¾Ê½À´Ï´Ù.
+	GAME_TUTORIAL_CHAR_ALREADY_TUTORIAL_ACCOMPLISHED, // Ä³ï¿½ï¿½ï¿½Í°ï¿½ ï¿½Ì¹ï¿½ Æ©ï¿½ä¸®ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½
+	GAME_TUTORIAL_CANT_FIND_TUTORIAL_WAIT_ROOM,				// Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½
+	GAME_TUTORIAL_CANT_ENTER_TUTORIAL_WAIT_ROOM,			// Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ï¿½ë¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_TUTORIAL_YOU_HAVE_NO_JOIN_ROOM,					// Æ©ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½â¸¦ ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 
 	//-----------------------------------------------------------------
-	GAME_PRIVATESHOP_NOTAUTH,												// ±ÇÇÑÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_NOTRUNSTATE,											// Áö±Ý »óÅÂ¿¡¼­´Â ½ÇÇà ÇÒ ¼ö ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_PRIVATESHOP_NOT_CREATE_PLACE,							// °³ÀÎ »óÁ¡À» ¿­¼ö ¾ø´Â Àå¼Ò ÀÔ´Ï´Ù
-	GAME_PRIVATESHOP_PRIVATESHOP_ANOTHER_PRIVATESHOP,						// ±ÙÃ³¿¡ ´Ù¸¥ °³ÀÎ»óÁ¡ÀÌ ÀÖ¾î¼­ °³ÀÎ»óÁ¡À» ¿­ ¼ö ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_PRIVATESHOP_NULL,										// »óÁ¡ÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_PRIVATESHOP_INVENTORY_SAVEITEM_OVER,					// »óÁ¡ ÀÎº¥Åä¸®¿¡ ºó½½·ÔÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_PRIVATESHOP_INVENTORY_SLOT_ALREADY_ITEM,				// »óÁ¡ ÀÎº¥Åä¸® ½½·Ô¿¡ ÀÌ¹Ì ¾ÆÀÌÅÛÀÌ ÀÖ½À´Ï´Ù
-	GAME_PRIVATESHOP_ITEM_NULL,												// ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_ITEM_NOTVALID,											// ÆÈ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_NULL,											// ¼Õ´ÔÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_NOT_MONEY,										// ¼Õ´Ô¿¡ µ·ÀÌ ¸ðÀÚ¸¨´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_NOT_INVENTORY_EMPTY,							// ¼Õ´Ô¿¡ ÀÎº¥Åä¸® ½½·Ô¿¡ ¾ÆÀÌÅÛµéÀÌ ²Ë Â÷ ÀÖ½À´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_ALREADYENTER,									// ¼Õ´ÔÀÌ ÀÌ¹Ì »óÁ¡¿¡ ÀÔÀåÇß½À´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_SELECTITEM_NULL,								// ¼Õ´ÔÀÌ ÂòÇÑ ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_SELECTITEM_OVER,								// ´õÀÌ»ó ¾ÆÀÌÅÛÀ» ÂòÇÒ ¼ö ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_SELECTITEM_ALREADY,							// ÀÌ¹Ì ÂòÇÑ ¾ÆÀÌÅÛÀÔ´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_SELECTITEM_ALLSELL,							// ¼±ÅÃÇÑ ¾ÆÀÌÅÛµéÀ» »ì¼ö ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_SELECTITEM_INVENSOLT_SHORTOF,					// ÀÎº¥Åä¸®¿¡ ºó ½½·ÔÀÌ ºÎÁ·ÇÕ´Ï´Ù
-	GAME_PRIVATESHOP_VISITOR_FULL,											// »óÁ¡¿¡ ¼Õ´ÔÀÌ µé¾î°¥ ¼ö ÀÖ´Â ºóÀÚ¸®°¡ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_OWNER_MONEY_FULL,										// »óÁ¡ ÁÖÀÎ µ·ÀÌ ´õÀÌ»ó ´Ã¾î³¯¼ö ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_OWNER_THEREISNO,										// »óÁ¡ ÁÖÀÎÀÌ ÀÚ¸®¿¡ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_OWNER_BUSINESS_REFUSED,								// ÁÖÀÎÀÌ ÈïÁ¤À» °ÅºÎÁßÀÌ´Ù
-	GAME_PRIVATESHOP_INVENTORY_NOTINVENTTORY,								// Àß¸øµÈ ÀÎº¥Åä¸® ÀÔ´Ï´Ù
-	GAME_PRIVATESHOP_INVENTORY_SAVEITEM_OVER,								// Inventory¿¡ ºó ½½·ÔÀÌ ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_STOP_PROGRESS,											// Á¾·áÁßÀÔ´Ï´Ù
-	GAME_PRIVATESHOP_OWNER_BARGAINS,										// ÁÖÀÎÀÌ ´Ù¸§»ç¶÷°ú ÈïÁ¤ÁßÀÔ´Ï´Ù
-	GAME_PRIVATESHOP_ITEM_TABLE_ITEMID_DIFFERENT,							// ¾ÆÀÌÅÛÀÌ µ¿ÀÏÇÏÁö ¾Ê½À´Ï´Ù
-	GAME_PRIVATESHOP_ITEM_SELECTITEM_NOTBUSINESS,							// ÀÌ¹Ì ¼±ÅÃÇÑ ¾ÆÀÌÅÛÀº ÈïÁ¤ÇÒ ¼ö ¾ø½À´Ï´Ù
-	GAME_PRIVATESHOP_OWNER_BUSINESS_NOT_CONSENT,							// »óÁ¡ ÁÖÀÎÀÌ ÈïÁ¤À» °ÅºÎÇß½À´Ï´Ù
-	GAME_PRIVATESHOP_SAMENOT_PRICEFLUCTUATIONSCOUNTER,						// ÁÖÀÎÀÌ °¡°Ý Á¶Á¤ÇÑ È½¼ö¿Í ¼Õ´ÔÀÌ °¡°Ý Á¶Á¤ ÆÐÅ¶À» ¹ÞÀº °ªÀÌ ´Ù¸¨´Ï´Ù.
-	GAME_PRIVATESHOP_ZENNY_LOCK,											// ´Ù¸¥ »ç¶÷°ú Item BuyÁßÀÌ¿©¼­ Zenny°¡ LockÀÌ µÇ¾ú½À´Ï´Ù. Ã³¸®°¡ ³¡³¯¶§±îÁö ±â´Ù·Á ÁÖ¼¼¿ä
-	GAME_PRIVATESHOP_NOT_PROGRESS_COMPLETE,									// ÀÌÀü ¿äÃ»ÀÌ Ã³¸®µÉ¶§±îÁö ³¡³¯¶§±îÁö ±â´Ù·Á ÁÖ¼¼¿ä (ÆÐÅ¶ÀÌ Qry Srv¿¡ ¸Ó¹°°í ÀÖ´Ù)
-	GAME_PRIVATESHOP_VISITOR_SELECTITEM_ALREADYBUYANDBUSINESSITEM,			// ÀÌ¹Ì ´Ù¸¥ ¼Õ´ÔÀÌ ±¸¸ÅÇÑ ¾ÆÀÌÅÛÀÔ´Ï´Ù.
-	GAME_PRIVATESHOP_PRIVATESHOP_ANOTHER_NPC,								// ±ÙÃ³¿¡ NPC°¡ ÀÖ¾î¼­ °³ÀÎ»óÁ¡À» ¿­ ¼ö ¾ø½À´Ï´Ù
+	GAME_PRIVATESHOP_NOTAUTH,												// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_NOTRUNSTATE,											// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_PRIVATESHOP_NOT_CREATE_PLACE,							// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½
+	GAME_PRIVATESHOP_PRIVATESHOP_ANOTHER_PRIVATESHOP,						// ï¿½ï¿½Ã³ï¿½ï¿½ ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö¾î¼­ ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_PRIVATESHOP_NULL,										// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_PRIVATESHOP_INVENTORY_SAVEITEM_OVER,					// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ó½½·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_PRIVATESHOP_INVENTORY_SLOT_ALREADY_ITEM,				// ï¿½ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸® ï¿½ï¿½ï¿½Ô¿ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_ITEM_NULL,												// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_ITEM_NOTVALID,											// ï¿½È¼ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_NULL,											// ï¿½Õ´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_NOT_MONEY,										// ï¿½Õ´Ô¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_NOT_INVENTORY_EMPTY,							// ï¿½Õ´Ô¿ï¿½ ï¿½Îºï¿½ï¿½ä¸® ï¿½ï¿½ï¿½Ô¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ûµï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_ALREADYENTER,									// ï¿½Õ´ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_SELECTITEM_NULL,								// ï¿½Õ´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_SELECTITEM_OVER,								// ï¿½ï¿½ï¿½Ì»ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_SELECTITEM_ALREADY,							// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_SELECTITEM_ALLSELL,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ûµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_SELECTITEM_INVENSOLT_SHORTOF,					// ï¿½Îºï¿½ï¿½ä¸®ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½
+	GAME_PRIVATESHOP_VISITOR_FULL,											// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Õ´ï¿½ï¿½ï¿½ ï¿½ï¿½î°¥ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_OWNER_MONEY_FULL,										// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì»ï¿½ ï¿½Ã¾î³¯ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_OWNER_THEREISNO,										// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ú¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_OWNER_BUSINESS_REFUSED,								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Åºï¿½ï¿½ï¿½ï¿½Ì´ï¿½
+	GAME_PRIVATESHOP_INVENTORY_NOTINVENTTORY,								// ï¿½ß¸ï¿½ï¿½ï¿½ ï¿½Îºï¿½ï¿½ä¸® ï¿½Ô´Ï´ï¿½
+	GAME_PRIVATESHOP_INVENTORY_SAVEITEM_OVER,								// Inventoryï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_STOP_PROGRESS,											// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½
+	GAME_PRIVATESHOP_OWNER_BARGAINS,										// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½
+	GAME_PRIVATESHOP_ITEM_TABLE_ITEMID_DIFFERENT,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_ITEM_SELECTITEM_NOTBUSINESS,							// ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_OWNER_BUSINESS_NOT_CONSENT,							// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Åºï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½
+	GAME_PRIVATESHOP_SAMENOT_PRICEFLUCTUATIONSCOUNTER,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È½ï¿½ï¿½ï¿½ï¿½ ï¿½Õ´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Å¶ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¸ï¿½ï¿½Ï´ï¿½.
+	GAME_PRIVATESHOP_ZENNY_LOCK,											// ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ Item Buyï¿½ï¿½ï¿½Ì¿ï¿½ï¿½ï¿½ Zennyï¿½ï¿½ Lockï¿½ï¿½ ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½. Ã³ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ù·ï¿½ ï¿½Ö¼ï¿½ï¿½ï¿½
+	GAME_PRIVATESHOP_NOT_PROGRESS_COMPLETE,									// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½É¶ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ù·ï¿½ ï¿½Ö¼ï¿½ï¿½ï¿½ (ï¿½ï¿½Å¶ï¿½ï¿½ Qry Srvï¿½ï¿½ ï¿½Ó¹ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½)
+	GAME_PRIVATESHOP_VISITOR_SELECTITEM_ALREADYBUYANDBUSINESSITEM,			// ï¿½Ì¹ï¿½ ï¿½Ù¸ï¿½ ï¿½Õ´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_PRIVATESHOP_PRIVATESHOP_ANOTHER_NPC,								// ï¿½ï¿½Ã³ï¿½ï¿½ NPCï¿½ï¿½ ï¿½Ö¾î¼­ ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
 
 	//-----------------------------------------------------------------
-	GAME_MAIL_TARGET_AWAY_STATE,						// ¸ÞÀÏ ¹Þ´Â »ç¶÷Àº ºÎÀçÁßÀÌ¶ó ¼ö½ÅºÒ°¡´ÉÇÕ´Ï´Ù.
-	GAME_MAIL_NOT_FOUND,									// ¸ÞÀÏ Ã£Áö ¸øÇß½À´Ï´Ù.
-	GAME_MAIL_ALREADY_READ,									// ¸ÞÀÏÀ» ÀÌ¹Ì ÀÐÀº »óÅÂÀÔ´Ï´Ù.
-	GAME_MAIL_INVALID_DEL,									// ÇØ´ç¸ÞÀÏÀº Áö¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_MAIL_INVALID_RETURN,								// ÇØ´ç¸ÞÀÏÀº ¸®ÅÏÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_MAIL_INVALID_ACCEPT,								// ÇØ´ç¸ÞÀÏÀ» ¹ÞÀ» ¼ö ¾ø´Â »óÅÂÀÔ´Ï´Ù.
-	GAME_MAIL_INVALID_LOCK,									// ÇØ´ç¸ÞÀÏÀ» Àá±Ý¼³Á¤ÀÌ º¯°æ ºÒ°¡´ÉÇÕ´Ï´Ù.
-	GAME_MAIL_INVALID_ZENNY,								// º¸³¾ ¼ö ÀÖ´Â Á¦´ÏÀÇ ÇÑµµ¸¦ ÃÊ°úÇß½À´Ï´Ù.
-	GAME_MAIL_NOT_EXISTING_PLAYER,							// ÇØ´ç Ä³¸¯ÅÍ´Â »ý¼ºµÇÁö ¾ÊÀº Ä³¸¯ÅÍÀÔ´Ï´Ù.
-	GAME_MAIL_CANT_SEND_MAIL_TO_YOURSELF,					// ÀÚ±â ÀÚ½Å¿¡°Ô´Â ¸ÞÀÏÀ» º¸³¾ ¼ö ¾ø½À´Ï´Ù.
-	GAME_MAIL_MAILING_PARTS_NOT_FOUND,						// ¸ÞÀÏ Àü¼ÛÄ¨ÀÌ ¾ø½À´Ï´Ù.
-	GAME_MAIL_TRANSMIT_PARTS_NOT_FOUND,						// ¹°Áú Àü¼ÛÄ¨ÀÌ ¾ø½À´Ï´Ù.
-	GAME_MAIL_SCOUTER_FAIL,									// ¸ÞÀÏÀü¼ÛÀ» À§ÇÑ ½ºÄ«¿ìÅÍ¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â »óÅÂÀÔ´Ï´Ù.
+	GAME_MAIL_TARGET_AWAY_STATE,						// ï¿½ï¿½ï¿½ï¿½ ï¿½Þ´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½ ï¿½ï¿½ï¿½ÅºÒ°ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_MAIL_NOT_FOUND,									// ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_ALREADY_READ,									// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_MAIL_INVALID_DEL,									// ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_INVALID_RETURN,								// ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_INVALID_ACCEPT,								// ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_MAIL_INVALID_LOCK,									// ï¿½Ø´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ý¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_MAIL_INVALID_ZENNY,								// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñµï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_NOT_EXISTING_PLAYER,							// ï¿½Ø´ï¿½ Ä³ï¿½ï¿½ï¿½Í´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_MAIL_CANT_SEND_MAIL_TO_YOURSELF,					// ï¿½Ú±ï¿½ ï¿½Ú½Å¿ï¿½ï¿½Ô´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_MAILING_PARTS_NOT_FOUND,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¨ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_TRANSMIT_PARTS_NOT_FOUND,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ä¨ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_MAIL_SCOUTER_FAIL,									// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ä«ï¿½ï¿½ï¿½Í¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	//new
 	GAME_MAIL_INVALID_CHAR_DEL,
 	//-----------------------------------------------------------------
-	GAME_PORTAL_ARLEADY_ADDED,						// ÀÌ¹Ìµî·ÏµÈ Æ÷Å»ÀÔ´Ï´Ù.
-	GAME_PORTAL_NOT_EXIST,									// ¹Ìµî·Ï Æ÷Å»ÀÔ´Ï´Ù. 
+	GAME_PORTAL_ARLEADY_ADDED,						// ï¿½Ì¹Ìµï¿½Ïµï¿½ ï¿½ï¿½Å»ï¿½Ô´Ï´ï¿½.
+	GAME_PORTAL_NOT_EXIST,									// ï¿½Ìµï¿½ï¿½ ï¿½ï¿½Å»ï¿½Ô´Ï´ï¿½. 
 
-	GAME_WARFOG_ARLEADY_ADDED,						// ÀÌ¹Ìµî·ÏµÈ ¿öÆ÷±×ÀÔ´Ï´Ù.
+	GAME_WARFOG_ARLEADY_ADDED,						// ï¿½Ì¹Ìµï¿½Ïµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	//-----------------------------------------------------------------
-	GAME_PROCESSING_DB,						// µðºñÃ³¸®ÁßÀÔ´Ï´Ù.
+	GAME_PROCESSING_DB,						// ï¿½ï¿½ï¿½Ã³ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	//-----------------------------------------------------------------
-	GAME_RIDE_ON_STATE,						// ÇöÀç Å¸ ÀÖ´Â »óÅÂ ÀÔ´Ï´Ù.
-	GAME_VEHICLE_CANNOT_WHILE_DRIVING,						// ¿îÀü Áß¿£ ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_VEHICLE_ENGINE_ALREADY_STARTED,					// ÀÌ¹Ì ½Ãµ¿ÀÌ ÄÑÁ® ÀÖ½À´Ï´Ù.
-	GAME_VEHICLE_ENGINE_ALREADY_STOPED,						// ÀÌ¹Ì ½Ãµ¿ÀÌ ²¨Á® ÀÖ½À´Ï´Ù.
+	GAME_RIDE_ON_STATE,						// ï¿½ï¿½ï¿½ï¿½ Å¸ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ô´Ï´ï¿½.
+	GAME_VEHICLE_CANNOT_WHILE_DRIVING,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_ENGINE_ALREADY_STARTED,					// ï¿½Ì¹ï¿½ ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_ENGINE_ALREADY_STOPED,						// ï¿½Ì¹ï¿½ ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
 	GAME_VEHICLE_INVALID_FUEL_ITEM,							// 
-	GAME_VEHICLE_FAIL_TO_USE_FUEL_ITEM,						// ¿¬·á ¾ÆÀÌÅÛ »ç¿ë¿¡ ½ÇÆÐÇß½À´Ï´Ù.
-	GAME_VEHICLE_NO_FUEL_ITEM_REMAINING,					// ³²Àº ¿¬·á ¾ÆÀÌÅÛÀÌ ¾ø½À´Ï´Ù.
-	GAME_VEHICLE_END_BY_USER,								// À¯Àú°¡ Å»°Í¿¡¼­ ³»¸®±â¸¦ ¿äÃ»Çß½À´Ï´Ù.
-	GAME_VEHICLE_END_BY_HIT,								// ÇÇ°Ý ´çÇß±â ¶§¹®¿¡ Å»°Í¿¡¼­ ³»¸³´Ï´Ù.
-	GAME_VEHICLE_END_BY_CONVERTCLASS,						// ÀüÁ÷À¸·Î ÀÎÇØ Å» °Í¿¡¼­ ³»¸³´Ï´Ù.
-	GAME_VEHICLE_END_BY_TELEPORT,							// ÅÚ·¹Æ÷Æ®·Î ÀÎÇØ Å» °Í¿¡¼­ ³»¸³´Ï´Ù.
-	GAME_VEHICLE_END_BY_FORCED,								// Å» °Í »óÅÂ°¡ °­Á¦·Î Ç®·È½À´Ï´Ù.
-	GAME_VEHICLE_END_BY_TMQ,								// TMQ »óÅÂ¿¡ ÁøÀÔÇÏ±â ¶§¹®¿¡ Å»°Í¿¡¼­ ³»¸³´Ï´Ù.
-	GAME_VEHICLE_END_BY_FORBIDDEN_ZONE,						// Å» °ÍÀÌ Çã¿ëµÇÁö ¾Ê´Â Áö¿ªÀÔ´Ï´Ù.
+	GAME_VEHICLE_FAIL_TO_USE_FUEL_ITEM,						// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ë¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_NO_FUEL_ITEM_REMAINING,					// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_USER,								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½Í¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½â¸¦ ï¿½ï¿½Ã»ï¿½ß½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_HIT,								// ï¿½Ç°ï¿½ ï¿½ï¿½ï¿½ß±ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½Í¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_CONVERTCLASS,						// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Å» ï¿½Í¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_TELEPORT,							// ï¿½Ú·ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Å» ï¿½Í¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_FORCED,								// Å» ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ç®ï¿½È½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_TMQ,								// TMQ ï¿½ï¿½ï¿½Â¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å»ï¿½Í¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_VEHICLE_END_BY_FORBIDDEN_ZONE,						// Å» ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 	//new
 	GAME_VEHICLE_NOT_ON_VEHICLE,
 	GAME_VEHICLE_WILL_GET_OFF_SOON,
 
 	//-----------------------------------------------------------------
-	GAME_PETITION_NOTAUTH,							//±ÇÇÑÀÌ ¾ø½À´Ï´Ù
-	GAME_PETITION_TOO_LONG_NAME,							//Ä³¸¯ÅÍ¸íÀÇ ±æÀÌ°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù.
-	GAME_PETITION_TOO_SHORT_NAME,							//Ä³¸¯ÅÍ¸íÀÇ ±æÀÌ°¡ ³Ê¹« Âª½À´Ï´Ù.
-	GAME_PETITION_TOO_LONG_QUESTION_CONTENT,				//ÁøÁ¤ ³»¿ëÀÇ ±æÀÌ°¡ ÃÊ°úµÇ¾ú½À´Ï´Ù.
-	GAME_PETITION_TOO_SHORT_QUESTION_CONTENT,				//ÁøÁ¤ ³»¿ëÀÇ ±æÀÌ°¡ ³Ê¹« Âª½À´Ï´Ù.
-	GAME_PETITION_CATEGORY_1_FAIL,							//Ä«Å×°í¸® 1ÀÇ °ªÀÌ ÀÌ»óÇÕ´Ï´Ù.
-	GAME_PETITION_CATEGORY_2_FAIL,							//Ä«Å×°í¸® 2ÀÇ °ªÀÌ ÀÌ»óÇÕ´Ï´Ù.
-	GAME_PETITION_CREATE_PETITION_FAILE ,					//ÁøÁ¤ »ý¼ºÀ» ½ÇÆÐÇß½À´Ï´Ù
-	GAME_PETITION_DELETE_FAILE_STARTED ,					//ÀÌ¹Ì »ó´ãÁß¿¡ º¸·ùÇÑ ÁøÁ¤ÀÌ±â¿¡ »èÁ¦ÇÒ ¼ö ¾ø½À´Ï´Ù
-	GAME_PETITION_ISNOT_STARTED ,							//ÁøÁ¤ »óÅÂ°¡ ½ÃÀÛÀÌ ¾Æ´Õ´Ï´Ù
-	GAME_PETITION_ALREADYSTARTED ,							//ÀÌ¹Ì ½ÃÀÛÁßÀÔ´Ï´Ù
-	GAME_PETITION_INSERT_ERROR_ZERO_ID ,					//µ¥ÀÌÅ¸ ÀúÀå ½ÇÆÐ - ID°¡ 0ÀÔ´Ï´Ù
-	GAME_PETITION_INSERT_FAILE ,							//µ¥ÀÌÅ¸ ÀúÀå ½ÇÆÐ (std::map¿¡¼­ ¿À·ù¸¦ Åëº¸, ¾Ë ¼ö ¾ø´Â ¿À·ù
-	GAME_PETITION_INSERT_ALLREADY_ID ,						//µ¥ÀÌÅ¸ ÀúÀå ½ÇÆÐ (ÀÌ¹Ì µî·ÏµÇ¾î ÀÖ´Â ID ÀÔ´Ï´Ù
-	GAME_PETITION_CREATE_PETITION_ID_FAILE ,				//Petition ID »ý¼º ½ÇÆÐ
-	GAME_PETITION_NOTRUNSTATE,								//Áö±Ý »óÅÂ¿¡¼­´Â ½ÇÇà ÇÒ ¼ö ¾ø½À´Ï´Ù
-	GAME_PETITION_ACCOUNTNOTPETITION,						//ÇØ´ç °èÁ¤¿¡ ÁøÁ¤ÀÌ ¾ø½À´Ï´Ù
-	GAME_PETITION_ALREADY_INSERT,							//ÀÌ¹Ì ÁøÁ¤ÀÌ Á¢¼öµÈ AccountÀÔ´Ï´Ù.
-	GAME_PETITION_LOCK,										// PetitionÀÌ LockµÇ¾î ÀÖ½À´Ï´Ù
-	GAME_PETITION_PETITIONID_INVALID,						// Petition ID°¡ invalid ÀÔ´Ï´Ù.
-	GAME_PETITION_ALREADYFINISH,							//ÀÌ¹Ì ¿Ï·áµÈ ÁøÁ¤ÀÔ´Ï´Ù.
+	GAME_PETITION_NOTAUTH,							//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PETITION_TOO_LONG_NAME,							//Ä³ï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PETITION_TOO_SHORT_NAME,							//Ä³ï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê¹ï¿½ Âªï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PETITION_TOO_LONG_QUESTION_CONTENT,				//ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PETITION_TOO_SHORT_QUESTION_CONTENT,				//ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½Ê¹ï¿½ Âªï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_PETITION_CATEGORY_1_FAIL,							//Ä«ï¿½×°ï¿½ï¿½ 1ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PETITION_CATEGORY_2_FAIL,							//Ä«ï¿½×°ï¿½ï¿½ 2ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì»ï¿½ï¿½Õ´Ï´ï¿½.
+	GAME_PETITION_CREATE_PETITION_FAILE ,					//ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½
+	GAME_PETITION_DELETE_FAILE_STARTED ,					//ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ß¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ì±â¿¡ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PETITION_ISNOT_STARTED ,							//ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½
+	GAME_PETITION_ALREADYSTARTED ,							//ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½
+	GAME_PETITION_INSERT_ERROR_ZERO_ID ,					//ï¿½ï¿½ï¿½ï¿½Å¸ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ - IDï¿½ï¿½ 0ï¿½Ô´Ï´ï¿½
+	GAME_PETITION_INSERT_FAILE ,							//ï¿½ï¿½ï¿½ï¿½Å¸ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (std::mapï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ëº¸, ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_PETITION_INSERT_ALLREADY_ID ,						//ï¿½ï¿½ï¿½ï¿½Å¸ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½Ì¹ï¿½ ï¿½ï¿½ÏµÇ¾ï¿½ ï¿½Ö´ï¿½ ID ï¿½Ô´Ï´ï¿½
+	GAME_PETITION_CREATE_PETITION_ID_FAILE ,				//Petition ID ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	GAME_PETITION_NOTRUNSTATE,								//ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PETITION_ACCOUNTNOTPETITION,						//ï¿½Ø´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½
+	GAME_PETITION_ALREADY_INSERT,							//ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Accountï¿½Ô´Ï´ï¿½.
+	GAME_PETITION_LOCK,										// Petitionï¿½ï¿½ Lockï¿½Ç¾ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½
+	GAME_PETITION_PETITIONID_INVALID,						// Petition IDï¿½ï¿½ invalid ï¿½Ô´Ï´ï¿½.
+	GAME_PETITION_ALREADYFINISH,							//ï¿½Ì¹ï¿½ ï¿½Ï·ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
 	//-----------------------------------------------------------------
-	GAME_BUDOKAI_INVALID_TEAM_NAME,					// ÆÀÀÇ ÀÌ¸§ÀÌ ¿Ã¹Ù¸£Áö ¾Ê½À´Ï´Ù.
-	GAME_BUDOKAI_TOO_LONG_TEAM_NAME,						// ÆÀÀÇ ÀÌ¸§ÀÌ ³Ê¹« ±é´Ï´Ù.
-	GAME_BUDOKAI_TOO_SHORT_TEAM_NAME,						// ÆÀÀÇ ÀÌ¸§ÀÌ ³Ê¹« Âª½À´Ï´Ù.
-	GAME_BUDOKAI_NEED_MORE_MEMBER,							// ÆÀ¿øÀÌ ³Ê¹« Àû½À´Ï´Ù.
-	GAME_BUDOKAI_NOT_REGISTER_PERIOD,						// µî·Ï ±â°£ÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_BUDOKAI_OVER_COUNT,								// Âü°¡ÀÎ¿øÀÌ ÃÊ°úµÇ¾ú½À´Ï´Ù.
-	GAME_BUDOKAI_CHARACTER_ALREADY_JOIN,					// ÀÌ¹Ì ½ÅÃ»µÈ »óÅÂÀÔ´Ï´Ù.
-	GAME_BUDOKAI_CHARACTER_NOT_JOINED,						// ½ÅÃ»ÇÏÁö ¾ÊÀº »óÅÂÀÔ´Ï´Ù.
-	GAME_BUDOKAI_MEMBER_ALREADY_JOINED,						// ÀÌ¹Ì ½ÅÃ»µÈ ¸â¹ö°¡ ÀÖ½À´Ï´Ù.
-	GAME_BUDOKAI_YOU_ARE_NOT_A_TEAM_LEADER,					// ÆÀ ¸®´õ°¡ ¾Æ´Õ´Ï´Ù.
-	GAME_BUDOKAI_NOT_MATCH_PLAYING,							// ÁøÇàÁßÀÎ °æ±â°¡ ¾ø½À´Ï´Ù.
-	GAME_BUDOKAI_NOT_OPENED,								// ¿ÀÇÂ±â°£ÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_BUDOKAI_NOT_MATCH_WORLD,							// ÃµÇÏÁ¦ÀÏ¹«µµÈ¸ °æ±âÀåÀÌ ¾Æ´Õ´Ï´Ù.
+	GAME_BUDOKAI_INVALID_TEAM_NAME,					// ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½Ã¹Ù¸ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_TOO_LONG_TEAM_NAME,						// ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_TOO_SHORT_TEAM_NAME,						// ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ Âªï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_NEED_MORE_MEMBER,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_NOT_REGISTER_PERIOD,						// ï¿½ï¿½ï¿½ ï¿½â°£ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_BUDOKAI_OVER_COUNT,								// ï¿½ï¿½ï¿½ï¿½ï¿½Î¿ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_CHARACTER_ALREADY_JOIN,					// ï¿½Ì¹ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_BUDOKAI_CHARACTER_NOT_JOINED,						// ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_BUDOKAI_MEMBER_ALREADY_JOINED,						// ï¿½Ì¹ï¿½ ï¿½ï¿½Ã»ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö½ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_YOU_ARE_NOT_A_TEAM_LEADER,					// ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_BUDOKAI_NOT_MATCH_PLAYING,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½â°¡ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_BUDOKAI_NOT_OPENED,								// ï¿½ï¿½ï¿½Â±â°£ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_BUDOKAI_NOT_MATCH_WORLD,							// Ãµï¿½ï¿½ï¿½ï¿½ï¿½Ï¹ï¿½ï¿½ï¿½È¸ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
 
-	GAME_CAN_NOT_TELEPORT,									// ÀÌµ¿ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_CAN_NOT_TELEPORT_THIS_STATE,						// ÀÌµ¿ÇÒ ¼ö ¾ø´Â »óÅÂÀÔ´Ï´Ù. Àá½Ã ÈÄ ´Ù½Ã ½ÃµµÇÏ¼¼¿ä.
+	GAME_CAN_NOT_TELEPORT,									// ï¿½Ìµï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_CAN_NOT_TELEPORT_THIS_STATE,						// ï¿½Ìµï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.
 
-	GAME_MUDOSA_NOT_OPEND,									// ¿ÀÇÂ ±â°£ÀÌ ¾Æ´Õ´Ï´Ù.
-	GAME_MUDOSA_POINT_CANT_BE_USED_RIGHT_NOW,				// ÀÏ½ÃÀûÀ¸·Î ¹«µµ»ç Æ÷ÀÎÆ®¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â »óÈ²ÀÔ´Ï´Ù. Àá½Ã ÈÄ ´Ù½Ã ½ÃµµÇÏ¼¼¿ä.
-	GAME_MUDOSA_POINT_NOT_ENOUGH,							// ¹«µµ»ç Á¡¼ö°¡ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_MUDOSA_POINT_MAX_OVER,								// ¹«µµ»ç Á¡¼ö°¡ ÃÖ´ë¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.
+	GAME_MUDOSA_NOT_OPEND,									// ï¿½ï¿½ï¿½ï¿½ ï¿½â°£ï¿½ï¿½ ï¿½Æ´Õ´Ï´ï¿½.
+	GAME_MUDOSA_POINT_CANT_BE_USED_RIGHT_NOW,				// ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.
+	GAME_MUDOSA_POINT_NOT_ENOUGH,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_MUDOSA_POINT_MAX_OVER,								// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ë¸¦ ï¿½Ê°ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_MINORMATCH_CANNOT_TELEPORT_THIS_STATE,				// ÇöÀçÀÇ ¿¹¼±Àü »óÅ×¿¡¼­´Â ÁøÀÔÇÒ ¼ö ¾ø½À´Ï´Ù.
+	GAME_MINORMATCH_CANNOT_TELEPORT_THIS_STATE,				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½×¿ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 
-	GAME_NETP_POINT_CANT_BE_USED_RIGHT_NOW,					// ÀÏ½ÃÀûÀ¸·Î NetPY Æ÷ÀÎÆ®¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â »óÈ²ÀÔ´Ï´Ù. Àá½Ã ÈÄ ´Ù½Ã ½ÃµµÇÏ¼¼¿ä.
-	GAME_NETP_POINT_MAX_OVER,								// NetPY Point°¡ ÃÖ´ë¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.
-	GAME_NETP_POINT_NOT_ENOUGH,								// NetPY Point°¡ ÃæºÐÇÏÁö ¾Ê½À´Ï´Ù.
-	GAME_NETPY_IS_LOCK,										// NetPY°¡ Àá±è »óÅÂÀÔ´Ï´Ù.
-	GAME_NETPY_NOT_ENOUGH,									// NetPY°¡ ºÎÁ·ÇÕ´Ï´Ù.	
+	GAME_NETP_POINT_CANT_BE_USED_RIGHT_NOW,					// ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ NetPY ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È²ï¿½Ô´Ï´ï¿½. ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.
+	GAME_NETP_POINT_MAX_OVER,								// NetPY Pointï¿½ï¿½ ï¿½Ö´ë¸¦ ï¿½Ê°ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_NETP_POINT_NOT_ENOUGH,								// NetPY Pointï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
+	GAME_NETPY_IS_LOCK,										// NetPYï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_NETPY_NOT_ENOUGH,									// NetPYï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.	
 
-	GAME_CASHITEM_CANT_MOVE,								// ÇØ´ç Ä³½¬¾ÆÀÌÅÛÀº °¡Á®¿Ã ¼ö ¾ø½À´Ï´Ù.
-	GAME_CASHITEM_NOT_LOADED,								// Ä³½¬¾ÆÀÌÅÛ ·ÎµùÀÌ ¿Ï·áµÇÁö ¾Ê¾Ò½À´Ï´Ù.
-	GAME_CASHITEM_NOT_FOUND,								// ÇØ´ç Ä³½¬¾ÆÀÌÅÛÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
+	GAME_CASHITEM_CANT_MOVE,								// ï¿½Ø´ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_CASHITEM_NOT_LOADED,								// Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¾Ò½ï¿½ï¿½Ï´ï¿½.
+	GAME_CASHITEM_NOT_FOUND,								// ï¿½Ø´ï¿½ Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
 	
 	//new
 	GAME_BUDOKAI_QUERY_FAIL_EXIST_MATCH_INDEX,
@@ -1040,22 +1040,22 @@ enum eRESULTCODE
 	GAME_BUDOKAI_CAN_NOT_TELEPORT_JUNIOR,
 
 	//-----------------------------------------------------------------
-	// Game, Item °ü·Ã. 800¹ø´ë¿¡¼­ ÀÌ¾îÁü. ( 3000 ~ )
+	// Game, Item ï¿½ï¿½ï¿½ï¿½. 800ï¿½ï¿½ï¿½ë¿¡ï¿½ï¿½ ï¿½Ì¾ï¿½ï¿½ï¿½. ( 3000 ~ )
 	//-----------------------------------------------------------------
-	GAME_ITEM_UPGRADE_ITEM_IS_ZERO_GRADE,			// ºí·¢ È£ÀÌÆ÷ÀÌ ½ºÅæÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_DRAGONBALL_NOT_SAME_EXIST,							// ´Ù¸¥ Á¾·ùÀÇ µå·¡°ïº¼ ÀÔ´Ï´Ù.
-	GAME_ITEM_DURATIONTIME_ZERO,							// »ç¿ë ±â°£ÀÌ ³¡³µ½À´Ï´Ù.
-	GAME_ITEM_RECIPE_CANNOT_RESET_NORMAL_TYPE,				// ±âº» Á¦Á¶ ±â¼úÀº Æ÷±âÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_ITEM_NOT_USE_THIS_PLACE,							// ¿©±â¼­ »ç¿ëÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.
-	GAME_ITEM_STACK_FAIL_ITEMTYPE_DURATION,					// »ç¿ë±â°£ÀÌ ÀÖ´Â ¾ÆÀÌÅÛÀº StackÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_ITEM_RECIPE_NORMAL_RECIPE_ALREADY_STARTED,			// ±âº» Á¦Á¶ ±â¼úÀº ÀÌ¹Ì ¹è¿î »óÅÂÀÔ´Ï´Ù.
-	GAME_ITEM_RECIPE_SPECIAL_RECIPE_ALREADY_STARTED,		// Æ¯¼ö Á¦Á¶ ±â¼úÀº ÀÌ¹Ì ¹è¿î »óÅÂÀÔ´Ï´Ù.
-	GAME_ITEM_RECIPE_CANNOT_RESET_CAUSE_NOT_STARTED_YET,	// ¾ÆÁ÷ ¹è¿ìÁö ¾ÊÀº ±â¼úÀº ÃÊ±âÈ­ ÇÒ ¼ö ¾ø½À´Ï´Ù.
-	GAME_ITEM_RECIPE_CANNOT_SET_YOU_NEED_HIGHER_LEVEL,		// ·¹º§ÀÌ ºÎÁ·ÇÏ±â ¶§¹®¿¡ Á¦Á¶±â¼úÀ» ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_ITEM_RECIPE_CANNOT_SET_YOU_NEED_MORE_ZENNY,		// Á¦´Ï°¡ ºÎÁ·ÇÏ±â ¶§¹®¿¡ Á¦Á¶±â¼úÀ» ¹è¿ï ¼ö ¾ø½À´Ï´Ù.
-	GAME_ITEM_CANT_USE_CAUSE_CAPSULE_ITEM_ALREADY_IN_USE,	// Ä¸½¶ ¾ÆÀÌÅÛÀ» ÀÌ¹Ì »ç¿ëÁßÀÔ´Ï´Ù.
+	GAME_ITEM_UPGRADE_ITEM_IS_ZERO_GRADE,			// ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_DRAGONBALL_NOT_SAME_EXIST,							// ï¿½Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½å·¡ï¿½ïº¼ ï¿½Ô´Ï´ï¿½.
+	GAME_ITEM_DURATIONTIME_ZERO,							// ï¿½ï¿½ï¿½ ï¿½â°£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_RECIPE_CANNOT_RESET_NORMAL_TYPE,				// ï¿½âº» ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_NOT_USE_THIS_PLACE,							// ï¿½ï¿½ï¿½â¼­ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_ITEM_STACK_FAIL_ITEMTYPE_DURATION,					// ï¿½ï¿½ï¿½â°£ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Stackï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_RECIPE_NORMAL_RECIPE_ALREADY_STARTED,			// ï¿½âº» ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_ITEM_RECIPE_SPECIAL_RECIPE_ALREADY_STARTED,		// Æ¯ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
+	GAME_ITEM_RECIPE_CANNOT_RESET_CAUSE_NOT_STARTED_YET,	// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_RECIPE_CANNOT_SET_YOU_NEED_HIGHER_LEVEL,		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_RECIPE_CANNOT_SET_YOU_NEED_MORE_ZENNY,		// ï¿½ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½.
+	GAME_ITEM_CANT_USE_CAUSE_CAPSULE_ITEM_ALREADY_IN_USE,	// Ä¸ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
-	GAME_SCOUTER_CHIP_NOT_EXIST,							// ½ºÄ«¿ìÅÍ Ä¨ÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù.
+	GAME_SCOUTER_CHIP_NOT_EXIST,							// ï¿½ï¿½Ä«ï¿½ï¿½ï¿½ï¿½ Ä¨ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê½ï¿½ï¿½Ï´ï¿½.
 	//new
 	GAME_SCOUTER_PC_INFO_JAMMING,
 	GAME_SCS_CHECK_FAIL,
@@ -1142,17 +1142,17 @@ enum eRESULTCODE
 
 
 	//-----------------------------------------------------------------
-	REPORT_FAIL,											// ¸®Æ÷ÆÃ ½ÇÆÐ
+	REPORT_FAIL,											// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
 	//-----------------------------------------------------------------
 	// Petition System ( 10000 ~ )
 	//-----------------------------------------------------------------
-	PETITION_FAIL,											// Petition ½ÇÆÐ
+	PETITION_FAIL,											// Petition ï¿½ï¿½ï¿½ï¿½
 
-	PETITION_NOT_STARTED_CLEINT_GM_CHAT,					// Å¬¶óÀÌ¾ðÆ®ÀÇ GM Ã¤ÆÃÀÌ ½ÃÀÛµÇÁö ¾Ê¾Ò½À´Ï´Ù
-	PETITION_DIFFERENT_CHAATING_GM_ID,						// Å¬¶óÀÌ¾ðÆ®°¡ Ã¤ÆÃÁßÀÎ GMÀÇ ID¿Í ´Ù¸¥ GM IDÀÌ´Ù.
-	PETITION_NOT_YET_ENTER_WORLD,							// À¯Àú°¡ ¿ùµå¿¡ µé¾î°¡Áö ¾Ê¾Ò´Ù
-	PETITION_AREADY_GM_CHATTING,							// À¯Àú°¡ ÀÌ¹Ì GM Ã¤ÆÃÁßÀÌ´Ù
+	PETITION_NOT_STARTED_CLEINT_GM_CHAT,					// Å¬ï¿½ï¿½ï¿½Ì¾ï¿½Æ®ï¿½ï¿½ GM Ã¤ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ûµï¿½ï¿½ï¿½ ï¿½Ê¾Ò½ï¿½ï¿½Ï´ï¿½
+	PETITION_DIFFERENT_CHAATING_GM_ID,						// Å¬ï¿½ï¿½ï¿½Ì¾ï¿½Æ®ï¿½ï¿½ Ã¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ GMï¿½ï¿½ IDï¿½ï¿½ ï¿½Ù¸ï¿½ GM IDï¿½Ì´ï¿½.
+	PETITION_NOT_YET_ENTER_WORLD,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½å¿¡ ï¿½ï¿½î°¡ï¿½ï¿½ ï¿½Ê¾Ò´ï¿½
+	PETITION_AREADY_GM_CHATTING,							// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ GM Ã¤ï¿½ï¿½ï¿½ï¿½ï¿½Ì´ï¿½
 
 
 
@@ -1331,19 +1331,18 @@ enum eRESULTCODE
 	GAME_CHAR_WHEEL_PRINCIPAL_OFFLINE,		// rueda: principal is not in this channel
 	GAME_CHAR_WHEEL_SECONDARY_LIMIT,		// rueda: two secondaries already in game
 	GAME_CHAR_WHEEL_NOT_SECONDARY,			// rueda: enter secondary used by a principal session
-	// 1468-1479: mismos nombres y valores que rueda/aliados-a, para no desplazar codigos al fusionar.
-	GAME_CHAR_WHEEL_DEFAULT_NOT_NEEDED,		// 1468 reservado aliados-a; no usar aqui
+	GAME_CHAR_WHEEL_DEFAULT_NOT_NEEDED,		// 1468 reservado; no usar para cuentas con 2+
 	GAME_CHAR_WHEEL_DEFAULT_BAD_TEMPLATE,	// 1469
 	GAME_CHAR_WHEEL_DEFAULT_BAD_SLOT,		// 1470
-	GAME_CHAR_WHEEL_DEFAULT_SLOT_BUSY,		// 1471
-	GAME_CHAR_WHEEL_DEFAULT_LIMIT,			// 1472
+	GAME_CHAR_WHEEL_DEFAULT_SLOT_BUSY,		// 1471 hueco con secundario real o default
+	GAME_CHAR_WHEEL_DEFAULT_LIMIT,			// 1472 ya hay 2 defaults
 	GAME_CHAR_WHEEL_DEFAULT_SPAWN_FAIL,		// 1473
-	GAME_CHAR_WHEEL_DEFAULT_NOT_SPAWNED,	// 1474
+	GAME_CHAR_WHEEL_DEFAULT_NOT_SPAWNED,	// 1474 cerrar hueco vacio
 	GAME_CHAR_WHEEL_DEFAULT_PRINCIPAL_DEAD,	// 1475
 	GAME_CHAR_WHEEL_DEFAULT_WRONG_WORLD,	// 1476
-	GAME_CHAR_WHEEL_ONE_CHAR_NO_TARGET,		// 1477
-	GAME_CHAR_WHEEL_ONE_CHAR_BAD_INVOKE,	// 1478
-	GAME_CHAR_WHEEL_DEFAULT_PARTY_FULL,		// 1479
+	GAME_CHAR_WHEEL_ONE_CHAR_NO_TARGET,		// 1477 requisito 16:11, no reutilizar
+	GAME_CHAR_WHEEL_ONE_CHAR_BAD_INVOKE,	// 1478 requisito 16:11, no reutilizar
+	GAME_CHAR_WHEEL_DEFAULT_PARTY_FULL,		// 1479 grupo lleno (tope 5, D78)
 	GAME_CHAR_WHEEL_NO_OTHER_CHAR,			// 1480 rueda: token o enter sin otro personaje de la cuenta
 	GAME_CHAR_WHEEL_CHAR_NOT_OWNED,			// 1481 rueda: charId que no pertenece a esa cuenta
 

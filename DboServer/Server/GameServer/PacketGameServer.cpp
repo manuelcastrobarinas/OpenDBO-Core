@@ -5,6 +5,7 @@
 #include "NtlPacketGM.h"
 #include "NtlCharWheel.h"
 #include "CharWheelGame.h"
+#include "DefaultAllyGame.h"
 #include "ObjectManager.h"
 #include "NtlPacketGT.h"
 #include "NtlPacketGQ.h"
@@ -277,6 +278,14 @@ void CClientSession::RecvCharWheelEnterSecondaryReq(CNtlPacket *pPacket)
 	g_pCharWheelGame->NotifyMasterValidateReq(player, req->abyWheelToken);
 }
 
+void CClientSession::RecvCharWheelDefaultAllyReq(CNtlPacket *pPacket)
+{
+	if (!cPlayer || !cPlayer->IsInitialized())
+		return;
+
+	g_pDefaultAllyGame->RecvDefaultAllyReq(cPlayer, pPacket);
+}
+
 
 //--------------------------------------------------------------------------------------//
 //		Enter World
@@ -503,6 +512,8 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 	resEnd->wOpCode = GU_ENTER_WORLD_COMPLETE;
 	packetEnd.SetPacketLen(sizeof(sGU_ENTER_WORLD_COMPLETE));
 	g_pApp->Send(GetHandle(), &packetEnd);
+
+	g_pDefaultAllyGame->OnOwnerEnterWorld(cPlayer);
 }
 
 
@@ -2219,6 +2230,8 @@ void CClientSession::RecvCharTargetSelect(CNtlPacket * pPacket)
 		CCharacter* pTarget = g_pObjectManager->GetChar(req->hTarget);
 		if (pTarget)
 		{
+			if (pTarget->GetObjType() == OBJTYPE_DEFAULT_ALLY)
+				return;	// bloque A: el aliado por defecto no es seleccionable
 			if (pTarget->GetStateManager()->IsCharCondition(CHARCOND_CANT_BE_TARGETTED))
 				return;
 		}

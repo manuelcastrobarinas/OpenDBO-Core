@@ -49,6 +49,7 @@
 #include "DboEventGenerator.h"
 #include "LobbyManager.h"
 #include "CharWheelSession.h"
+#include "CharWheelGui.h"
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -784,6 +785,20 @@ void PacketHandler_GSTutorial_WaitCancelRes(void *pPacket)
 void PacketHandler_GUCharWheelTokenRes(void *pPacket)
 {
 	CCharWheelSession::GetInstance()->OnPrincipalTokenRes(pPacket);
+}
+
+void PacketHandler_GUCharWheelDefaultAllyRes(void *pPacket)
+{
+	CCharWheelSession::GetInstance()->OnDefaultAllyRes(pPacket);
+	if (CCharWheelGui* pGui = CCharWheelGui::GetInstance())
+		pGui->Refresh();
+}
+
+void PacketHandler_GUCharWheelDefaultAllyNfy(void *pPacket)
+{
+	CCharWheelSession::GetInstance()->OnDefaultAllyNfy(pPacket);
+	if (CCharWheelGui* pGui = CCharWheelGui::GetInstance())
+		pGui->Refresh();
 }
 
 void PacketHandler_GSGameEnterRes(void *pPacket)

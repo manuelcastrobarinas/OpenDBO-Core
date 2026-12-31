@@ -13,6 +13,12 @@ CSummonPet::CSummonPet()
 	Initialize();
 }
 
+CSummonPet::CSummonPet(eOBJTYPE eObjType)
+	:CNpc(eObjType)
+{
+	Initialize();
+}
+
 CSummonPet::~CSummonPet()
 {
 	if (!m_bIsDeleted)
