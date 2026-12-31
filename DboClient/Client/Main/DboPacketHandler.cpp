@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "RuedaTrace.h"
 #include "DboPacketHandler.h"
 
 // core
@@ -125,6 +126,12 @@ void PacketHandler_GSObjectCreate(void *pPacket)
 		sPC_BRIEF *pPcBrief = &(pObjCreate->sObjectInfo.pcBrief);
 		sCHARSTATE *pCharState = &(pObjCreate->sObjectInfo.pcState);
 
+		if (RuedaTrace::WatchedChar((unsigned)pPcBrief->charId))
+		{
+			RuedaTrace::RememberHandle((unsigned)pPcBrief->charId, (unsigned)pObjCreate->handle);
+			RuedaTrace::Log("net GU_OBJECT_CREATE PC handle=%u charId=%u state=%u loc=(%.2f,%.2f,%.2f)",
+				(unsigned)pObjCreate->handle, (unsigned)pPcBrief->charId, (unsigned)pCharState->sCharStateBase.byStateID, vLoc.x, vLoc.y, vLoc.z);
+		}
 		CNtlSLEventGenerator::SobPlayerCreate(SLCLASS_PLAYER, pObjCreate->handle, vLoc, vDir, pPcBrief, pCharState);
 	}
 	else if(pObjCreate->sObjectInfo.objType == OBJTYPE_DEFAULT_ALLY)
@@ -141,6 +148,9 @@ void PacketHandler_GSObjectCreate(void *pPacket)
 		sDEFAULT_ALLY_BRIEF* pAlly = &(pObjCreate->sObjectInfo.defaultAllyBrief);
 		sPC_BRIEF sBrief;
 		memset(&sBrief, 0, sizeof(sBrief));
+		// Rueda: el aliado por defecto no trae equipo; ranura vacia = INVALID_TBLIDX, no 0.
+		for (int k = 0; k < EQUIP_SLOT_TYPE_COUNT; ++k)
+			sBrief.sItemBrief[k].tblidx = INVALID_TBLIDX;
 		sBrief.charId = pAlly->templateId;
 		sBrief.tblidx = pAlly->pcTblidx;
 		sBrief.bIsAdult = pAlly->bIsAdult;
@@ -154,6 +164,11 @@ void PacketHandler_GSObjectCreate(void *pPacket)
 		sBrief.fLastRunSpeed = pAlly->fLastRunSpeed;
 		sBrief.bySizeRate = pAlly->bySizeRate;
 
+		if (RuedaTrace::WatchedHandle((unsigned)pObjCreate->handle) || RuedaTrace::Active())
+			RuedaTrace::Log("net GU_OBJECT_CREATE DEFAULT_ALLY handle=%u owner=%u template=%u state=%u loc=(%.2f,%.2f,%.2f) watched=%d",
+				(unsigned)pObjCreate->handle, (unsigned)pAlly->hOwner, (unsigned)pAlly->byTemplate,
+				(unsigned)pObjCreate->sObjectInfo.defaultAllyState.sCharStateBase.byStateID, vLoc.x, vLoc.y, vLoc.z,
+				RuedaTrace::WatchedHandle((unsigned)pObjCreate->handle) ? 1 : 0);
 		CNtlSLEventGenerator::SobPlayerCreate(SLCLASS_PLAYER, pObjCreate->handle, vLoc, vDir, &sBrief, &(pObjCreate->sObjectInfo.defaultAllyState));
 	}
 	else if(pObjCreate->sObjectInfo.objType == OBJTYPE_MOB)
@@ -316,6 +331,8 @@ void PacketHandler_GSObjectCreate(void *pPacket)
 void PacketHandler_GSObjectDestroy(void *pPacket)
 {
 	sGU_OBJECT_DESTROY *pObjDestroy = (sGU_OBJECT_DESTROY*)pPacket;
+	if (RuedaTrace::WatchedHandle((unsigned)pObjDestroy->handle))
+		RuedaTrace::Log("net GU_OBJECT_DESTROY handle=%u", (unsigned)pObjDestroy->handle);
 	CNtlSobAvatar *pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
 	CNtlSob *pSobObj = GetNtlSobManager()->GetSobObject(pObjDestroy->handle);
 
@@ -431,6 +448,10 @@ void PacketHandler_GSPetCharDesapwnedNfy(void *pPacket)
 void PacketHandler_GSCharTeleportRes(void *pPacket)
 {
 	sGU_CHAR_TELEPORT_RES *pTeleport = (sGU_CHAR_TELEPORT_RES*)pPacket;
+	if (RuedaTrace::Active())
+		RuedaTrace::Log("net GU_CHAR_TELEPORT_RES principal result=%u loc=(%.2f,%.2f,%.2f) otherServer=%d world=%u tblidx=%u",
+			(unsigned)pTeleport->wResultCode, pTeleport->vNewLoc.x, pTeleport->vNewLoc.y, pTeleport->vNewLoc.z,
+			pTeleport->bIsToMoveAnotherServer ? 1 : 0, (unsigned)pTeleport->sWorldInfo.worldID, (unsigned)pTeleport->sWorldInfo.tblidx);
 	if(pTeleport->wResultCode == GAME_SUCCESS)
 	{
 		eDialogType edType = (eDialogType)GetDialogManager()->GetOpendNPCDIalog();
@@ -1535,6 +1556,16 @@ void PacketHandler_GSWorldZennyPickRes(void *pPacket)
 void PacketHandler_GSCharDestMove(void *pPacket)
 {
 	sGU_CHAR_DEST_MOVE *pDestMove = (sGU_CHAR_DEST_MOVE*)pPacket;
+	if (RuedaTrace::WatchedHandle((unsigned)pDestMove->handle))
+	{
+		float cx, cy, cz, dx, dy, dz;
+		NtlLocationDecompress(&pDestMove->vCurLoc, &cx, &cy, &cz);
+		if (pDestMove->byDestLocCount > 0)
+			NtlLocationDecompress(&pDestMove->avDestLoc[0], &dx, &dy, &dz);
+		else { dx = dy = dz = 0.0f; }
+		RuedaTrace::Log("net GU_CHAR_DEST_MOVE handle=%u cur=(%.2f,%.2f,%.2f) dest=(%.2f,%.2f,%.2f) count=%u",
+			(unsigned)pDestMove->handle, cx, cy, cz, dx, dy, dz, (unsigned)pDestMove->byDestLocCount);
+	}
 
 	//// Dest location counter는 반드시 1 이상이어야 한다
 	//if ( 0 == pDestMove->byDestLocCount )
@@ -2473,6 +2504,10 @@ void PacketHandler_GSCharUpdateTargetInfo(void *pPacket)
 void PacketHandler_GSCharUpdateState(void *pPacket)
 {
 	sGU_UPDATE_CHAR_STATE *pUpdateState = (sGU_UPDATE_CHAR_STATE*)pPacket;
+	if (RuedaTrace::WatchedHandle((unsigned)pUpdateState->handle))
+		RuedaTrace::Log("net GU_UPDATE_CHAR_STATE handle=%u state=%u loc=(%.2f,%.2f,%.2f)",
+			(unsigned)pUpdateState->handle, (unsigned)pUpdateState->sCharState.sCharStateBase.byStateID,
+			pUpdateState->sCharState.sCharStateBase.vCurLoc.x, pUpdateState->sCharState.sCharStateBase.vCurLoc.y, pUpdateState->sCharState.sCharStateBase.vCurLoc.z);
 
 	CNtlSobActor *pActor = reinterpret_cast<CNtlSobActor*>(GetNtlSobManager()->GetSobObject(pUpdateState->handle));
 	if (pActor)

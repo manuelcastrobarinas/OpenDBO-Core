@@ -219,6 +219,12 @@ void CMasterServerSession::RecvCharExit(CNtlPacket * pPacket)
 		CreateAuthKey(res->abyAuthKey, NTL_MAX_SIZE_AUTH_KEY);
 		packet.SetPacketLen( sizeof(sCU_CHARACTER_EXIT_RES) );
 		g_pApp->Send(player->GetSessionHandle(), &packet);
+
+		// wheel: a secondary that leaves Char towards the Game no longer needs this Char session.
+		// Close it after the exit response so the Char session is removed (OnClose -> RemovePlayer)
+		// even if the client keeps the socket open. Master keeps the slot while it is on Game.
+		if (player->IsSecondary() && req->byMoveType == 2 && player->GetSession())
+			player->GetSession()->Disconnect(false);
 	}
 }
 //--------------------------------------------------------------------------------------//

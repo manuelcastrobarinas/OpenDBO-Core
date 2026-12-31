@@ -5,6 +5,7 @@
 #include "NtlPacketGM.h"
 #include "NtlCharWheel.h"
 #include "CharWheelGame.h"
+#include "World.h"
 #include "DefaultAllyGame.h"
 #include "ObjectManager.h"
 #include "NtlPacketGT.h"
@@ -274,6 +275,7 @@ void CClientSession::RecvCharWheelEnterSecondaryReq(CNtlPacket *pPacket)
 	player->SetAccountID(req->accountId);
 	player->SetCharWheelSecondary(true);
 	player->SetCharWheelPrincipalId(req->principalCharId);
+	player->SetCharWheelSlot((g_pObjectManager->CountSecondariesByAccount(req->accountId) <= 1) ? (BYTE)1 : (BYTE)2);
 	player->SetClientSession(this);
 	player->SetClientSessionID(this->GetHandle());
 	this->SetPlayer(player);
@@ -302,8 +304,28 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 {
 	CGameServer* app = (CGameServer*)g_pApp;
 
-	if (!cPlayer || !cPlayer->IsInitialized())
+	if (!cPlayer)
+	{
+		ERR_LOG(LOG_USER, "RecvEnterWorld: no player on session, packet ignored");
 		return;
+	}
+
+	if (!cPlayer->IsInitialized())
+	{
+		if (cPlayer->IsCharWheelSecondary())
+		{
+			cPlayer->SetPendingWheelEnterWorld(true);
+			ERR_LOG(LOG_USER, "RecvEnterWorld: wheel secondary char %u not initialized yet; UG_ENTER_WORLD queued", cPlayer->GetCharID());
+			return;
+		}
+		return;
+	}
+
+	if (cPlayer->IsCharWheelSecondary() && cPlayer->GetCharStateID() != CHARSTATE_TELEPORTING)
+	{
+		// D53: re-place beside the principal on login enter. During teleport, wait until ChangeWorld.
+		g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
+	}
 
 	bool bSendAvatarWorldInfo = true;
 	WORLDID preWorldID = cPlayer->GetWorldID();
@@ -504,6 +526,17 @@ void CClientSession::RecvEnterWorld(CNtlPacket * pPacket)
 				return;
 			}
 		}
+	}
+
+	if (cPlayer->IsCharWheelSecondary() && cPlayer->GetCharStateID() == CHARSTATE_TELEPORTING)
+	{
+		CPlayer* pOwner = NULL;
+		if (cPlayer->GetCharWheelPrincipalId() != INVALID_CHARACTERID)
+			pOwner = g_pObjectManager->FindByChar(cPlayer->GetCharWheelPrincipalId());
+		if (pOwner == NULL)
+			pOwner = g_pObjectManager->FindPrincipalByAccount(cPlayer->GetAccountID());
+		if (pOwner != NULL && pOwner->GetCurWorld() != NULL && pOwner->GetCurWorld() == cPlayer->GetCurWorld())
+			g_pCharWheelGame->PlaceSecondaryBesideOwner(cPlayer, NULL);
 	}
 
 	//we have to do this after we entered world or issues when enter rank battle
@@ -1172,6 +1205,18 @@ void CClientSession::RecvCharDestMove(CNtlPacket * pPacket)
 	{
 		sVECTOR3 destloc;
 		NtlLocationDecompress(&req->vDestLoc, &destloc.x, &destloc.y, &destloc.z);
+
+		if (cPlayer->IsCharWheelSecondary())
+		{
+			CNtlVector vDest(destloc.x, destloc.y, destloc.z);
+			CWorld* pWorld = cPlayer->GetCurWorld();
+			if (pWorld == NULL || !pWorld->IsInBoundary(vDest))
+			{
+				ERR_LOG(LOG_USER, "Wheel secondary char %u rejected dest outside world %u dest=(%.2f, %.2f, %.2f)",
+					cPlayer->GetCharID(), cPlayer->GetWorldID(), destloc.x, destloc.y, destloc.z);
+				return;
+			}
+		}
 
 		CNtlPacket pStatePacket(sizeof(sGU_UPDATE_CHAR_STATE));
 		sGU_UPDATE_CHAR_STATE * res2 = (sGU_UPDATE_CHAR_STATE *)pStatePacket.GetPacketData();

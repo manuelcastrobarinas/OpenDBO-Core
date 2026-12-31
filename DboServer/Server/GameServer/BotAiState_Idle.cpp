@@ -7,6 +7,7 @@
 #include "BotAiCondition_AttackTarget.h"
 #include "BotAiCondition_PetFollow.h"
 #include "BotAiCondition_PetFollow_Teleport.h"
+#include "RuedaSrvTrace.h"
 #include "BotAiCondition_Follow_Teleport.h"
 #include "BotAiAction_PlayScene.h"
 #include "BotAiAction_Follow.h"
@@ -146,6 +147,8 @@ void CBotAiState_Idle::OnEnter()
 				m_status = FAILED;
 				return;
 			}
+			if (pBot->IsObjType(OBJTYPE_DEFAULT_ALLY))
+				RuedaSrvTrace::Log("teleport_condicion_anadida handle=%u en_lista=1", (unsigned)pBot->GetID());
 		}
 		
 		CNpcParty* pParty = pBot->GetNpcParty();

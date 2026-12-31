@@ -32,6 +32,8 @@ enum eCHAR_WHEEL_SLOT_STATE
 	CHAR_WHEEL_SLOT_CHAR_SELECT,
 	CHAR_WHEEL_SLOT_GAME_CONNECT,
 	CHAR_WHEEL_SLOT_GAME_ENTER,
+	CHAR_WHEEL_SLOT_WAIT_AVATAR,
+	CHAR_WHEEL_SLOT_ENTERING_WORLD,
 	CHAR_WHEEL_SLOT_IN_WORLD,
 	CHAR_WHEEL_SLOT_FROZEN,
 	CHAR_WHEEL_SLOT_FAILED
@@ -60,6 +62,9 @@ struct sCHAR_WHEEL_SLOT
 	WORD					wLastResult;
 	DWORD					dwDeadline;
 	DWORD					dwLastFollowTick;
+	DWORD					dwLastClientInfoTick;
+	HOBJECT					hObject;
+	WORLDID					worldId;
 	WCHAR					awchStatus[128];
 };
 
@@ -106,7 +111,8 @@ public:
 	const WCHAR* GetSlotStatus(int nSlot) const;
 	bool	IsFrozen(void) const { return m_bFrozen; }
 
-	static const float FOLLOW_METERS;
+	static const float FOLLOW_METERS;		// distancia a partir de la cual empieza a seguir (4 m)
+	static const float FOLLOW_SIDE_METERS;	// distancia lateral del hueco de llegada (2 m)
 	static const float TELEPORT_METERS;
 
 private:
@@ -114,6 +120,7 @@ private:
 	void	ResetSlot(sCHAR_WHEEL_SLOT& slot);
 	void	FailSlot(sCHAR_WHEEL_SLOT& slot, WORD wCode, const WCHAR* pText);
 	void	DisconnectSlotSockets(sCHAR_WHEEL_SLOT& slot);
+	void	DisconnectSlotChar(sCHAR_WHEEL_SLOT& slot);
 	bool	ConnectSlotAuth(sCHAR_WHEEL_SLOT& slot);
 	bool	SendAuthChallenge(sCHAR_WHEEL_SLOT& slot);
 	bool	SendAuthWheelProof(sCHAR_WHEEL_SLOT& slot, const sAU_LOGIN_CHALLENGE_RES* pChallenge);
@@ -124,6 +131,10 @@ private:
 	bool	SendCharSelect(sCHAR_WHEEL_SLOT& slot);
 	bool	SendGameEnter(sCHAR_WHEEL_SLOT& slot);
 	bool	SendEnterWorld(sCHAR_WHEEL_SLOT& slot);
+	bool	SendCharReadyToSpawn(sCHAR_WHEEL_SLOT& slot);
+	bool	SendCharTeleportReq(sCHAR_WHEEL_SLOT& slot);
+	bool	SendSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot);
+	void	TickSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot, DWORD dwNow);
 	bool	ProveKeyOnSender(CNtlNetSender* pSender, const BYTE* pAuthKey, BYTE (&rClientProof)[NTL_MAX_SIZE_AUTH_KEY], BYTE (&rServerProof)[NTL_MAX_SIZE_AUTH_KEY]);
 	bool	HashPassword(char* pOutHash, int nOutSize);
 	void	TickSlot(sCHAR_WHEEL_SLOT& slot, DWORD dwNow);

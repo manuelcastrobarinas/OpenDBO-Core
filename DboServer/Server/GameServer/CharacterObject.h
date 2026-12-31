@@ -156,8 +156,8 @@ public:
 	void			SetSkillAnimationSpeedModifier(float speed){ GetCharAtt()->SetSkillAnimationSpeedModifier(speed); }
 	float			GetSkillAnimationSpeedModifier()		  { return GetCharAtt()->GetSkillAnimationSpeedModifier(); }
 
-	inline void		SetAirState(BYTE byState) { m_pStateManager->SetAirState((eAIR_STATE)byState); }
-	inline BYTE		GetAirState()	{ return (BYTE)m_pStateManager->GetAirState(); }
+	inline void		SetAirState(BYTE byState) { if (m_pStateManager) m_pStateManager->SetAirState((eAIR_STATE)byState); }
+	inline BYTE		GetAirState()	{ return m_pStateManager ? (BYTE)m_pStateManager->GetAirState() : (BYTE)AIR_STATE_OFF; }
 
 	BYTE			GetCharStateID() 	{ return m_pStateManager->GetCharStateID(); }
 	BYTE			GetAspectStateId()	{ return m_pStateManager->GetAspectStateID(); }

@@ -9,6 +9,7 @@
 class CPlayer;
 class CClientSession;
 class CNtlPacket;
+struct sPC_DATA;
 
 // GameServer side of the character wheel (phase 1).
 // Secondaries do not count toward MaxConnection 330, Master 95% = 313, or MAX_PC 3000.
@@ -52,6 +53,16 @@ public:
 
 	bool			IsAccountFrozen(ACCOUNTID accountId) const;
 
+	// D53: place a wheel secondary beside its principal (same world/instance).
+	// pPcData is optional: when loading, overwrite saved BD position/world before GU_AVATAR_CHAR_INFO.
+	bool			PlaceSecondaryBesideOwner(CPlayer* pSecondary, sPC_DATA* pPcData);
+
+	// El principal cambia de mapa: cada secundaria real inicia el mismo teletransporte.
+	void			TeleportSecondariesWithPrincipal(CPlayer* pPrincipal, CNtlVector& destLoc, CNtlVector& destDir, WORLDID worldid, BYTE byTeleType);
+
+	// Seguimiento en el mismo mundo: a >= 35 m, teletransporte real al hueco de 2 m.
+	void			TickFollowSecondaries(DWORD dwNow);
+
 private:
 	struct sFREEZE
 	{
@@ -71,6 +82,7 @@ private:
 	std::map<ACCOUNTID, sFREEZE>			m_mapFreeze;
 	std::map<ACCOUNTID, HOBJECT>			m_mapPendingLogin;
 	std::map<HOBJECT, sPENDING_ENTER>		m_mapPendingEnter;
+	std::map<CHARACTERID, DWORD>			m_mapFollowTeleportTick;
 };
 
 #define GetCharWheelGame()		CCharWheelGame::GetInstance()

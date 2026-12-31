@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CPlayer.h"
+#include "ClientSession.h"
 #include "GameServer.h"
 #include "freebattle.h"
 #include "privateshop.h"
@@ -17,6 +18,7 @@
 #include "SummonPet.h"
 #include "ObjectManager.h"
 #include "DefaultAllyGame.h"
+#include "CharWheelGame.h"
 #include "NtlPacketGU.h"
 #include "item.h"
 #include "NtlRandom.h"
@@ -515,7 +517,9 @@ void CPlayer::Initialize()
 	m_bIsLoggedOut = false;
 	m_bCharWheelSecondary = false;
 	m_bCharWheelFrozen = false;
+	m_bPendingWheelEnterWorld = false;
 	m_charWheelPrincipalId = INVALID_CHARACTERID;
+	m_byCharWheelSlot = 0;
 
 	this->pQuest = new CQuest;
 	this->pQuest->Create(this);
@@ -762,14 +766,20 @@ void CPlayer::TickProcess(DWORD dwTickDiff, float fMultiple)
 	if (m_dwLastHackCheck > (120 * 1000)) // 120 seconds
 	{
 		m_dwLastHackCheck = 0;
-		ERR_LOG(LOG_USER, "Player %u kicked due to not sending client info", GetCharID());
-		GetClientSession()->Disconnect(false);
+		// La secundaria de la rueda manda UG_CLIENT_INFO_NFY por su propia sesion.
+		// Si ese aviso se pierde, no se expulsa: el principal sigue en el mundo.
+		if (!IsCharWheelSecondary())
+		{
+			ERR_LOG(LOG_USER, "Player %u kicked due to not sending client info", GetCharID());
+			GetClientSession()->Disconnect(false);
 
-		return;
+			return;
+		}
 	}
 	
 	// bot check
-	if (m_bIsAfk == false) // only check if player is not afk
+	// La secundaria de la rueda no mueve camara: su sesion no tiene avatar propio.
+	if (!IsCharWheelSecondary() && m_bIsAfk == false) // only check if player is not afk
 	{
 		if (!IsStanding() && !IsPrivateShop() && !IsSitting() && !IsFainting() && !IsFollowing() && !IsDirectPlay()) // don't dc in one of these states
 		{
@@ -1077,6 +1087,11 @@ void CPlayer::RecvLoadPcDataRes(sPC_DATA * pPcData, sDBO_SERVER_CHANGE_INFO * ps
 		}
 	}
 
+	if (IsCharWheelSecondary())
+	{
+		// D53: overwrite saved BD world/position so GU_AVATAR_CHAR_INFO and Create() spawn beside the principal.
+		g_pCharWheelGame->PlaceSecondaryBesideOwner(this, pPcData);
+	}
 
 	sPC_TBLDAT* pPcTbldar = (sPC_TBLDAT*)g_pTableContainer->GetPcTable()->GetPcTbldat(pPcData->byRace, pPcData->byClass, pPcData->byGender);
 	sEXP_TBLDAT* pExpTbldat = (sEXP_TBLDAT*)g_pTableContainer->GetExpTable()->FindData(pPcData->byLevel);
@@ -1818,6 +1833,21 @@ void CPlayer::SendAvatarInfoEnd()
 	resEnd->wOpCode = GU_AVATAR_INFO_END;
 	packetEnd.SetPacketLen(sizeof(sGU_AVATAR_INFO_END));
 	g_pApp->Send(GetClientSessionID(), &packetEnd);
+
+	if (m_bPendingWheelEnterWorld)
+	{
+		m_bPendingWheelEnterWorld = false;
+		if (IsCharWheelSecondary() && IsInitialized() && GetClientSession())
+		{
+			ERR_LOG(LOG_USER, "Wheel secondary char %u: executing queued UG_ENTER_WORLD after GU_AVATAR_INFO_END", GetCharID());
+			GetClientSession()->RecvEnterWorld(NULL);
+		}
+		else
+		{
+			ERR_LOG(LOG_USER, "Wheel secondary char %u: queued UG_ENTER_WORLD FAILED after load (secondary=%d initialized=%d session=%d)",
+				GetCharID(), IsCharWheelSecondary() ? 1 : 0, IsInitialized() ? 1 : 0, GetClientSession() ? 1 : 0);
+		}
+	}
 }
 
 void CPlayer::SendQueryTutorialUpdate(bool bFlag)
@@ -4248,6 +4278,9 @@ void CPlayer::StartTeleport(CNtlVector& destLoc, CNtlVector& destDir, WORLDID wo
 	m_bTeleportAnotherServer = bTeleportAnotherServer;
 
 	CCharacter::StartTeleport(destLoc, destDir, worldid, byTeleType);
+
+	if (!IsCharWheelSecondary())
+		g_pCharWheelGame->TeleportSecondariesWithPrincipal(this, destLoc, destDir, worldid, byTeleType);
 }
 
 void CPlayer::TeleportAnotherServer(CNtlVector & destLoc, CNtlVector & destDir, TBLIDX worldIdx, WORLDID worldid, BYTE byTeleType, BYTE byChannel, WORD wTime, bool bProposal/* = true*/)
@@ -4321,6 +4354,8 @@ void CPlayer::TeleportAnotherServer(CNtlVector & destLoc, CNtlVector & destDir, 
 	else
 	{
 		CCharacter::StartTeleport(destLoc, destDir, worldid, byTeleType);
+		if (!IsCharWheelSecondary())
+			g_pCharWheelGame->TeleportSecondariesWithPrincipal(this, destLoc, destDir, worldid, byTeleType);
 	}
 }
 

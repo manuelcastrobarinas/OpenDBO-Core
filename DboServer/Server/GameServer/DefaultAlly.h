@@ -15,8 +15,8 @@ public:
 	CDefaultAlly();
 	virtual ~CDefaultAlly();
 
-	const static int FOLLOW_BEGIN_DISTANCE_IN_METERS = 10;	// D59
-	const static int FOLLOW_END_DISTANCE_IN_METERS = 8;
+	const static int FOLLOW_BEGIN_DISTANCE_IN_METERS = 4;	// D59 (Manuel 2026-12-30 21:10: antes 10)
+	const static int FOLLOW_END_DISTANCE_IN_METERS = 2;		// D59 (Manuel 2026-12-30 21:10: antes 8); distancia lateral del hueco de su lado
 	const static int TELEPORT_BEGIN_DISTANCE_IN_METERS = 35;	// D59
 
 protected:

@@ -1,6 +1,9 @@
 #include "stdafx.h"
 #include "BotAiAction_PetFollow.h"
 #include "SummonPet.h"
+#include "DefaultAlly.h"
+
+#include <math.h>
 
 
 CBotAiAction_PetFollow::CBotAiAction_PetFollow(CNpc* pBot, HOBJECT hTarget, CNtlVector& vDestLoc)
@@ -55,6 +58,48 @@ int CBotAiAction_PetFollow::OnUpdate(DWORD dwTickDiff, float fMultiple)
 
 	if (CNpc::CONSIDERING_NEXT_MOVEMENT_INTERVAL_IN_MILLISECS > m_dwElapsedTimeSincedNextMovementApplied || pTarget->GetCurWorld() == NULL)
 	{
+		return m_status;
+	}
+
+	if (GetBot()->GetObjType() == OBJTYPE_DEFAULT_ALLY)
+	{
+		// D59 (Manuel 2026-12-30 21:10): el aliado por defecto no se detiene en cualquier punto;
+		// llega al hueco lateral de su casilla, 2 m a la izquierda (casilla 1) o a la derecha (casilla 2)
+		// de la orientacion actual del dueno. Mismo convenio de lado que CCharWheelGame::PlaceSecondaryBesideOwner.
+		CDefaultAlly* pAlly = dynamic_cast<CDefaultAlly*>(GetBot());
+		const BYTE bySlot = pAlly ? pAlly->GetSlot() : (BYTE)1;
+		const float fSideSign = (bySlot == 2) ? 1.0f : -1.0f;
+		const float fSide = ((CSummonPet*)GetBot())->GetFollowEndDistance();
+
+		CNtlVector vOwner = pTarget->GetCurLoc();
+		CNtlVector vDir = pTarget->GetCurDir();
+		float fLen = sqrtf(vDir.x * vDir.x + vDir.z * vDir.z);
+		if (fLen < 0.001f)
+		{
+			vDir.x = 0.0f;
+			vDir.z = 1.0f;
+			fLen = 1.0f;
+		}
+		vDir.x /= fLen;
+		vDir.z /= fLen;
+
+		CNtlVector vSide;
+		vSide.x = vOwner.x + (-vDir.z) * (fSide * fSideSign);
+		vSide.y = vOwner.y;
+		vSide.z = vOwner.z + (vDir.x) * (fSide * fSideSign);
+
+		const float fArriveTolerance = 0.5f;
+		if (GetBot()->IsInRange(vSide, fArriveTolerance) && GetBot()->IsInRange(pTarget, fSide + fArriveTolerance + 0.5f))
+		{
+			m_status = COMPLETED;
+			return m_status;
+		}
+
+		sVECTOR3 destLoc;
+		vSide.CopyTo(destLoc);
+		GetBot()->SendCharStateDestMove(false, CNtlVector::INVALID_XZ, -1, 1, &destLoc, true);
+		m_bIsPathFindingUsed = false;
+		m_dwElapsedTimeSincedNextMovementApplied = 0;
 		return m_status;
 	}
 
