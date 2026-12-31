@@ -29,7 +29,8 @@
 
 #include <math.h>
 
-const float CCharWheelSession::FOLLOW_METERS = 10.0f;
+const float CCharWheelSession::FOLLOW_METERS = 4.0f;			// D59 (Manuel 2026-12-30 21:10: antes 10)
+const float CCharWheelSession::FOLLOW_SIDE_METERS = 2.0f;	// D59 (Manuel 2026-12-30 21:10): hueco lateral de llegada
 const float CCharWheelSession::TELEPORT_METERS = 35.0f;
 
 namespace
@@ -1000,13 +1001,25 @@ void CCharWheelSession::TickFollow(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
 	if (fDist <= FOLLOW_METERS)
 		return;
 
-	RwV3d vDest = vLeader;
-	if (fDist > 0.01f)
+	// D59 (Manuel 2026-12-30 21:10): el punto de llegada es el hueco lateral de su casilla,
+	// 2 m a la izquierda (casilla 1) o a la derecha (casilla 2) de la orientacion actual del principal.
+	// Mismo convenio de lado que CCharWheelGame::PlaceSecondaryBesideOwner: izquierda = -(-dz, dx).
+	const int nSlotIndex = (int)(&slot - &m_aSlot[0]);
+	const float fSideSign = (nSlotIndex == 1) ? 1.0f : -1.0f;
+	RwV3d vDir = pAvatar->GetDirection();
+	float fLen = sqrtf(vDir.x * vDir.x + vDir.z * vDir.z);
+	if (fLen < 0.001f)
 	{
-		const float fKeep = FOLLOW_METERS;
-		vDest.x = vLeader.x + (vCur.x - vLeader.x) * (fKeep / fDist);
-		vDest.z = vLeader.z + (vCur.z - vLeader.z) * (fKeep / fDist);
+		vDir.x = 0.0f;
+		vDir.z = 1.0f;
+		fLen = 1.0f;
 	}
+	vDir.x /= fLen;
+	vDir.z /= fLen;
+
+	RwV3d vDest = vLeader;
+	vDest.x = vLeader.x + (-vDir.z) * (FOLLOW_SIDE_METERS * fSideSign);
+	vDest.z = vLeader.z + (vDir.x) * (FOLLOW_SIDE_METERS * fSideSign);
 
 	if (fDist >= TELEPORT_METERS)
 	{

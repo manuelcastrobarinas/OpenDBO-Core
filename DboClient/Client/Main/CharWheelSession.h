@@ -108,7 +108,8 @@ public:
 	const WCHAR* GetSlotStatus(int nSlot) const;
 	bool	IsFrozen(void) const { return m_bFrozen; }
 
-	static const float FOLLOW_METERS;
+	static const float FOLLOW_METERS;		// distancia a partir de la cual empieza a seguir (4 m)
+	static const float FOLLOW_SIDE_METERS;	// distancia lateral del hueco de llegada (2 m)
 	static const float TELEPORT_METERS;
 
 private:
