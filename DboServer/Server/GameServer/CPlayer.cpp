@@ -766,14 +766,20 @@ void CPlayer::TickProcess(DWORD dwTickDiff, float fMultiple)
 	if (m_dwLastHackCheck > (120 * 1000)) // 120 seconds
 	{
 		m_dwLastHackCheck = 0;
-		ERR_LOG(LOG_USER, "Player %u kicked due to not sending client info", GetCharID());
-		GetClientSession()->Disconnect(false);
+		// La secundaria de la rueda manda UG_CLIENT_INFO_NFY por su propia sesion.
+		// Si ese aviso se pierde, no se expulsa: el principal sigue en el mundo.
+		if (!IsCharWheelSecondary())
+		{
+			ERR_LOG(LOG_USER, "Player %u kicked due to not sending client info", GetCharID());
+			GetClientSession()->Disconnect(false);
 
-		return;
+			return;
+		}
 	}
 	
 	// bot check
-	if (m_bIsAfk == false) // only check if player is not afk
+	// La secundaria de la rueda no mueve camara: su sesion no tiene avatar propio.
+	if (!IsCharWheelSecondary() && m_bIsAfk == false) // only check if player is not afk
 	{
 		if (!IsStanding() && !IsPrivateShop() && !IsSitting() && !IsFainting() && !IsFollowing() && !IsDirectPlay()) // don't dc in one of these states
 		{

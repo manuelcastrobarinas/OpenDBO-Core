@@ -21,6 +21,7 @@
 #include "NtlSobAvatar.h"
 #include "NtlSobPlayer.h"
 #include "NtlSLGlobal.h"
+#include "NtlTimer.h"
 
 #include "DboGlobal.h"
 #include "DboPacketGenerator.h"
@@ -39,6 +40,7 @@ namespace
 	const DWORD WHEEL_STEP_TIMEOUT_MS = 20000;
 	const DWORD WHEEL_WORLD_TIMEOUT_MS = 30000;
 	const DWORD WHEEL_FOLLOW_PERIOD_MS = 400;
+	const DWORD WHEEL_CLIENT_INFO_PERIOD_MS = 110000;	// igual que el cliente normal (DboApplication.cpp)
 
 	CCharWheelSession g_CharWheelSession;
 
@@ -678,6 +680,35 @@ bool CCharWheelSession::SendEnterWorld(sCHAR_WHEEL_SLOT& slot)
 	return slot.pGameSender && slot.pGameSender->SendPacket(sizeof(sPacket), &sPacket);
 }
 
+bool CCharWheelSession::SendCharReadyToSpawn(sCHAR_WHEEL_SLOT& slot)
+{
+	sUG_CHAR_READY_TO_SPAWN sPacket;
+	memset(&sPacket, 0, sizeof(sPacket));
+	sPacket.wOpCode = UG_CHAR_READY_TO_SPAWN;
+	return slot.pGameSender && slot.pGameSender->SendPacket(sizeof(sPacket), &sPacket);
+}
+
+bool CCharWheelSession::SendSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot)
+{
+	sUG_CLIENT_INFO_NFY sPacket;
+	memset(&sPacket, 0, sizeof(sPacket));
+	sPacket.wOpCode = UG_CLIENT_INFO_NFY;
+	sPacket.fAppTime = CNtlTimer::GetAppTime();
+	sPacket.bSpeedHack = false;
+	sPacket.dwCameraMoveCount = 0;
+	return slot.pGameSender && slot.pGameSender->SendPacket(sizeof(sPacket), &sPacket);
+}
+
+void CCharWheelSession::TickSecondaryClientInfo(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
+{
+	if (slot.eState != CHAR_WHEEL_SLOT_IN_WORLD && slot.eState != CHAR_WHEEL_SLOT_FROZEN)
+		return;
+	if (slot.dwLastClientInfoTick != 0 && dwNow - slot.dwLastClientInfoTick < WHEEL_CLIENT_INFO_PERIOD_MS)
+		return;
+	if (SendSecondaryClientInfo(slot))
+		slot.dwLastClientInfoTick = dwNow;
+}
+
 bool CCharWheelSession::OnNetworkEvent(HSERVER hServer, int nEvent)
 {
 	int nKind = -1;
@@ -964,6 +995,11 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 			pSlot->eState = CHAR_WHEEL_SLOT_IN_WORLD;
 			pSlot->dwDeadline = 0;
 			CopyStatus(pSlot->awchStatus, 128, L"En el mundo");
+			// El login normal manda UG_CHAR_READY_TO_SPAWN al terminar de cargar.
+			// Sin ese paquete la sesion se queda en ENTERING_GAME y el tick no actualiza la celda.
+			SendCharReadyToSpawn(*pSlot);
+			if (SendSecondaryClientInfo(*pSlot))
+				pSlot->dwLastClientInfoTick = GetTickCount();
 			return true;
 		}
 		// Traza: paquetes que recibe la sesion secundaria y que no se procesan como los del principal.
@@ -1191,6 +1227,7 @@ void CCharWheelSession::Update(RwReal fElapsed)
 	{
 		TickSlot(m_aSlot[i], dwNow);
 		TickFollow(m_aSlot[i], dwNow);
+		TickSecondaryClientInfo(m_aSlot[i], dwNow);
 		if (m_bDefaultWait[i] && m_dwDefaultDeadline[i] != 0 && dwNow > m_dwDefaultDeadline[i])
 		{
 			m_bDefaultWait[i] = false;
