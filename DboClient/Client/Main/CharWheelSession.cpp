@@ -35,6 +35,7 @@ const float CCharWheelSession::TELEPORT_METERS = 35.0f;
 namespace
 {
 	const DWORD WHEEL_STEP_TIMEOUT_MS = 20000;
+	const DWORD WHEEL_WORLD_TIMEOUT_MS = 30000;
 	const DWORD WHEEL_FOLLOW_PERIOD_MS = 400;
 
 	CCharWheelSession g_CharWheelSession;
@@ -870,7 +871,6 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 				}
 			}
 			GetDboGlobal()->GetNetwork()->SetServerProved(hServer);
-			SendEnterWorld(*pSlot);
 			if (pSlot->hChar != INVALID_HSERVER)
 			{
 				sUC_CHARACTER_EXIT_REQ sExit;
@@ -880,9 +880,52 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 				if (pSlot->pCharSender)
 					pSlot->pCharSender->SendPacket(sizeof(sExit), &sExit);
 			}
-			pSlot->eState = CHAR_WHEEL_SLOT_IN_WORLD;
-			CopyStatus(pSlot->awchStatus, 128, L"En el mundo");
+			pSlot->eState = CHAR_WHEEL_SLOT_WAIT_AVATAR;
+			pSlot->dwDeadline = GetTickCount() + WHEEL_WORLD_TIMEOUT_MS;
+			CopyStatus(pSlot->awchStatus, 128, L"Cargando personaje...");
 			NtlLoginProof::SecureWipe(pSlot->abyToken, sizeof(pSlot->abyToken));
+			return true;
+		}
+		if (wOpCode == GU_AVATAR_INFO_END)
+		{
+			if (pSlot->eState != CHAR_WHEEL_SLOT_WAIT_AVATAR)
+			{
+				FailSlot(*pSlot, GAME_FAIL, L"GU_AVATAR_INFO_END fuera de secuencia");
+				return true;
+			}
+			if (!SendEnterWorld(*pSlot))
+			{
+				FailSlot(*pSlot, GAME_FAIL, L"No envia UG_ENTER_WORLD");
+				return true;
+			}
+			pSlot->eState = CHAR_WHEEL_SLOT_ENTERING_WORLD;
+			pSlot->dwDeadline = GetTickCount() + WHEEL_WORLD_TIMEOUT_MS;
+			CopyStatus(pSlot->awchStatus, 128, L"Entrando al mundo...");
+			return true;
+		}
+		if (wOpCode == GU_ENTER_WORLD_RES)
+		{
+			sGU_ENTER_WORLD_RES* pRes = (sGU_ENTER_WORLD_RES*)pData;
+			pSlot->wLastResult = pRes->wResultCode;
+			if (pRes->wResultCode != GAME_SUCCESS)
+			{
+				WCHAR awchErr[128];
+				swprintf_s(awchErr, L"GU_ENTER_WORLD_RES fallo codigo %u", (unsigned)pRes->wResultCode);
+				FailSlot(*pSlot, pRes->wResultCode, awchErr);
+				return true;
+			}
+			return true;
+		}
+		if (wOpCode == GU_ENTER_WORLD_COMPLETE)
+		{
+			if (pSlot->eState != CHAR_WHEEL_SLOT_ENTERING_WORLD)
+			{
+				FailSlot(*pSlot, GAME_FAIL, L"GU_ENTER_WORLD_COMPLETE fuera de secuencia");
+				return true;
+			}
+			pSlot->eState = CHAR_WHEEL_SLOT_IN_WORLD;
+			pSlot->dwDeadline = 0;
+			CopyStatus(pSlot->awchStatus, 128, L"En el mundo");
 			return true;
 		}
 		return true;
@@ -897,7 +940,14 @@ void CCharWheelSession::TickSlot(sCHAR_WHEEL_SLOT& slot, DWORD dwNow)
 		|| slot.eState == CHAR_WHEEL_SLOT_FAILED || slot.eState == CHAR_WHEEL_SLOT_FROZEN)
 		return;
 	if (slot.dwDeadline != 0 && dwNow > slot.dwDeadline)
-		FailSlot(slot, 0, L"Tiempo agotado");
+	{
+		if (slot.eState == CHAR_WHEEL_SLOT_WAIT_AVATAR)
+			FailSlot(slot, 0, L"Tiempo agotado: no llego GU_AVATAR_INFO_END");
+		else if (slot.eState == CHAR_WHEEL_SLOT_ENTERING_WORLD)
+			FailSlot(slot, 0, L"Tiempo agotado: no llego GU_ENTER_WORLD_COMPLETE");
+		else
+			FailSlot(slot, 0, L"Tiempo agotado");
+	}
 }
 
 CNtlSob* CCharWheelSession::FindPlayerByCharId(CHARACTERID charId)

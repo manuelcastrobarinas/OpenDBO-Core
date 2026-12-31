@@ -65,6 +65,8 @@ public:
 	CHARACTERID				GetCharWheelPrincipalId() const { return m_charWheelPrincipalId; }
 	void					SetCharWheelFrozen(bool bFrozen) { m_bCharWheelFrozen = bFrozen; }
 	bool					IsCharWheelFrozen() const { return m_bCharWheelFrozen; }
+	void					SetPendingWheelEnterWorld(bool bPending) { m_bPendingWheelEnterWorld = bPending; }
+	bool					IsPendingWheelEnterWorld() const { return m_bPendingWheelEnterWorld; }
 
 
 	void					Send_GtUserEnterGame(bool bForSyncCommunity);
@@ -82,6 +84,7 @@ private:
 	bool					m_bIsLoggedOut;
 	bool					m_bCharWheelSecondary;
 	bool					m_bCharWheelFrozen;
+	bool					m_bPendingWheelEnterWorld;
 	CHARACTERID				m_charWheelPrincipalId;
 
 	bool					m_bGtUserLeaveGameSent;

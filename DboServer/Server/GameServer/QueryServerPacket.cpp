@@ -2058,6 +2058,11 @@ void CQueryServerSession::RecvPcDataLoadRes(CNtlPacket * pPacket)
 
 		if (pOwner->IsCharWheelSecondary())
 		{
+			if (pOwner->IsPendingWheelEnterWorld())
+			{
+				ERR_LOG(LOG_USER, "Wheel secondary char %u: PC load failed with UG_ENTER_WORLD queued; not entering world", pOwner->GetCharID());
+				pOwner->SetPendingWheelEnterWorld(false);
+			}
 			g_pCharWheelGame->SendEnterSecondaryRes(pOwner->GetClientSession(), pOwner, GAME_CHAR_WHEEL_CHAR_NOT_OWNED, NULL);
 		}
 
