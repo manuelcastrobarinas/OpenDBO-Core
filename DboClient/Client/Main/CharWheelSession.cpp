@@ -278,6 +278,20 @@ void CCharWheelSession::DisconnectSlotSockets(sCHAR_WHEEL_SLOT& slot)
 	if (slot.pGameSender) slot.pGameSender->SetData(INVALID_HSERVER, NULL);
 }
 
+void CCharWheelSession::DisconnectSlotChar(sCHAR_WHEEL_SLOT& slot)
+{
+	// Cierre de sesion de la rueda: la secundaria ya esta en el Game y no necesita su Char.
+	// hChar se conserva hasta el evento DISCONNECTED para que ese evento siga
+	// identificandose como socket de la rueda (y no caiga en el manejador del principal).
+	if (slot.hChar == INVALID_HSERVER)
+		return;
+	CNtlClientNet* pNet = GetDboGlobal()->GetNetwork();
+	if (pNet)
+		pNet->Disconnect(slot.hChar);
+	if (slot.pCharSender)
+		slot.pCharSender->SetData(INVALID_HSERVER, NULL);
+}
+
 void CCharWheelSession::FailSlot(sCHAR_WHEEL_SLOT& slot, WORD wCode, const WCHAR* pText)
 {
 	slot.wLastResult = wCode;
@@ -342,6 +356,12 @@ void CCharWheelSession::OnPrincipalGameDisconnect(bool bCleanLeave)
 		CloseAllSecondaries();
 		return;
 	}
+
+	// Cerrar sesion (GU_CHAR_EXIT_RES) desconecta el Game del principal y llega aqui con false.
+	// Las secundarias, incluso congeladas, no deben dejar abierto su socket de Char:
+	// si sigue registrado en el CharServer, el login de vuelta del principal se rechaza.
+	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		DisconnectSlotChar(m_aSlot[i]);
 
 	bool bAny = false;
 	for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
@@ -685,7 +705,15 @@ bool CCharWheelSession::OnNetworkEvent(HSERVER hServer, int nEvent)
 	}
 	else if (nEvent == NETCLIENT_EVENT_CONNECT_FAIL || nEvent == NETCLIENT_EVENT_DISCONNECTED)
 	{
-		if (pSlot->eState == CHAR_WHEEL_SLOT_IN_WORLD || pSlot->eState == CHAR_WHEEL_SLOT_FROZEN)
+		const bool bCharLeftBehind = (nKind == 1) &&
+			(pSlot->eState == CHAR_WHEEL_SLOT_WAIT_AVATAR || pSlot->eState == CHAR_WHEEL_SLOT_ENTERING_WORLD ||
+			 pSlot->eState == CHAR_WHEEL_SLOT_IN_WORLD || pSlot->eState == CHAR_WHEEL_SLOT_FROZEN);
+		if (bCharLeftBehind)
+		{
+			// El socket de Char de una secundaria que ya paso al Game se cierra a proposito
+			// (salida del Char o cierre de sesion). No es un fallo de la ranura.
+		}
+		else if (pSlot->eState == CHAR_WHEEL_SLOT_IN_WORLD || pSlot->eState == CHAR_WHEEL_SLOT_FROZEN)
 		{
 			if (nKind == 2 && m_bFrozen)
 				return true;
@@ -822,6 +850,12 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 				CopyStatus(pSlot->awchStatus, 128, L"En cola del canal");
 			return true;
 		}
+		if (wOpCode == CU_CHARACTER_EXIT_RES)
+		{
+			// Igual que el cliente normal (PacketHandler_CSCharExitRes): cerrar el socket de Char.
+			DisconnectSlotChar(*pSlot);
+			return true;
+		}
 		if (wOpCode == CU_CHARACTER_SELECT_RES)
 		{
 			sCU_CHARACTER_SELECT_RES* pRes = (sCU_CHARACTER_SELECT_RES*)pData;
@@ -880,6 +914,8 @@ bool CCharWheelSession::HandleRecv(HSERVER hServer, void* pData)
 				sExit.byMoveType = 2;
 				if (pSlot->pCharSender)
 					pSlot->pCharSender->SendPacket(sizeof(sExit), &sExit);
+				// No dejar la sesion secundaria registrada en el CharServer.
+				DisconnectSlotChar(*pSlot);
 			}
 			pSlot->eState = CHAR_WHEEL_SLOT_WAIT_AVATAR;
 			pSlot->dwDeadline = GetTickCount() + WHEEL_WORLD_TIMEOUT_MS;

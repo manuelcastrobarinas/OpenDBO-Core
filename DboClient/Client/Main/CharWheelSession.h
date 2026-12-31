@@ -117,6 +117,7 @@ private:
 	void	ResetSlot(sCHAR_WHEEL_SLOT& slot);
 	void	FailSlot(sCHAR_WHEEL_SLOT& slot, WORD wCode, const WCHAR* pText);
 	void	DisconnectSlotSockets(sCHAR_WHEEL_SLOT& slot);
+	void	DisconnectSlotChar(sCHAR_WHEEL_SLOT& slot);
 	bool	ConnectSlotAuth(sCHAR_WHEEL_SLOT& slot);
 	bool	SendAuthChallenge(sCHAR_WHEEL_SLOT& slot);
 	bool	SendAuthWheelProof(sCHAR_WHEEL_SLOT& slot, const sAU_LOGIN_CHALLENGE_RES* pChallenge);

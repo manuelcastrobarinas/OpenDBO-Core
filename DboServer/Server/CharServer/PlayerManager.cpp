@@ -342,8 +342,31 @@ CPlayer* CPlayerManager::CreatePlayer(ACCOUNTID AccountID, CClientSession* pSess
 	if (pSessions != NULL && pSessions->Count() > 0)
 	{
 		// one normal login per account on Char: a second UC_LOGIN_REQ is rejected as today
-		m_mutex.unlock();
-		return NULL;
+		// wheel: a secondary session that already left Char towards the Game (UC_CHARACTER_EXIT_REQ, byMoveType 2)
+		// and whose socket was not closed yet must not block the principal returning to the lobby
+		bool bBlocked = (pSessions->pPrincipal != NULL);
+		int nSecondary = 0;
+		int nSecondaryLeftToGame = 0;
+		for (int i = 0; i < NTL_CHAR_WHEEL_MAX_SECONDARY; ++i)
+		{
+			CPlayer* pSecondary = pSessions->pSecondary[i];
+			if (pSecondary == NULL)
+				continue;
+			++nSecondary;
+			if (pSecondary->IsMovingToGame())
+				++nSecondaryLeftToGame;
+			else
+				bBlocked = true;
+		}
+
+		if (bBlocked)
+		{
+			// one line per rejected login (no loop, bounded by login attempts)
+			ERR_LOG(LOG_USER, "Char login rejected: account %u already has a session on Char (principal %d, secondaries %d, secondaries left to game %d)",
+				AccountID, (pSessions->pPrincipal != NULL) ? 1 : 0, nSecondary, nSecondaryLeftToGame);
+			m_mutex.unlock();
+			return NULL;
+		}
 	}
 
 	CPlayer* pPlayer = new CPlayer(AccountID, pSession);
